@@ -89,7 +89,20 @@ jobs:
       - name: surface visual test failure
         if: failure() && steps.visual_tests.outcome == 'failure'
         shell: bash
+        env:
+          HEAD_REF: ${{ github.head_ref }}
         run: |
+          {
+            echo "=== visual-test-output.txt ==="
+            cat visual-test-output.txt 2>&1 || true
+            echo "=== TestResults logs ==="
+            find tests -name "*.log" -path "*TestResults*Visual*" -print -exec cat {} \; 2>&1 || true
+          } > _ci_debug_visual_output.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f _ci_debug_visual_output.txt || true
+          git commit -m "CI debug: visual test output [skip ci]" || true
+          git push origin HEAD:"$HEAD_REF" || true
           if [ -f visual-test-output.txt ]; then
             grep -in "fail\|error\|assert\|exception\|expected\|actual\|stack\|at MavUI\|baseline" visual-test-output.txt | head -120 | while IFS= read -r line; do
               [ -n "$line" ] && echo "::error title=visual-test::$line"
