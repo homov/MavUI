@@ -52,17 +52,20 @@ jobs:
         env:
           HEAD_REF: ${{ github.head_ref }}
         run: |
-          if [ -f test-output.txt ]; then
-            cp test-output.txt _ci_debug_test_output.txt
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -f _ci_debug_test_output.txt || true
-            git commit -m "CI debug: test output [skip ci]" || true
-            git push origin HEAD:"$HEAD_REF" || true
-            grep -in "fail\|error\|assert\|exception\|expected\|actual\|stack\|at " test-output.txt | tail -300 | base64 -w 0 | sed 's/.\{220\}/&\n/g' | head -80 | nl -ba | while read n line; do
-              echo "::error title=t$n::$line"
-            done
-          fi
+          {
+            echo "=== test-output.txt ==="
+            cat test-output.txt 2>&1 || true
+            echo "=== TestResults logs ==="
+            find tests -name "*.log" -path "*TestResults*" -print -exec cat {} \; 2>&1 || true
+          } > _ci_debug_test_output.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f _ci_debug_test_output.txt || true
+          git commit -m "CI debug: test output [skip ci]" || true
+          git push origin HEAD:"$HEAD_REF" || true
+          grep -in "fail\|error\|assert\|exception\|expected\|actual\|stack\|at " _ci_debug_test_output.txt | tail -300 | base64 -w 0 | sed 's/.\{220\}/&\n/g' | head -80 | nl -ba | while read n line; do
+            echo "::error title=t$n::$line"
+          done
           exit 1
 
       - name: surface test summary
@@ -111,6 +114,7 @@ jobs:
           path: |
             test-output.txt
             visual-test-output.txt
+            tests/**/TestResults/**
           if-no-files-found: warn
 
       - name: debug visual baselines

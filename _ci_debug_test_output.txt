@@ -1,3 +1,0 @@
-  Run tests: '/home/runner/work/MavUI/MavUI/tests/MavUI.Tests/bin/Release/net11.0/MavUI.Tests.dll' [net11.0|x64]
-  Failed! - Failed: 14, Passed: 34, Skipped: 0, Total: 48, Duration: 815ms - MavUI.Tests.dll (net11.0|x64)
-/home/runner/work/MavUI/MavUI/tests/MavUI.Tests/bin/Release/net11.0/MavUI.Tests.dll : error run failed: Tests failed: '/home/runner/work/MavUI/MavUI/tests/MavUI.Tests/bin/Release/net11.0/TestResults/MavUI.Tests_net11.0_x64.log' [net11.0|x64] [/home/runner/work/MavUI/MavUI/tests/MavUI.Tests/MavUI.Tests.csproj]
