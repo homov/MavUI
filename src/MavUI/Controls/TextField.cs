@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
@@ -217,6 +218,9 @@ public class TextField : TemplatedControl
     protected override Type StyleKeyOverride => typeof(TextField);
 
     /// <inheritdoc />
+    protected override AutomationPeer OnCreateAutomationPeer() => new TextFieldAutomationPeer(this);
+
+    /// <inheritdoc />
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
@@ -354,18 +358,25 @@ public class TextField : TemplatedControl
 
         var supporting = this.FindControl<TextBlock>("PART_Supporting");
         var error = this.FindControl<TextBlock>("PART_Error");
+        var messages = this.FindControl<Panel>("PART_Messages");
+
+        var showSupporting = !IsError && !string.IsNullOrEmpty(SupportingText);
+        var showError = IsError && !string.IsNullOrEmpty(ErrorText);
 
         if (supporting is not null)
         {
             supporting.Text = SupportingText;
-            supporting.IsVisible = !IsError && !string.IsNullOrEmpty(SupportingText);
+            supporting.IsVisible = showSupporting;
         }
 
         if (error is not null)
         {
             error.Text = ErrorText;
-            error.IsVisible = IsError && !string.IsNullOrEmpty(ErrorText);
+            error.IsVisible = showError;
         }
+
+        if (messages is not null)
+            messages.IsVisible = showSupporting || showError;
 
         var label = this.FindControl<TextBlock>("PART_Label");
         if (label is not null)

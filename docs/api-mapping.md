@@ -14,6 +14,15 @@ dotnet run --project src/MavUI.ApiGen -- src/MavUI/api.json
 | `Icon` | Material Symbols | `TemplatedControl` | `Glyph` from `Icons`, `Size`, `IsFilled` switches to the filled font |
 | `Card` | Card | `ContentControl` | Filled/elevated/outlined; `IsInteractive` adds focus, state layer, ripple and `Command` |
 | `Surface` | Surface | `ContentControl` | `Tone` (surface/container/primary/…), `Elevation` 0–5, `Shape` (corner radius), `IsInteractive` |
+| `TextField` | Text field | `TemplatedControl` | `Variant` Filled/Outlined; label, supporting/error text, leading/trailing icon, prefix/suffix, clear, read-only, max length |
+| `Checkbox` | Checkbox | `ToggleButton` | `IsChecked` (tri-state), `Label`, `SupportingText`, `ErrorText`, `IsError` |
+| `RadioButton` | Radio button | `Avalonia.Controls.RadioButton` | `Label`, `SupportingText`; grouping via Avalonia `GroupName` |
+| `Switch` | Switch | `ToggleButton` | `Label`, `SupportingText`, optional thumb `Icon` |
+| `Slider` | Slider | `RangeBase` | `StepFrequency`, `ShowValueLabel`, `TrackThickness`; keyboard and pointer input |
+| `Divider` | Divider | `TemplatedControl` | `Orientation`, `Inset` |
+| `Badge` | Badge | `TemplatedControl` | `Variant` Dot/Small/Large, `Value`, `MaxValue`, `Placement`; attach with `Badge.Target` |
+| `ProgressIndicator` | Progress indicator | `RangeBase` | `Shape` Linear/Circular, `IsIndeterminate`, `ShowTrack`, `ShowStopIndicator` |
+| `ToolTip` | Tooltip | Avalonia `ToolTip` (theme override) | Inverse-surface tooltip style |
 | `StateLayer` | State layer | `Border` | Infrastructure: follows the templated host; hover 0.08, focus 0.12, pressed 0.12 |
 | `FocusRing` | Focus indicator | `Control` | Infrastructure: visible on `:focus-visible` only, drawn outside the surface |
 | `Ripple` | Ripple | `Control` | Infrastructure: drawn in `Render`, no animation objects or per-frame allocations |

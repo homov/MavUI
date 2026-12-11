@@ -10,7 +10,7 @@
     Skia build, so identical output is a valid determinism check.
 
 .PARAMETER Runtime
-    .NET runtime identifier, win-x64 by default.
+    .NET runtime identifier. Defaults to the host platform (linux-x64 / win-x64 / osx-arm64).
 
 .PARAMETER Configuration
     Build configuration, Release by default.
@@ -20,10 +20,14 @@
 #>
 [CmdletBinding()]
 param(
-    [string] $Runtime = 'win-x64',
+    [string] $Runtime = '',
     [string] $Configuration = 'Release',
     [switch] $SkipCompare
 )
+
+if ([string]::IsNullOrWhiteSpace($Runtime)) {
+    $Runtime = if ($IsWindows) { 'win-x64' } elseif ($IsMacOS) { 'osx-arm64' } else { 'linux-x64' }
+}
 
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest

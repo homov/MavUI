@@ -20,7 +20,7 @@ env:
 jobs:
   build:
     name: build + test
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
 
@@ -47,8 +47,8 @@ jobs:
 
       - name: render reference frames
         run: |
-          dotnet run --project samples/MavUI.Gallery -c Release --no-build -- --screenshot artifacts/screenshots/gallery-light.png
-          dotnet run --project samples/MavUI.Gallery -c Release --no-build -- --screenshot artifacts/screenshots/gallery-android.png --profile android
+          xvfb-run -a dotnet run --project samples/MavUI.Gallery -c Release --no-build -- --screenshot artifacts/screenshots/gallery-light.png
+          xvfb-run -a dotnet run --project samples/MavUI.Gallery -c Release --no-build -- --screenshot artifacts/screenshots/gallery-android.png --profile android
 
       - uses: actions/upload-artifact@v4
         with:
@@ -62,7 +62,7 @@ jobs:
     if: >-
       github.event_name != 'pull_request'
       || contains(github.event.pull_request.labels.*.name, 'aot')
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
 
@@ -70,8 +70,11 @@ jobs:
         with:
           dotnet-version: 11.0.x
 
+      - name: install native aot prerequisites
+        run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev
+
       - name: native aot smoke
-        run: pwsh -NoProfile -File eng/aot-smoke.ps1
+        run: xvfb-run -a pwsh -NoProfile -File eng/aot-smoke.ps1 -Runtime linux-x64
 
       - uses: actions/upload-artifact@v4
         with:

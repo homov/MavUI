@@ -88,19 +88,21 @@
             </Grid>
           </Border>
 
-          <TextBlock Name="PART_Supporting"
-                     Text="{TemplateBinding SupportingText}"
-                     FontSize="{DynamicResource Mav.Type.BodySmall.FontSize}"
-                     Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}"
-                     Margin="{DynamicResource Mav.Size.TextField.Padding}"
-                     IsVisible="False" />
+          <Panel Name="PART_Messages" IsVisible="False">
+            <TextBlock Name="PART_Supporting"
+                       Text="{TemplateBinding SupportingText}"
+                       FontSize="{DynamicResource Mav.Type.BodySmall.FontSize}"
+                       Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}"
+                       Margin="{DynamicResource Mav.Size.TextField.Padding}"
+                       IsVisible="False" />
 
-          <TextBlock Name="PART_Error"
-                     Text="{TemplateBinding ErrorText}"
-                     FontSize="{DynamicResource Mav.Type.BodySmall.FontSize}"
-                     Foreground="{DynamicResource Mav.Color.Error}"
-                     Margin="{DynamicResource Mav.Size.TextField.Padding}"
-                     IsVisible="False" />
+            <TextBlock Name="PART_Error"
+                       Text="{TemplateBinding ErrorText}"
+                       FontSize="{DynamicResource Mav.Type.BodySmall.FontSize}"
+                       Foreground="{DynamicResource Mav.Color.Error}"
+                       Margin="{DynamicResource Mav.Size.TextField.Padding}"
+                       IsVisible="False" />
+          </Panel>
         </StackPanel>
       </ControlTemplate>
     </Setter>
@@ -137,6 +139,10 @@
 
     <Style Selector="^:readonly">
       <Setter Property="Background" Value="{DynamicResource Mav.Color.SurfaceContainerLow}" />
+    </Style>
+
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource Mav.State.DisabledContent}" />
     </Style>
   </ControlTheme>
 

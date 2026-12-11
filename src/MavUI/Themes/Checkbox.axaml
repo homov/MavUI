@@ -42,6 +42,10 @@
                           IsVisible="False" />
                 </Panel>
               </Border>
+              <m:FocusRing Name="PART_FocusRing"
+                           Stroke="{DynamicResource Mav.Color.Primary}"
+                           Radius="{DynamicResource Mav.Shape.Full}"
+                           IsVisible="False" />
             </Panel>
 
             <TextBlock Grid.Column="1"
@@ -51,18 +55,21 @@
                        VerticalAlignment="Center"
                        TextWrapping="Wrap" />
 
-            <TextBlock Grid.Column="1"
+            <TextBlock Name="PART_Supporting"
+                       Grid.Column="1"
                        Grid.Row="1"
                        Text="{TemplateBinding SupportingText}"
                        FontSize="{DynamicResource Mav.Type.BodySmall.FontSize}"
                        Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}"
-                       TextWrapping="Wrap" />
+                       TextWrapping="Wrap"
+                       IsVisible="False" />
           </Grid>
 
-          <TextBlock Text="{TemplateBinding ErrorText}"
+          <TextBlock Name="PART_Error"
+                     Text="{TemplateBinding ErrorText}"
                      FontSize="{DynamicResource Mav.Type.BodySmall.FontSize}"
                      Foreground="{DynamicResource Mav.Color.Error}"
-                     IsVisible="{TemplateBinding IsError}"
+                     IsVisible="False"
                      Margin="0,0,0,0" />
         </StackPanel>
       </ControlTemplate>
@@ -83,6 +90,10 @@
 
     <Style Selector="^:error /template/ Border#PART_Box">
       <Setter Property="BorderBrush" Value="{DynamicResource Mav.Color.Error}" />
+    </Style>
+
+    <Style Selector="^:focus-visible /template/ #PART_FocusRing" x:SetterTargetType="m:FocusRing">
+      <Setter Property="IsVisible" Value="True" />
     </Style>
 
     <Style Selector="^:disabled">

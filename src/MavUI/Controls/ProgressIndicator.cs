@@ -1,5 +1,6 @@
 using System;
 using Avalonia;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
@@ -107,6 +108,9 @@ public class ProgressIndicator : RangeBase
 
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(ProgressIndicator);
+
+    /// <inheritdoc />
+    protected override AutomationPeer OnCreateAutomationPeer() => new ProgressIndicatorAutomationPeer(this);
 
     /// <inheritdoc />
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
