@@ -31,6 +31,8 @@ public class Checkbox : ToggleButton
     static Checkbox()
     {
         IsErrorProperty.Changed.AddClassHandler<Checkbox>(static (box, _) => box.UpdateErrorState());
+        ErrorTextProperty.Changed.AddClassHandler<Checkbox>(static (box, _) => box.UpdateErrorState());
+        SupportingTextProperty.Changed.AddClassHandler<Checkbox>(static (box, _) => box.UpdateSupportingText());
     }
 
     /// <summary>Gets or sets the label next to the box.</summary>
@@ -69,7 +71,22 @@ public class Checkbox : ToggleButton
     {
         base.OnApplyTemplate(e);
         UpdateErrorState();
+        UpdateSupportingText();
     }
 
-    private void UpdateErrorState() => PseudoClasses.Set(":error", IsError);
+    private void UpdateErrorState()
+    {
+        PseudoClasses.Set(":error", IsError);
+
+        var error = this.FindControl<TextBlock>("PART_Error");
+        if (error is not null)
+            error.IsVisible = IsError && !string.IsNullOrEmpty(ErrorText);
+    }
+
+    private void UpdateSupportingText()
+    {
+        var supporting = this.FindControl<TextBlock>("PART_Supporting");
+        if (supporting is not null)
+            supporting.IsVisible = !string.IsNullOrEmpty(SupportingText);
+    }
 }

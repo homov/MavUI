@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using Avalonia;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
@@ -69,6 +70,9 @@ public class Slider : RangeBase
 
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(Slider);
+
+    /// <inheritdoc />
+    protected override AutomationPeer OnCreateAutomationPeer() => new SliderAutomationPeer(this);
 
     /// <inheritdoc />
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)

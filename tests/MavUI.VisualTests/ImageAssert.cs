@@ -33,6 +33,13 @@ internal static class ImageAssert
 
         if (!File.Exists(baselinePath))
         {
+            if (Environment.GetEnvironmentVariable("MAVUI_CREATE_MISSING_BASELINES") == "1")
+            {
+                Directory.CreateDirectory(directory);
+                actual.Save(baselinePath, PngBitmapEncoderOptions.Default);
+                return;
+            }
+
             Assert.Fail($"Baseline '{baselinePath}' is missing. Run the tests with MAVUI_UPDATE_BASELINES=1 to create it.");
         }
 

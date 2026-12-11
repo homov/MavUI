@@ -34,6 +34,15 @@ vocabulary without name prefixes; resources are prefixed `Mav.`.
 | `Icons` | 4304 Material Symbols members; `{m:IconGlyph Add}` in XAML, `Icons.Add.ToGlyph()` in C# |
 | `Card` | `Variant`: `Filled`, `Elevated`, `Outlined`; `IsInteractive`, `Command`, `ContentPadding` |
 | `Surface` | `Tone`: `Surface`, `Dim`, `Bright`, `Container*`, `Primary`, `Secondary`, `Tertiary`, `Error`; `Elevation` 0–5, `Shape`, `ContentPadding`, `IsInteractive` |
+| `TextField` | `Variant`: `Filled`, `Outlined`; `Label`, `Placeholder`, `Text`, `SupportingText`, `ErrorText`, `IsError`, `LeadingIcon`, `TrailingIcon`, `Prefix`, `Suffix`, `IsReadOnly`, `IsClearable`, `MaxLength` |
+| `Checkbox` | `IsChecked` (tri-state), `Label`, `SupportingText`, `ErrorText`, `IsError` |
+| `RadioButton` | `Label`, `SupportingText` (grouping via `GroupName`) |
+| `Switch` | `IsChecked`, `Label`, `SupportingText`, `Icon` |
+| `Slider` | `Value`/`Minimum`/`Maximum`, `StepFrequency`, `ShowValueLabel`, `TrackThickness` |
+| `Divider` | `Orientation`, `Inset` |
+| `Badge` | `Variant`: `Dot`, `Small`, `Large`; `Value`, `MaxValue`, `Placement`; attached `Badge.Target` |
+| `ProgressIndicator` | `Shape`: `Linear`, `Circular`; `Value`, `IsIndeterminate`, `ShowTrack`, `ShowStopIndicator` |
+| `ToolTip` | Avalonia `ToolTip` theme override (inverse surface) |
 | `MavTheme` | `Density` |
 | `Density` | `Compact`, `Standard`, `Comfortable` |
 

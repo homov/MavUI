@@ -117,6 +117,71 @@
 
       <Separator Background="{DynamicResource Mav.Color.OutlineVariant}" />
 
+      <TextBlock Text="Text fields"
+                 FontSize="14"
+                 FontWeight="Medium"
+                 Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}" />
+
+      <WrapPanel Orientation="Horizontal" ItemSpacing="16" LineSpacing="16">
+        <m:TextField Width="260" Label="Name" Placeholder="Your name" SupportingText="Supporting text" />
+        <m:TextField Width="260" Variant="Outlined" Label="Email" Placeholder="name@example.com" LeadingIcon="{m:IconGlyph Mail}" />
+        <m:TextField Width="260" Label="Password" Placeholder="Enter password" IsClearable="True" />
+        <m:TextField Width="260" Variant="Outlined" Label="Error" Text="bad value" IsError="True" ErrorText="Invalid value" />
+      </WrapPanel>
+
+      <TextBlock Text="Selection"
+                 FontSize="14"
+                 FontWeight="Medium"
+                 Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}" />
+
+      <WrapPanel Orientation="Horizontal" ItemSpacing="24" LineSpacing="16">
+        <StackPanel Spacing="8">
+          <m:Checkbox Label="Option A" IsChecked="True" />
+          <m:Checkbox Label="Option B" />
+          <m:Checkbox Label="Indeterminate" IsChecked="{x:Null}" />
+        </StackPanel>
+
+        <StackPanel Spacing="8">
+          <m:RadioButton Label="Choice 1" GroupName="demo" IsChecked="True" />
+          <m:RadioButton Label="Choice 2" GroupName="demo" />
+          <m:RadioButton Label="Choice 3" GroupName="demo" />
+        </StackPanel>
+
+        <StackPanel Spacing="8">
+          <m:Switch Label="Wi-Fi" IsChecked="True" />
+          <m:Switch Label="Bluetooth" />
+        </StackPanel>
+      </WrapPanel>
+
+      <TextBlock Text="Slider and progress"
+                 FontSize="14"
+                 FontWeight="Medium"
+                 Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}" />
+
+      <StackPanel Spacing="16" MaxWidth="420" HorizontalAlignment="Left">
+        <m:Slider Minimum="0" Maximum="100" Value="40" ShowValueLabel="True" />
+        <m:ProgressIndicator Value="0.6" Minimum="0" Maximum="1" />
+        <m:ProgressIndicator IsIndeterminate="True" />
+      </StackPanel>
+
+      <WrapPanel Orientation="Horizontal" ItemSpacing="16" LineSpacing="16">
+        <m:ProgressIndicator Shape="Circular" Value="0.75" Minimum="0" Maximum="1" />
+        <m:ProgressIndicator Shape="Circular" IsIndeterminate="True" />
+      </WrapPanel>
+
+      <TextBlock Text="Badges and divider"
+                 FontSize="14"
+                 FontWeight="Medium"
+                 Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}" />
+
+      <WrapPanel Orientation="Horizontal" ItemSpacing="20" LineSpacing="12">
+        <m:Badge Variant="Dot" />
+        <m:Badge Variant="Small" Value="3" />
+        <m:Badge Variant="Large" Value="128" />
+      </WrapPanel>
+
+      <m:Divider />
+
       <WrapPanel Orientation="Horizontal" ItemSpacing="12" LineSpacing="12">
         <Button Content="Toggle theme" Click="OnToggleTheme" />
         <Button Content="Toggle density" Click="OnToggleDensity" />

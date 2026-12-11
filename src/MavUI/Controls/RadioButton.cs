@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 
@@ -18,6 +19,11 @@ public class RadioButton : Avalonia.Controls.RadioButton
     public static readonly StyledProperty<string?> SupportingTextProperty =
         AvaloniaProperty.Register<RadioButton, string?>(nameof(SupportingText));
 
+    static RadioButton()
+    {
+        SupportingTextProperty.Changed.AddClassHandler<RadioButton>(static (radio, _) => radio.UpdateSupportingText());
+    }
+
     /// <summary>Gets or sets the label next to the radio.</summary>
     public string? Label
     {
@@ -34,4 +40,18 @@ public class RadioButton : Avalonia.Controls.RadioButton
 
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(RadioButton);
+
+    /// <inheritdoc />
+    protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
+    {
+        base.OnApplyTemplate(e);
+        UpdateSupportingText();
+    }
+
+    private void UpdateSupportingText()
+    {
+        var supporting = this.FindControl<TextBlock>("PART_Supporting");
+        if (supporting is not null)
+            supporting.IsVisible = !string.IsNullOrEmpty(SupportingText);
+    }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using Avalonia;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
@@ -110,6 +111,9 @@ public class Badge : TemplatedControl
 
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(Badge);
+
+    /// <inheritdoc />
+    protected override AutomationPeer OnCreateAutomationPeer() => new BadgeAutomationPeer(this);
 
     /// <inheritdoc />
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)

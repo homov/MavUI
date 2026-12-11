@@ -26,6 +26,8 @@ public class Switch : ToggleButton
     static Switch()
     {
         IconProperty.Changed.AddClassHandler<Switch>(static (toggle, _) => toggle.UpdateIcon());
+        SupportingTextProperty.Changed.AddClassHandler<Switch>(static (toggle, _) => toggle.UpdateSupportingText());
+        IsCheckedProperty.Changed.AddClassHandler<Switch>(static (toggle, _) => toggle.UpdateIcon());
     }
 
     /// <summary>Gets or sets the label next to the track.</summary>
@@ -57,12 +59,20 @@ public class Switch : ToggleButton
     {
         base.OnApplyTemplate(e);
         UpdateIcon();
+        UpdateSupportingText();
     }
 
     private void UpdateIcon()
     {
         var icon = this.FindControl<Icon>("PART_Icon");
         if (icon is not null)
-            icon.IsVisible = !string.IsNullOrEmpty(Icon);
+            icon.IsVisible = IsChecked == true && !string.IsNullOrEmpty(Icon);
+    }
+
+    private void UpdateSupportingText()
+    {
+        var supporting = this.FindControl<TextBlock>("PART_Supporting");
+        if (supporting is not null)
+            supporting.IsVisible = !string.IsNullOrEmpty(SupportingText);
     }
 }

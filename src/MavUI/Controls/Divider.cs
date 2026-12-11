@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
@@ -42,6 +43,9 @@ public class Divider : TemplatedControl
 
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(Divider);
+
+    /// <inheritdoc />
+    protected override AutomationPeer OnCreateAutomationPeer() => new DividerAutomationPeer(this);
 
     /// <inheritdoc />
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)

@@ -12,39 +12,45 @@
       <ControlTemplate>
         <StackPanel Spacing="{DynamicResource Mav.Space.ExtraSmall}">
           <Grid ColumnDefinitions="Auto,*">
-            <Border Name="PART_Track"
-                    Width="{DynamicResource Mav.Size.Switch.TrackWidth}"
-                    Height="{DynamicResource Mav.Size.Switch.TrackHeight}"
-                    CornerRadius="{DynamicResource Mav.Shape.Full}"
-                    Background="{DynamicResource Mav.Color.SurfaceContainerHighest}"
-                    BorderBrush="{DynamicResource Mav.Color.Outline}"
-                    BorderThickness="2"
-                    Margin="0,0,8,0"
-                    VerticalAlignment="Center">
-              <Border Name="PART_Thumb"
-                      Width="{DynamicResource Mav.Size.Switch.ThumbSize}"
-                      Height="{DynamicResource Mav.Size.Switch.ThumbSize}"
+            <Panel Margin="0,0,8,0" VerticalAlignment="Center">
+              <Border Name="PART_Track"
+                      Width="{DynamicResource Mav.Size.Switch.TrackWidth}"
+                      Height="{DynamicResource Mav.Size.Switch.TrackHeight}"
                       CornerRadius="{DynamicResource Mav.Shape.Full}"
-                      Background="{DynamicResource Mav.Color.Outline}"
-                      HorizontalAlignment="Left"
-                      VerticalAlignment="Center"
-                      Margin="4,0,0,0">
+                      Background="{DynamicResource Mav.Color.SurfaceContainerHighest}"
+                      BorderBrush="{DynamicResource Mav.Color.Outline}"
+                      BorderThickness="2">
+                <Border Name="PART_Thumb"
+                        Width="{DynamicResource Mav.Size.Switch.ThumbSize}"
+                        Height="{DynamicResource Mav.Size.Switch.ThumbSize}"
+                        CornerRadius="{DynamicResource Mav.Shape.Full}"
+                        Background="{DynamicResource Mav.Color.Outline}"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Margin="4,0,0,0">
                 <m:Icon Name="PART_Icon"
                         Glyph="{TemplateBinding Icon}"
                         Size="{DynamicResource Mav.Size.Switch.ThumbSize}"
-                        Foreground="{DynamicResource Mav.Color.OnPrimary}"
+                        Foreground="{DynamicResource Mav.Color.SurfaceContainerHighest}"
                         IsVisible="False" />
+                </Border>
               </Border>
-            </Border>
+              <m:FocusRing Name="PART_FocusRing"
+                           Stroke="{DynamicResource Mav.Color.Primary}"
+                           Radius="{DynamicResource Mav.Shape.Full}"
+                           IsVisible="False" />
+            </Panel>
 
             <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
               <TextBlock Text="{TemplateBinding Label}"
                          FontSize="{DynamicResource Mav.Type.BodyLarge.FontSize}"
                          TextWrapping="Wrap" />
-              <TextBlock Text="{TemplateBinding SupportingText}"
+              <TextBlock Name="PART_Supporting"
+                         Text="{TemplateBinding SupportingText}"
                          FontSize="{DynamicResource Mav.Type.BodySmall.FontSize}"
                          Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}"
-                         TextWrapping="Wrap" />
+                         TextWrapping="Wrap"
+                         IsVisible="False" />
             </StackPanel>
           </Grid>
         </StackPanel>
@@ -60,6 +66,14 @@
       <Setter Property="Background" Value="{DynamicResource Mav.Color.OnPrimary}" />
       <Setter Property="HorizontalAlignment" Value="Right" />
       <Setter Property="Margin" Value="0,0,4,0" />
+    </Style>
+
+    <Style Selector="^:checked /template/ #PART_Icon" x:SetterTargetType="m:Icon">
+      <Setter Property="Foreground" Value="{DynamicResource Mav.Color.OnPrimaryContainer}" />
+    </Style>
+
+    <Style Selector="^:focus-visible /template/ #PART_FocusRing" x:SetterTargetType="m:FocusRing">
+      <Setter Property="IsVisible" Value="True" />
     </Style>
 
     <Style Selector="^:disabled">

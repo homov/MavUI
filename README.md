@@ -5,7 +5,8 @@ The plan lives in [PLAN.md](PLAN.md).
 
 Status: **M1 — core, closed**. Tokens, theme, density profiles, fonts and the core controls
 (`Button`, `IconButton`, `Icon`, `Card`, `Surface`) with `Ripple`, `StateLayer`, `FocusRing` and
-`Typography` are done; M2 (basic form controls) is next.
+`Typography` are done; **M2 — basic form controls is in progress** (`TextField`, `Checkbox`,
+`RadioButton`, `Switch`, `Slider`, `Divider`, `Badge`, `ProgressIndicator`, `ToolTip`).
 
 ## Layout
 

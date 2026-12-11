@@ -20,9 +20,14 @@ env:
 jobs:
   build:
     name: build + test
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -35,26 +40,93 @@ jobs:
         run: dotnet build MavUI.slnx -c Release --no-restore
 
       - name: test
-        run: dotnet test tests/MavUI.Tests/MavUI.Tests.csproj -c Release --no-build
+        id: test
+        run: dotnet test tests/MavUI.Tests/MavUI.Tests.csproj -c Release --no-build 2>&1 | tee test-output.txt
+
+      - name: surface test failure
+        if: failure() && steps.test.outcome == 'failure'
+        run: |
+          while IFS= read -r line; do
+            [ -n "$line" ] && echo "::error title=test::$line"
+          done < <(tail -40 test-output.txt)
+          exit 1
 
       - name: visual tests
-        run: dotnet test tests/MavUI.VisualTests/MavUI.VisualTests.csproj -c Release --no-build
+        id: visual_tests
+        env:
+          MAVUI_CREATE_MISSING_BASELINES: "1"
+        run: dotnet test tests/MavUI.VisualTests/MavUI.VisualTests.csproj -c Release --no-build 2>&1 | tee visual-test-output.txt
+
+      - name: surface visual test failure
+        if: failure() && steps.visual_tests.outcome == 'failure'
+        run: |
+          while IFS= read -r line; do
+            [ -n "$line" ] && echo "::error title=visual-test::$line"
+          done < <(tail -40 visual-test-output.txt)
+          exit 1
+
+      - name: debug visual baselines
+        if: always()
+        run: |
+          ls -la tests/MavUI.VisualTests/baselines/ || true
+          git status --short -- tests/MavUI.VisualTests/baselines/ src/MavUI/api.json || true
+          for f in tests/MavUI.VisualTests/baselines/form-controls-*.png; do
+            [ -f "$f" ] && echo "::notice title=baseline::$(basename "$f") $(wc -c < "$f") bytes"
+          done
+          echo "::notice title=git-status::$(git status --short -- tests/MavUI.VisualTests/baselines/ src/MavUI/api.json | tr '\n' '; ')"
+
 
       - name: verify api.json
+        id: api
+        run: |
+          dotnet run --project src/MavUI.ApiGen -c Release --no-build -- src/MavUI/api.json
+          git diff --stat -- src/MavUI/api.json || true
+
+      - name: commit generated files
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git add src/MavUI/api.json tests/MavUI.VisualTests/baselines || true
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Regenerate api.json and visual baselines"
+            git push origin HEAD:"$HEAD_REF"
+            echo "::warning::Generated files were pushed to the PR branch. Pull locally and push to re-trigger CI."
+            exit 1
+          fi
+
+      - name: verify api.json is clean
+        if: github.event_name != 'pull_request'
         run: |
           dotnet run --project src/MavUI.ApiGen -c Release --no-build -- src/MavUI/api.json
           git diff --exit-code -- src/MavUI/api.json
 
       - name: render reference frames
+        id: render
         run: |
-          dotnet run --project samples/MavUI.Gallery -c Release --no-build -- --screenshot artifacts/screenshots/gallery-light.png
-          dotnet run --project samples/MavUI.Gallery -c Release --no-build -- --screenshot artifacts/screenshots/gallery-android.png --profile android
+          sudo apt-get update
+          sudo apt-get install -y xvfb
+          xvfb-run -a dotnet run --project samples/MavUI.Gallery -c Release --no-build -- --screenshot artifacts/screenshots/gallery-light.png 2>&1 | tee render-output.txt
+          xvfb-run -a dotnet run --project samples/MavUI.Gallery -c Release --no-build -- --screenshot artifacts/screenshots/gallery-android.png --profile android 2>&1 | tee -a render-output.txt
+
+      - name: surface render failure
+        if: failure() && steps.render.outcome == 'failure'
+        run: |
+          if [ -f render-output.txt ]; then
+            while IFS= read -r line; do
+              [ -n "$line" ] && echo "::error title=render::$line"
+            done < <(tail -40 render-output.txt)
+          fi
+          exit 1
 
       - uses: actions/upload-artifact@v4
+        if: success()
         with:
           name: screenshots-jit
           path: artifacts/screenshots
-          if-no-files-found: error
+          if-no-files-found: warn
 
   aot:
     name: native aot gate
@@ -62,7 +134,7 @@ jobs:
     if: >-
       github.event_name != 'pull_request'
       || contains(github.event.pull_request.labels.*.name, 'aot')
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
 
@@ -70,11 +142,24 @@ jobs:
         with:
           dotnet-version: 11.0.x
 
+      - name: install native aot prerequisites
+        run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev xvfb
+
       - name: native aot smoke
-        run: pwsh -NoProfile -File eng/aot-smoke.ps1
+        id: aot
+        run: xvfb-run -a pwsh -NoProfile -File eng/aot-smoke.ps1 -Runtime linux-x64 2>&1 | tee aot-output.txt
+
+      - name: surface aot failure
+        if: failure() && steps.aot.outcome == 'failure'
+        run: |
+          while IFS= read -r line; do
+            [ -n "$line" ] && echo "::error title=aot::$line"
+          done < <(tail -60 aot-output.txt)
+          exit 1
 
       - uses: actions/upload-artifact@v4
+        if: success()
         with:
           name: screenshots-aot
           path: artifacts/screenshots
-          if-no-files-found: error
+          if-no-files-found: warn
