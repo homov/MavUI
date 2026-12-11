@@ -8,8 +8,8 @@
 |---|---|---|
 | M0 | закрыт | сборка, headless-тесты, Native AOT гейт с побайтовым кадром, `dotnet pack` |
 | M1 | закрыт | 13 headless-тестов, 13 голденов (5 вариантов × 2 плотности + 3 кадра), touch-тест, AOT гейт, `api.json` |
-| M2 | закрыт | 8 контролов форм + `ToolTip`, headless-тесты, визуальные goldens, галерея, `api.json`, CI (build/test/visual + AOT smoke на Linux) |
-| M3 | следующий | — |
+| M2 | закрыт (PR #1) | 8 контролов форм + `ToolTip`, headless/visual tests, gallery, `api.json`, CI; source form-controls goldens добиты в ветке M3 |
+| M3 | в работе (PR #3) | 6 контролов, unit+visual tests, gallery, `api.json`, CI build/test/visual + AOT smoke green; DoD-хвосты: полная density/DPI/RTL evidence по всем M3/M2 контролам, screen-reader/a11y pass, analyzer rules |
 
 ## 0. Замороженные решения
 
@@ -204,7 +204,7 @@ Android: Native AOT там не поддерживается как режим �
 | `ChipGroup` | `Single`, `Multi` | `SelectedItem`, `SelectedItems`, `SelectionMode` |
 | `SegmentedButton` | `Single`, `Multi` | `Items`, `SelectedIndex`, `SelectedIndices`, `Mode` |
 | `RangeSlider` | — | `LowerValue`, `UpperValue`, `Minimum`, `Maximum`, `StepFrequency`, `ShowValueLabel` |
-| `ButtonGroup` | `Standard`, `Connected` | `Items`, `SelectedIndex`, `Mode` |
+| `ButtonGroup` | `Standard`, `Connected` | `Items`, `Mode`, `SelectionMode`, `SelectedIndex`, `SelectedIndices` |
 | `SplitButton` | `Filled`, `Tonal`, `Outlined`, `Elevated` | `Variant`, `Content`, `Menu`, `Command`, `MenuCommand` |
 
 ### M4 — списки и данные (4 + 1 тема)

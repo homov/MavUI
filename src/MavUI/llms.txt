@@ -46,7 +46,7 @@ vocabulary without name prefixes; resources are prefixed `Mav.`.
 | `ChipGroup` | `SelectionMode`: `Single`, `Multi`; `SelectedItem`, `SelectedItems` |
 | `SegmentedButton` | `Mode`: `Single`, `Multi`; `SelectedIndex`, `SelectedIndices`; items are `SegmentedButtonItem` (`Content`, `IsSelected`) |
 | `RangeSlider` | `LowerValue`, `UpperValue`, `Minimum`, `Maximum`, `StepFrequency`, `ShowValueLabel` |
-| `ButtonGroup` | `Mode`: `Standard`, `Connected`; `SelectionMode`, `SelectedIndex` |
+| `ButtonGroup` | `Mode`: `Standard`, `Connected`; `SelectionMode`: `Single`, `Multi`; `SelectedIndex`, `SelectedIndices` |
 | `SplitButton` | `Variant`: `Filled`, `Tonal`, `Outlined`, `Elevated`; `Content`, `Command`, `Menu` (FlyoutBase/MenuFlyout), `MenuCommand` |
 | `ToolTip` | Avalonia `ToolTip` theme override (inverse surface) |
 | `MavTheme` | `Density` |

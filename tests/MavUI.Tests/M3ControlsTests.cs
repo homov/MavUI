@@ -163,6 +163,40 @@ public class M3ControlsTests
     }
 
     [AvaloniaFact]
+    public void Range_slider_inverts_horizontal_keys_in_rtl()
+    {
+        var slider = new RangeSlider
+        {
+            Minimum = 0,
+            Maximum = 100,
+            LowerValue = 50,
+            UpperValue = 80,
+            StepFrequency = 1,
+            Focusable = true,
+            FlowDirection = Avalonia.Media.FlowDirection.RightToLeft,
+        };
+        var window = Show(slider);
+
+        try
+        {
+            slider.Focus();
+            Dispatcher.UIThread.RunJobs();
+
+            window.KeyPress(Key.Left, RawInputModifiers.None);
+            Dispatcher.UIThread.RunJobs();
+            Assert.True(slider.LowerValue > 50);
+
+            window.KeyPress(Key.Right, RawInputModifiers.None);
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(50, slider.LowerValue);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
     public void Split_button_invokes_command()
     {
         var invoked = 0;
