@@ -1,0 +1,98 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:m="using:MavUI.Controls">
+
+  <ControlTheme x:Key="{x:Type m:Surface}" TargetType="m:Surface">
+    <Setter Property="Background" Value="{DynamicResource Mav.Color.Surface}" />
+    <Setter Property="Foreground" Value="{DynamicResource Mav.Color.OnSurface}" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding Shape}"
+                ClipToBounds="True">
+          <ContentPresenter Name="PART_Content"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Padding="{TemplateBinding ContentPadding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:tone-dim">
+      <Setter Property="Background" Value="{DynamicResource Mav.Color.SurfaceDim}" />
+    </Style>
+
+    <Style Selector="^:tone-bright">
+      <Setter Property="Background" Value="{DynamicResource Mav.Color.SurfaceBright}" />
+    </Style>
+
+    <Style Selector="^:tone-container-lowest">
+      <Setter Property="Background" Value="{DynamicResource Mav.Color.SurfaceContainerLowest}" />
+    </Style>
+
+    <Style Selector="^:tone-container-low">
+      <Setter Property="Background" Value="{DynamicResource Mav.Color.SurfaceContainerLow}" />
+    </Style>
+
+    <Style Selector="^:tone-container">
+      <Setter Property="Background" Value="{DynamicResource Mav.Color.SurfaceContainer}" />
+    </Style>
+
+    <Style Selector="^:tone-container-high">
+      <Setter Property="Background" Value="{DynamicResource Mav.Color.SurfaceContainerHigh}" />
+    </Style>
+
+    <Style Selector="^:tone-container-highest">
+      <Setter Property="Background" Value="{DynamicResource Mav.Color.SurfaceContainerHighest}" />
+    </Style>
+
+    <Style Selector="^:tone-primary">
+      <Setter Property="Background" Value="{DynamicResource Mav.Color.Primary}" />
+      <Setter Property="Foreground" Value="{DynamicResource Mav.Color.OnPrimary}" />
+    </Style>
+
+    <Style Selector="^:tone-secondary">
+      <Setter Property="Background" Value="{DynamicResource Mav.Color.Secondary}" />
+      <Setter Property="Foreground" Value="{DynamicResource Mav.Color.OnSecondary}" />
+    </Style>
+
+    <Style Selector="^:tone-tertiary">
+      <Setter Property="Background" Value="{DynamicResource Mav.Color.Tertiary}" />
+      <Setter Property="Foreground" Value="{DynamicResource Mav.Color.OnTertiary}" />
+    </Style>
+
+    <Style Selector="^:tone-error">
+      <Setter Property="Background" Value="{DynamicResource Mav.Color.Error}" />
+      <Setter Property="Foreground" Value="{DynamicResource Mav.Color.OnError}" />
+    </Style>
+
+    <Style Selector="^:elevation1 /template/ Border#PART_Surface">
+      <Setter Property="BoxShadow" Value="{DynamicResource Mav.Elevation.Level1}" />
+    </Style>
+
+    <Style Selector="^:elevation2 /template/ Border#PART_Surface">
+      <Setter Property="BoxShadow" Value="{DynamicResource Mav.Elevation.Level2}" />
+    </Style>
+
+    <Style Selector="^:elevation3 /template/ Border#PART_Surface">
+      <Setter Property="BoxShadow" Value="{DynamicResource Mav.Elevation.Level3}" />
+    </Style>
+
+    <Style Selector="^:elevation4 /template/ Border#PART_Surface">
+      <Setter Property="BoxShadow" Value="{DynamicResource Mav.Elevation.Level4}" />
+    </Style>
+
+    <Style Selector="^:elevation5 /template/ Border#PART_Surface">
+      <Setter Property="BoxShadow" Value="{DynamicResource Mav.Elevation.Level5}" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

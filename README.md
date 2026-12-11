@@ -3,8 +3,9 @@
 Material Design 3 control library for [Avalonia](https://avaloniaui.net) 12, targeting `net11.0`.
 The plan lives in [PLAN.md](PLAN.md).
 
-Status: **M0 — foundation**. Tokens, theme, density profiles, the first control (`Button`) and the
-Native AOT gate exist; the rest of the catalogue is under construction.
+Status: **M1 — core, in progress**. Tokens, theme, density profiles, fonts and the first controls
+(`Button`, `IconButton`, `Icon`, `Card`, `Surface` with `Ripple`) exist; the rest of the catalogue is
+under construction.
 
 ## Layout
 
@@ -68,7 +69,11 @@ binary and compares it byte for byte with the framework-dependent frame. CI runs
 
 ```xml
 <m:Button xmlns:m="using:MavUI.Controls" Variant="Tonal" Content="Tonal" />
+<m:IconButton Variant="Filled" Icon="{m:IconGlyph Settings}" />
 ```
+
+Fonts (Roboto, Material Symbols) are packaged and resolved by URI, no system installation is needed.
+`{m:IconGlyph <Icons member>}` turns a strongly-typed icon into its glyph string.
 
 In C# both `Avalonia.Controls.Button` and `MavUI.Controls.Button` are in scope by default, so alias
 the MavUI one: `using Button = MavUI.Controls.Button;`.

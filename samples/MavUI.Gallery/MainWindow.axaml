@@ -12,6 +12,7 @@
                  FontSize="28"
                  FontWeight="SemiBold"
                  Foreground="{DynamicResource Mav.Color.OnSurface}" />
+
       <TextBlock Text="Buttons"
                  FontSize="14"
                  FontWeight="Medium"
@@ -30,15 +31,75 @@
         <m:Button Variant="Outlined" Content="Disabled" IsEnabled="False" />
       </WrapPanel>
 
+      <TextBlock Text="Icons"
+                 FontSize="14"
+                 FontWeight="Medium"
+                 Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}" />
+
+      <StackPanel Orientation="Horizontal" Spacing="16">
+        <m:Icon Glyph="{m:IconGlyph Add}" />
+        <m:Icon Glyph="{m:IconGlyph Favorite}" IsFilled="True" Foreground="{DynamicResource Mav.Color.Primary}" />
+        <m:Icon Glyph="{m:IconGlyph Settings}" Size="32" />
+        <m:Icon Glyph="{m:IconGlyph Delete}" Size="16" />
+      </StackPanel>
+
+      <TextBlock Text="Icon buttons"
+                 FontSize="14"
+                 FontWeight="Medium"
+                 Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}" />
+
+      <WrapPanel Orientation="Horizontal" ItemSpacing="12" LineSpacing="12">
+        <m:IconButton Icon="{m:IconGlyph Favorite}" />
+        <m:IconButton Variant="Filled" Icon="{m:IconGlyph Settings}" />
+        <m:IconButton Variant="Tonal" Icon="{m:IconGlyph Bookmark}" />
+        <m:IconButton Variant="Outlined" Icon="{m:IconGlyph Edit}" />
+        <m:IconButton IsToggle="True" Icon="{m:IconGlyph Favorite}" />
+        <m:IconButton IsToggle="True" IsChecked="True" Icon="{m:IconGlyph Favorite}" Variant="Tonal" />
+      </WrapPanel>
+
+      <TextBlock Text="Cards"
+                 FontSize="14"
+                 FontWeight="Medium"
+                 Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}" />
+
+      <WrapPanel Orientation="Horizontal" ItemSpacing="16" LineSpacing="16">
+        <m:Card Variant="Filled" Width="240">
+          <StackPanel Spacing="4">
+            <TextBlock Text="Filled card" FontWeight="Medium" />
+            <TextBlock Text="Surface container low, no outline."
+                       FontSize="12"
+                       Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}" />
+          </StackPanel>
+        </m:Card>
+
+        <m:Card Variant="Elevated" Width="240" IsInteractive="True">
+          <StackPanel Spacing="4">
+            <TextBlock Text="Elevated card" FontWeight="Medium" />
+            <TextBlock Text="Interactive, with a shadow."
+                       FontSize="12"
+                       Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}" />
+          </StackPanel>
+        </m:Card>
+
+        <m:Card Variant="Outlined" Width="240">
+          <StackPanel Spacing="4">
+            <TextBlock Text="Outlined card" FontWeight="Medium" />
+            <TextBlock Text="Surface with an outline."
+                       FontSize="12"
+                       Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}" />
+          </StackPanel>
+        </m:Card>
+      </WrapPanel>
+
       <Separator Background="{DynamicResource Mav.Color.OutlineVariant}" />
 
-      <StackPanel Orientation="Horizontal" Spacing="12">
+      <WrapPanel Orientation="Horizontal" ItemSpacing="12" LineSpacing="12">
         <Button Content="Toggle theme" Click="OnToggleTheme" />
         <Button Content="Toggle density" Click="OnToggleDensity" />
         <TextBlock x:Name="Status"
                    VerticalAlignment="Center"
                    Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}" />
-      </StackPanel>
+      </WrapPanel>
     </StackPanel>
   </ScrollViewer>
 </Window>

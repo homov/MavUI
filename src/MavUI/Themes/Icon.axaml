@@ -1,0 +1,31 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:m="using:MavUI.Controls">
+
+  <ControlTheme x:Key="{x:Type m:Icon}" TargetType="m:Icon">
+    <Setter Property="FontFamily" Value="{DynamicResource Mav.Font.Icon}" />
+    <Setter Property="Foreground" Value="{DynamicResource Mav.Color.OnSurfaceVariant}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Width="{TemplateBinding Size}" Height="{TemplateBinding Size}">
+          <TextBlock Name="PART_Glyph"
+                     Text="{TemplateBinding Glyph}"
+                     FontFamily="{TemplateBinding FontFamily}"
+                     FontSize="{TemplateBinding Size}"
+                     Foreground="{TemplateBinding Foreground}"
+                     TextAlignment="Center"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:filled /template/ TextBlock#PART_Glyph">
+      <Setter Property="FontFamily" Value="{DynamicResource Mav.Font.IconFilled}" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

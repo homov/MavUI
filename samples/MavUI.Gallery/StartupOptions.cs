@@ -15,12 +15,16 @@ internal sealed class StartupOptions
     /// <summary>Layout profile: <c>desktop</c> or <c>android</c>.</summary>
     internal string Profile { get; private init; } = "desktop";
 
+    /// <summary>Requested theme variant: <c>light</c> or <c>dark</c>.</summary>
+    internal string Theme { get; private init; } = "light";
+
     internal bool IsAndroid => Profile.Equals("android", StringComparison.OrdinalIgnoreCase);
 
     internal static StartupOptions Parse(string[] args)
     {
         string? screenshot = null;
         var profile = "desktop";
+        var theme = "light";
 
         for (var i = 0; i < args.Length; i++)
         {
@@ -44,16 +48,27 @@ internal sealed class StartupOptions
             {
                 profile = arg["--profile=".Length..];
             }
+            else if (arg is "--theme" or "-t" && i + 1 < args.Length)
+            {
+                theme = args[++i];
+            }
+            else if (arg.StartsWith("--theme=", StringComparison.Ordinal))
+            {
+                theme = arg["--theme=".Length..];
+            }
         }
 
         Current = new StartupOptions
         {
             ScreenshotPath = string.IsNullOrWhiteSpace(screenshot) ? null : screenshot,
             Profile = profile,
+            Theme = theme,
         };
 
         return Current;
     }
+
+    internal bool IsDarkTheme => Theme.Equals("dark", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>Resolves the screenshot path against the current directory.</summary>
     internal string ResolveScreenshotPath() =>

@@ -23,7 +23,8 @@
                 Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{TemplateBinding CornerRadius}">
+                CornerRadius="{TemplateBinding CornerRadius}"
+                ClipToBounds="True">
           <Panel>
             <Border Name="PART_StateLayer"
                     Background="{TemplateBinding Foreground}"
@@ -36,6 +37,10 @@
                                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                 VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
             </Border>
+            <m:Ripple Name="PART_Ripple"
+                      Fill="{TemplateBinding Foreground}"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Stretch" />
           </Panel>
         </Border>
       </ControlTemplate>
@@ -64,23 +69,23 @@
     </Style>
 
     <Style Selector="^:elevated /template/ Border#PART_Surface">
-      <Setter Property="BoxShadow" Value="0 1 2 0 #14000000, 0 1 3 1 #0D000000" />
+      <Setter Property="BoxShadow" Value="{DynamicResource Mav.Elevation.Level1}" />
     </Style>
 
     <Style Selector="^:pointerover /template/ Border#PART_StateLayer">
-      <Setter Property="Opacity" Value="0.08" />
+      <Setter Property="Opacity" Value="{DynamicResource Mav.State.Hover}" />
     </Style>
 
     <Style Selector="^:pressed /template/ Border#PART_StateLayer">
-      <Setter Property="Opacity" Value="0.12" />
+      <Setter Property="Opacity" Value="{DynamicResource Mav.State.Pressed}" />
     </Style>
 
     <Style Selector="^:focus /template/ Border#PART_StateLayer">
-      <Setter Property="Opacity" Value="0.12" />
+      <Setter Property="Opacity" Value="{DynamicResource Mav.State.Pressed}" />
     </Style>
 
     <Style Selector="^:disabled">
-      <Setter Property="Opacity" Value="0.38" />
+      <Setter Property="Opacity" Value="{DynamicResource Mav.State.DisabledContent}" />
       <Setter Property="Cursor" Value="Arrow" />
     </Style>
   </ControlTheme>

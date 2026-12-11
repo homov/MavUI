@@ -1,0 +1,73 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:m="using:MavUI.Controls">
+
+  <ControlTheme x:Key="{x:Type m:Card}" TargetType="m:Card">
+    <Setter Property="Background" Value="{DynamicResource Mav.Color.SurfaceContainerLow}" />
+    <Setter Property="Foreground" Value="{DynamicResource Mav.Color.OnSurface}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Mav.Shape.Medium}" />
+    <Setter Property="ContentPadding" Value="16" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Surface"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                ClipToBounds="True">
+          <Panel>
+            <Border Name="PART_StateLayer"
+                    Background="{TemplateBinding Foreground}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Opacity="0" />
+            <ContentPresenter Name="PART_Content"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Padding="{TemplateBinding ContentPadding}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+            <m:Ripple Name="PART_Ripple" Fill="{TemplateBinding Foreground}" />
+          </Panel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:elevated">
+      <Setter Property="Background" Value="{DynamicResource Mav.Color.SurfaceContainerLow}" />
+    </Style>
+
+    <Style Selector="^:elevated /template/ Border#PART_Surface">
+      <Setter Property="BoxShadow" Value="{DynamicResource Mav.Elevation.Level1}" />
+    </Style>
+
+    <Style Selector="^:outlined">
+      <Setter Property="Background" Value="{DynamicResource Mav.Color.Surface}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Mav.Color.OutlineVariant}" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+    <Style Selector="^:interactive">
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style Selector="^:interactive:pointerover /template/ Border#PART_StateLayer">
+      <Setter Property="Opacity" Value="{DynamicResource Mav.State.Hover}" />
+    </Style>
+
+    <Style Selector="^:interactive:pressed /template/ Border#PART_StateLayer">
+      <Setter Property="Opacity" Value="{DynamicResource Mav.State.Pressed}" />
+    </Style>
+
+    <Style Selector="^:interactive:focus /template/ Border#PART_StateLayer">
+      <Setter Property="Opacity" Value="{DynamicResource Mav.State.Focus}" />
+    </Style>
+
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource Mav.State.DisabledContent}" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

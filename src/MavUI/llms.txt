@@ -21,6 +21,7 @@ vocabulary without name prefixes; resources are prefixed `Mav.`.
 
 ```xml
 <m:Button xmlns:m="using:MavUI.Controls" Variant="Filled" Content="Save" />
+<m:Icon Glyph="{m:IconGlyph Add}" />
 ```
 
 ## Available today
@@ -28,7 +29,11 @@ vocabulary without name prefixes; resources are prefixed `Mav.`.
 | Type | Members |
 |---|---|
 | `Button` | `Variant`: `Filled`, `Tonal`, `Outlined`, `Text`, `Elevated` |
-| `ButtonVariant` | the enum above |
+| `IconButton` | `Variant`: `Standard`, `Filled`, `Tonal`, `Outlined`; `Icon`, `IsToggle`, `IsChecked` |
+| `Icon` | `Glyph`, `Size`, `IsFilled` |
+| `Icons` | 4304 Material Symbols members; `{m:IconGlyph Add}` in XAML, `Icons.Add.ToGlyph()` in C# |
+| `Card` | `Variant`: `Filled`, `Elevated`, `Outlined`; `IsInteractive`, `Command`, `ContentPadding` |
+| `Surface` | `Tone`: `Surface`, `Dim`, `Bright`, `Container*`, `Primary`, `Secondary`, `Tertiary`, `Error`; `Elevation` 0–5, `Shape`, `ContentPadding` |
 | `MavTheme` | `Density` |
 | `Density` | `Compact`, `Standard`, `Comfortable` |
 

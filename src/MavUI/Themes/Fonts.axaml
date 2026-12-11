@@ -1,0 +1,9 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Families are resolved by URI, not by system font lookup, so the package is self-contained. -->
+  <FontFamily x:Key="Mav.Font.Body">avares://MavUI/Assets/Fonts#Roboto</FontFamily>
+  <FontFamily x:Key="Mav.Font.Icon">avares://MavUI/Assets/Fonts#Material Symbols Outlined</FontFamily>
+  <FontFamily x:Key="Mav.Font.IconFilled">avares://MavUI/Assets/Fonts#Material Symbols Outlined Filled</FontFamily>
+
+</ResourceDictionary>

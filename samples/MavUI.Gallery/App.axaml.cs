@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media.Imaging;
+using Avalonia.Styling;
 using Avalonia.Threading;
 using MavUI.Theming;
 
@@ -15,6 +16,8 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
+        RequestedThemeVariant = StartupOptions.Current.IsDarkTheme ? ThemeVariant.Dark : ThemeVariant.Light;
+
         Theme = new MavTheme();
 
         if (StartupOptions.Current.IsAndroid)
