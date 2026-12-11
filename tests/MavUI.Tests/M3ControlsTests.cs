@@ -3,9 +3,11 @@ using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Automation.Provider;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
+using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using ToggleButton = Avalonia.Controls.Primitives.ToggleButton;
@@ -425,7 +427,7 @@ public class M3ControlsTests
         var group = new ButtonGroup
         {
             Mode = ButtonGroupMode.Connected,
-            FlowDirection = FlowDirection.RightToLeft,
+            FlowDirection = Avalonia.Media.FlowDirection.RightToLeft,
             Items =
             {
                 new ToggleButton { Content = "Day" },
