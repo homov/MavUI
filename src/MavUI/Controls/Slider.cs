@@ -109,7 +109,7 @@ public class Slider : RangeBase
 
         _dragging = true;
         PseudoClasses.Set(":dragging", true);
-        e.Pointer.Capture(_area);
+        e.Pointer.Capture(this);
         SetValueFromPoint(e.GetPosition(_area).X);
         e.Handled = true;
     }

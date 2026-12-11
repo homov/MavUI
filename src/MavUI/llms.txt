@@ -42,6 +42,12 @@ vocabulary without name prefixes; resources are prefixed `Mav.`.
 | `Divider` | `Orientation`, `Inset` |
 | `Badge` | `Variant`: `Dot`, `Small`, `Large`; `Value`, `MaxValue`, `Placement`; attached `Badge.Target` |
 | `ProgressIndicator` | `Shape`: `Linear`, `Circular`; `Value`, `IsIndeterminate`, `ShowTrack`, `ShowStopIndicator` |
+| `Chip` | `Variant`: `Assist`, `Filter`, `Input`, `Suggestion`; `Label`, `LeadingIcon`, `TrailingIcon`, `IsSelected`, `IsElevated` (Filter/Input toggle on click) |
+| `ChipGroup` | `SelectionMode`: `Single`, `Multi`; `SelectedItem`, `SelectedItems` |
+| `SegmentedButton` | `Mode`: `Single`, `Multi`; `SelectedIndex`, `SelectedIndices`; items are `SegmentedButtonItem` (`Content`, `IsSelected`) |
+| `RangeSlider` | `LowerValue`, `UpperValue`, `Minimum`, `Maximum`, `StepFrequency`, `ShowValueLabel` |
+| `ButtonGroup` | `Mode`: `Standard`, `Connected`; `SelectionMode`: `Single`, `Multi`; `SelectedIndex`, `SelectedIndices`; connected mode applies segmented corner radii (RTL-aware) |
+| `SplitButton` | `Variant`: `Filled`, `Tonal`, `Outlined`, `Elevated`; `Content`, `Command`, `Menu` (FlyoutBase/MenuFlyout), `MenuCommand` |
 | `ToolTip` | Avalonia `ToolTip` theme override (inverse surface) |
 | `MavTheme` | `Density` |
 | `Density` | `Compact`, `Standard`, `Comfortable` |

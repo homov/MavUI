@@ -8,7 +8,8 @@
 |---|---|---|
 | M0 | закрыт | сборка, headless-тесты, Native AOT гейт с побайтовым кадром, `dotnet pack` |
 | M1 | закрыт | 13 headless-тестов, 13 голденов (5 вариантов × 2 плотности + 3 кадра), touch-тест, AOT гейт, `api.json` |
-| M2 | следующий | — |
+| M2 | закрыт (PR #1) | 8 контролов форм + `ToolTip`, headless/visual tests, gallery, `api.json`, CI; source form-controls goldens + compact/RTL goldens добиты в ветке M3 |
+| M3 | в работе (PR #3) | 6 контролов, unit+visual tests, gallery, `api.json`, CI build/test/visual + AOT smoke green; M2/M3 theme literals tokenized + `ThemeLiteralGuardTests` (layout literals + StaticResource-on-density-tokens guard); M3/M2 compact+RTL goldens (incl. dark variants for M3); ButtonGroup connected segmented corners (RTL-aware) + selection/shape tests; automation peers/code a11y audit. DoD-хвосты: true 2.0 DPI RenderScaling evidence (headless sandbox limitation), manual screen-reader pass, Roslyn analyzer package (`MAV0004/0005`) |
 
 ## 0. Замороженные решения
 
@@ -203,7 +204,7 @@ Android: Native AOT там не поддерживается как режим �
 | `ChipGroup` | `Single`, `Multi` | `SelectedItem`, `SelectedItems`, `SelectionMode` |
 | `SegmentedButton` | `Single`, `Multi` | `Items`, `SelectedIndex`, `SelectedIndices`, `Mode` |
 | `RangeSlider` | — | `LowerValue`, `UpperValue`, `Minimum`, `Maximum`, `StepFrequency`, `ShowValueLabel` |
-| `ButtonGroup` | `Standard`, `Connected` | `Items`, `SelectedIndex`, `Mode` |
+| `ButtonGroup` | `Standard`, `Connected` | `Items`, `Mode`, `SelectionMode`, `SelectedIndex`, `SelectedIndices` |
 | `SplitButton` | `Filled`, `Tonal`, `Outlined`, `Elevated` | `Variant`, `Content`, `Menu`, `Command`, `MenuCommand` |
 
 ### M4 — списки и данные (4 + 1 тема)

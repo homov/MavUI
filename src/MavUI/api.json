@@ -120,6 +120,81 @@
       "events": []
     },
     {
+      "name": "ButtonGroup",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Controls.ItemsControl",
+      "summary": "Material Design 3 button group. Buttons can be arranged as a standard or connected group. In connected mode, ToggleButton children participate in single/multi selection.",
+      "pseudoClasses": [
+        ":standard",
+        ":connected",
+        ":single",
+        ":multi"
+      ],
+      "properties": [
+        {
+          "name": "Mode",
+          "type": "ButtonGroupMode",
+          "summary": "Gets or sets the layout mode.",
+          "default": "Standard"
+        },
+        {
+          "name": "SelectionMode",
+          "type": "ButtonGroupSelectionMode",
+          "summary": "Gets or sets the selection mode used by connected groups.",
+          "default": "Single"
+        },
+        {
+          "name": "SelectedIndex",
+          "type": "int",
+          "summary": "Gets or sets the selected index in single-selection mode.",
+          "default": "-1"
+        },
+        {
+          "name": "SelectedIndices",
+          "type": "IList",
+          "summary": "Gets or sets selected indices in multi-selection mode."
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "ButtonGroupAutomationPeer",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Automation.Peers.ControlAutomationPeer",
+      "summary": "Automation peer for ButtonGroup.",
+      "pseudoClasses": [],
+      "properties": [],
+      "events": []
+    },
+    {
+      "name": "ButtonGroupMode",
+      "namespace": "MavUI.Controls",
+      "kind": "enum",
+      "summary": "Layout mode for ButtonGroup.",
+      "pseudoClasses": [],
+      "properties": [],
+      "events": [],
+      "members": [
+        "Standard",
+        "Connected"
+      ]
+    },
+    {
+      "name": "ButtonGroupSelectionMode",
+      "namespace": "MavUI.Controls",
+      "kind": "enum",
+      "summary": "Selection behavior for a connected ButtonGroup.",
+      "pseudoClasses": [],
+      "properties": [],
+      "events": [],
+      "members": [
+        "Single",
+        "Multi"
+      ]
+    },
+    {
       "name": "ButtonVariant",
       "namespace": "MavUI.Controls",
       "kind": "enum",
@@ -247,6 +322,140 @@
         }
       ],
       "events": []
+    },
+    {
+      "name": "Chip",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Controls.Button",
+      "summary": "Material Design 3 chip. Assist and suggestion chips act as actions; filter and input chips can also toggle IsSelected when clicked.",
+      "pseudoClasses": [
+        ":assist",
+        ":filter",
+        ":input",
+        ":suggestion",
+        ":elevated",
+        ":selected"
+      ],
+      "properties": [
+        {
+          "name": "Variant",
+          "type": "ChipVariant",
+          "summary": "Gets or sets the visual/behavior variant.",
+          "default": "Assist"
+        },
+        {
+          "name": "Label",
+          "type": "string",
+          "summary": "Gets or sets the chip label."
+        },
+        {
+          "name": "LeadingIcon",
+          "type": "string",
+          "summary": "Gets or sets the leading icon glyph."
+        },
+        {
+          "name": "TrailingIcon",
+          "type": "string",
+          "summary": "Gets or sets the trailing icon glyph."
+        },
+        {
+          "name": "IsSelected",
+          "type": "bool",
+          "summary": "Gets or sets whether the chip is selected.",
+          "default": false
+        },
+        {
+          "name": "IsElevated",
+          "type": "bool",
+          "summary": "Gets or sets whether the chip uses the elevated container.",
+          "default": false
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "ChipAutomationPeer",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Automation.Peers.ControlAutomationPeer",
+      "summary": "Automation peer for Chip.",
+      "pseudoClasses": [],
+      "properties": [
+        {
+          "name": "ToggleState",
+          "type": "ToggleState"
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "ChipGroup",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Controls.ItemsControl",
+      "summary": "Groups Chip controls and manages single or multiple selection.",
+      "pseudoClasses": [
+        ":single",
+        ":multi"
+      ],
+      "properties": [
+        {
+          "name": "SelectionMode",
+          "type": "ChipGroupSelectionMode",
+          "summary": "Gets or sets the selection mode.",
+          "default": "Single"
+        },
+        {
+          "name": "SelectedItem",
+          "type": "object",
+          "summary": "Gets or sets the selected item in single-selection mode."
+        },
+        {
+          "name": "SelectedItems",
+          "type": "IList",
+          "summary": "Gets or sets the selected items in multi-selection mode."
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "ChipGroupAutomationPeer",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Automation.Peers.ControlAutomationPeer",
+      "summary": "Automation peer for ChipGroup.",
+      "pseudoClasses": [],
+      "properties": [],
+      "events": []
+    },
+    {
+      "name": "ChipGroupSelectionMode",
+      "namespace": "MavUI.Controls",
+      "kind": "enum",
+      "summary": "Selection behavior for ChipGroup.",
+      "pseudoClasses": [],
+      "properties": [],
+      "events": [],
+      "members": [
+        "Single",
+        "Multi"
+      ]
+    },
+    {
+      "name": "ChipVariant",
+      "namespace": "MavUI.Controls",
+      "kind": "enum",
+      "summary": "Material Design 3 chip variants.",
+      "pseudoClasses": [],
+      "properties": [],
+      "events": [],
+      "members": [
+        "Assist",
+        "Filter",
+        "Input",
+        "Suggestion"
+      ]
     },
     {
       "name": "Divider",
@@ -4869,6 +5078,65 @@
       "events": []
     },
     {
+      "name": "RangeSlider",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Controls.Primitives.TemplatedControl",
+      "summary": "Material Design 3 range slider. The user selects a lower and upper value on a shared track.",
+      "pseudoClasses": [
+        ":dragging"
+      ],
+      "properties": [
+        {
+          "name": "LowerValue",
+          "type": "double",
+          "summary": "Gets or sets the lower selected value.",
+          "default": "0"
+        },
+        {
+          "name": "UpperValue",
+          "type": "double",
+          "summary": "Gets or sets the upper selected value.",
+          "default": "100"
+        },
+        {
+          "name": "Minimum",
+          "type": "double",
+          "summary": "Gets or sets the minimum value.",
+          "default": "0"
+        },
+        {
+          "name": "Maximum",
+          "type": "double",
+          "summary": "Gets or sets the maximum value.",
+          "default": "100"
+        },
+        {
+          "name": "StepFrequency",
+          "type": "double",
+          "summary": "Gets or sets the snap increment, or zero for continuous.",
+          "default": "0"
+        },
+        {
+          "name": "ShowValueLabel",
+          "type": "bool",
+          "summary": "Gets or sets whether current values are shown above thumbs.",
+          "default": false
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "RangeSliderAutomationPeer",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Automation.Peers.ControlAutomationPeer",
+      "summary": "Automation peer for RangeSlider.",
+      "pseudoClasses": [],
+      "properties": [],
+      "events": []
+    },
+    {
       "name": "Ripple",
       "namespace": "MavUI.Controls",
       "kind": "class",
@@ -4884,6 +5152,79 @@
         }
       ],
       "events": []
+    },
+    {
+      "name": "SegmentedButton",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Controls.ItemsControl",
+      "summary": "Material Design 3 segmented button row.",
+      "pseudoClasses": [
+        ":single",
+        ":multi"
+      ],
+      "properties": [
+        {
+          "name": "Mode",
+          "type": "SegmentedButtonMode",
+          "summary": "Gets or sets the selection mode.",
+          "default": "Single"
+        },
+        {
+          "name": "SelectedIndex",
+          "type": "int",
+          "summary": "Gets or sets the selected segment index in single-select mode.",
+          "default": "-1"
+        },
+        {
+          "name": "SelectedIndices",
+          "type": "IList",
+          "summary": "Gets or sets selected indices in multi-select mode."
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "SegmentedButtonAutomationPeer",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Automation.Peers.ControlAutomationPeer",
+      "summary": "Automation peer for SegmentedButton.",
+      "pseudoClasses": [],
+      "properties": [],
+      "events": []
+    },
+    {
+      "name": "SegmentedButtonItem",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Controls.Button",
+      "summary": "A single segment inside SegmentedButton.",
+      "pseudoClasses": [
+        ":selected"
+      ],
+      "properties": [
+        {
+          "name": "IsSelected",
+          "type": "bool",
+          "summary": "Gets or sets whether the segment is selected.",
+          "default": false
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "SegmentedButtonMode",
+      "namespace": "MavUI.Controls",
+      "kind": "enum",
+      "summary": "Selection behavior for SegmentedButton.",
+      "pseudoClasses": [],
+      "properties": [],
+      "events": [],
+      "members": [
+        "Single",
+        "Multi"
+      ]
     },
     {
       "name": "Slider",
@@ -4950,6 +5291,63 @@
           "type": "double"
         }
       ],
+      "events": []
+    },
+    {
+      "name": "SplitButton",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Controls.Primitives.TemplatedControl",
+      "summary": "Material Design 3 split button: a primary action paired with a secondary menu trigger.",
+      "pseudoClasses": [
+        ":filled",
+        ":tonal",
+        ":outlined",
+        ":elevated"
+      ],
+      "properties": [
+        {
+          "name": "Variant",
+          "type": "ButtonVariant",
+          "summary": "Gets or sets the visual variant.",
+          "default": "Filled"
+        },
+        {
+          "name": "Content",
+          "type": "object",
+          "summary": "Gets or sets the primary action content."
+        },
+        {
+          "name": "Menu",
+          "type": "FlyoutBase",
+          "summary": "Gets or sets the flyout/menu shown by the secondary action."
+        },
+        {
+          "name": "Command",
+          "type": "ICommand",
+          "summary": "Gets or sets the primary action command."
+        },
+        {
+          "name": "CommandParameter",
+          "type": "object",
+          "summary": "Gets or sets the primary action command parameter."
+        },
+        {
+          "name": "MenuCommand",
+          "type": "ICommand",
+          "summary": "Gets or sets the command executed when the secondary action is pressed."
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "SplitButtonAutomationPeer",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Automation.Peers.ControlAutomationPeer",
+      "summary": "Automation peer for SplitButton.",
+      "pseudoClasses": [],
+      "properties": [],
       "events": []
     },
     {

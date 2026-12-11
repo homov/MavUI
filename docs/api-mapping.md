@@ -22,6 +22,12 @@ dotnet run --project src/MavUI.ApiGen -- src/MavUI/api.json
 | `Divider` | Divider | `TemplatedControl` | `Orientation`, `Inset` |
 | `Badge` | Badge | `TemplatedControl` | `Variant` Dot/Small/Large, `Value`, `MaxValue`, `Placement`; attach with `Badge.Target` |
 | `ProgressIndicator` | Progress indicator | `RangeBase` | `Shape` Linear/Circular, `IsIndeterminate`, `ShowTrack`, `ShowStopIndicator` |
+| `Chip` | Chip | `Avalonia.Controls.Button` | `Variant` Assist/Filter/Input/Suggestion; `Label`, `LeadingIcon`/`TrailingIcon`, `IsSelected`, `IsElevated`; Filter/Input toggle selection on click |
+| `ChipGroup` | Chip set | `ItemsControl` | `SelectionMode` Single/Multi; tracks `SelectedItem`/`SelectedItems` for contained chips |
+| `SegmentedButton` | Segmented button | `ItemsControl` | `Mode` Single/Multi; `SelectedIndex`/`SelectedIndices`; segments are `SegmentedButtonItem` |
+| `RangeSlider` | Slider (range) | `TemplatedControl` | `LowerValue`/`UpperValue` on shared track; `Minimum`/`Maximum`, `StepFrequency`, `ShowValueLabel` |
+| `ButtonGroup` | Button group | `ItemsControl` | `Mode` Standard/Connected; `SelectionMode` Single/Multi; `SelectedIndex`/`SelectedIndices` for connected toggle groups; connected segmented corner radii (RTL-aware) |
+| `SplitButton` | Split button | `TemplatedControl` | Primary action (`Content`/`Command`) plus secondary `Menu` flyout (`MenuFlyout`); `Variant` filled/tonal/outlined/elevated |
 | `ToolTip` | Tooltip | Avalonia `ToolTip` (theme override) | Inverse-surface tooltip style |
 | `StateLayer` | State layer | `Border` | Infrastructure: follows the templated host; hover 0.08, focus 0.12, pressed 0.12 |
 | `FocusRing` | Focus indicator | `Control` | Infrastructure: visible on `:focus-visible` only, drawn outside the surface |

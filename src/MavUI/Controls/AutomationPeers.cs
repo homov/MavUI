@@ -170,3 +170,109 @@ public class SliderAutomationPeer(Slider owner) : ControlAutomationPeer(owner), 
     /// <inheritdoc />
     public void SetValue(double value) => Slider.SetCurrentValue(Slider.ValueProperty, value);
 }
+
+/// <summary>Automation peer for <see cref="Chip"/>.</summary>
+public class ChipAutomationPeer(Chip owner) : ControlAutomationPeer(owner), IToggleProvider, IInvokeProvider
+{
+    private Chip Chip => (Chip)Owner;
+
+    /// <inheritdoc />
+    protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Button;
+
+    /// <inheritdoc />
+    protected override string GetClassNameCore() => nameof(Chip);
+
+    /// <inheritdoc />
+    protected override string? GetNameCore()
+    {
+        var name = base.GetNameCore();
+        return string.IsNullOrEmpty(name) ? Chip.Label : name;
+    }
+
+    /// <inheritdoc />
+    public ToggleState ToggleState => Chip.IsSelected ? ToggleState.On : ToggleState.Off;
+
+    /// <inheritdoc />
+    public void Toggle() => Chip.SetCurrentValue(Chip.IsSelectedProperty, !Chip.IsSelected);
+
+    /// <inheritdoc />
+    public void Invoke() => Chip.PerformClick();
+}
+
+/// <summary>Automation peer for <see cref="RangeSlider"/>.</summary>
+public class RangeSliderAutomationPeer(RangeSlider owner) : ControlAutomationPeer(owner)
+{
+    /// <inheritdoc />
+    protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Group;
+
+    /// <inheritdoc />
+    protected override string GetClassNameCore() => nameof(RangeSlider);
+
+    /// <inheritdoc />
+    protected override string? GetNameCore()
+    {
+        var name = base.GetNameCore();
+        if (!string.IsNullOrEmpty(name))
+            return name;
+        var slider = (RangeSlider)Owner;
+        return string.Create(CultureInfo.CurrentCulture, $"Range {slider.LowerValue:0.##} to {slider.UpperValue:0.##}");
+    }
+}
+
+/// <summary>Automation peer for <see cref="SegmentedButton"/>.</summary>
+public class SegmentedButtonAutomationPeer(SegmentedButton owner) : ControlAutomationPeer(owner)
+{
+    /// <inheritdoc />
+    protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.List;
+
+    /// <inheritdoc />
+    protected override string GetClassNameCore() => nameof(SegmentedButton);
+}
+
+/// <summary>Automation peer for <see cref="SplitButton"/>.</summary>
+public class SplitButtonAutomationPeer(SplitButton owner) : ControlAutomationPeer(owner), IInvokeProvider
+{
+    private SplitButton Button => (SplitButton)Owner;
+
+    /// <inheritdoc />
+    protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.SplitButton;
+
+    /// <inheritdoc />
+    protected override string GetClassNameCore() => nameof(SplitButton);
+
+    /// <inheritdoc />
+    protected override string? GetNameCore()
+    {
+        var name = base.GetNameCore();
+        return string.IsNullOrEmpty(name) ? Button.Content?.ToString() : name;
+    }
+
+    /// <inheritdoc />
+    public void Invoke()
+    {
+        var command = Button.Command;
+        var parameter = Button.CommandParameter;
+        if (command?.CanExecute(parameter) == true)
+            command.Execute(parameter);
+    }
+}
+
+/// <summary>Automation peer for <see cref="ChipGroup"/>.</summary>
+public class ChipGroupAutomationPeer(ChipGroup owner) : ControlAutomationPeer(owner)
+{
+    /// <inheritdoc />
+    protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.List;
+
+    /// <inheritdoc />
+    protected override string GetClassNameCore() => nameof(ChipGroup);
+}
+
+/// <summary>Automation peer for <see cref="ButtonGroup"/>.</summary>
+public class ButtonGroupAutomationPeer(ButtonGroup owner) : ControlAutomationPeer(owner)
+{
+    /// <inheritdoc />
+    protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Group;
+
+    /// <inheritdoc />
+    protected override string GetClassNameCore() => nameof(ButtonGroup);
+}

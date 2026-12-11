@@ -90,7 +90,15 @@ public class TextField : TemplatedControl
         AvaloniaProperty.Register<TextField, Thickness>(nameof(ContentPadding));
 
     private TextBox? _textBox;
-    private Button? _clearButton;
+    private Avalonia.Controls.Button? _clearButton;
+    private Icon? _leadingIcon;
+    private Icon? _trailingIcon;
+    private TextBlock? _prefixText;
+    private TextBlock? _suffixText;
+    private TextBlock? _supportingText;
+    private TextBlock? _errorText;
+    private Panel? _messagesPanel;
+    private TextBlock? _labelText;
     private bool _syncing;
 
     static TextField()
@@ -236,7 +244,15 @@ public class TextField : TemplatedControl
             _clearButton.Click -= OnClearClick;
 
         _textBox = e.NameScope.Find<TextBox>("PART_TextBox");
-        _clearButton = e.NameScope.Find<Button>("PART_Clear");
+        _clearButton = e.NameScope.Find<Avalonia.Controls.Button>("PART_Clear");
+        _leadingIcon = e.NameScope.Find<Icon>("PART_Leading");
+        _trailingIcon = e.NameScope.Find<Icon>("PART_Trailing");
+        _prefixText = e.NameScope.Find<TextBlock>("PART_Prefix");
+        _suffixText = e.NameScope.Find<TextBlock>("PART_Suffix");
+        _supportingText = e.NameScope.Find<TextBlock>("PART_Supporting");
+        _errorText = e.NameScope.Find<TextBlock>("PART_Error");
+        _messagesPanel = e.NameScope.Find<Panel>("PART_Messages");
+        _labelText = e.NameScope.Find<TextBlock>("PART_Label");
 
         if (_textBox is not null)
         {
@@ -315,27 +331,22 @@ public class TextField : TemplatedControl
 
     private void UpdateIcons()
     {
-        var leading = this.FindControl<Icon>("PART_Leading");
-        var trailing = this.FindControl<Icon>("PART_Trailing");
-        var prefix = this.FindControl<TextBlock>("PART_Prefix");
-        var suffix = this.FindControl<TextBlock>("PART_Suffix");
+        if (_leadingIcon is not null)
+            _leadingIcon.IsVisible = !string.IsNullOrEmpty(LeadingIcon);
 
-        if (leading is not null)
-            leading.IsVisible = !string.IsNullOrEmpty(LeadingIcon);
+        if (_trailingIcon is not null)
+            _trailingIcon.IsVisible = !string.IsNullOrEmpty(TrailingIcon);
 
-        if (trailing is not null)
-            trailing.IsVisible = !string.IsNullOrEmpty(TrailingIcon);
-
-        if (prefix is not null)
+        if (_prefixText is not null)
         {
-            prefix.Text = Prefix;
-            prefix.IsVisible = !string.IsNullOrEmpty(Prefix);
+            _prefixText.Text = Prefix;
+            _prefixText.IsVisible = !string.IsNullOrEmpty(Prefix);
         }
 
-        if (suffix is not null)
+        if (_suffixText is not null)
         {
-            suffix.Text = Suffix;
-            suffix.IsVisible = !string.IsNullOrEmpty(Suffix);
+            _suffixText.Text = Suffix;
+            _suffixText.IsVisible = !string.IsNullOrEmpty(Suffix);
         }
     }
 
@@ -356,30 +367,25 @@ public class TextField : TemplatedControl
             _clearButton.IsHitTestVisible = _clearButton.IsVisible;
         }
 
-        var supporting = this.FindControl<TextBlock>("PART_Supporting");
-        var error = this.FindControl<TextBlock>("PART_Error");
-        var messages = this.FindControl<Panel>("PART_Messages");
-
         var showSupporting = !IsError && !string.IsNullOrEmpty(SupportingText);
         var showError = IsError && !string.IsNullOrEmpty(ErrorText);
 
-        if (supporting is not null)
+        if (_supportingText is not null)
         {
-            supporting.Text = SupportingText;
-            supporting.IsVisible = showSupporting;
+            _supportingText.Text = SupportingText;
+            _supportingText.IsVisible = showSupporting;
         }
 
-        if (error is not null)
+        if (_errorText is not null)
         {
-            error.Text = ErrorText;
-            error.IsVisible = showError;
+            _errorText.Text = ErrorText;
+            _errorText.IsVisible = showError;
         }
 
-        if (messages is not null)
-            messages.IsVisible = showSupporting || showError;
+        if (_messagesPanel is not null)
+            _messagesPanel.IsVisible = showSupporting || showError;
 
-        var label = this.FindControl<TextBlock>("PART_Label");
-        if (label is not null)
-            label.IsVisible = !string.IsNullOrEmpty(Label);
+        if (_labelText is not null)
+            _labelText.IsVisible = !string.IsNullOrEmpty(Label);
     }
 }

@@ -107,7 +107,7 @@ public class FormControlsTests
 
         try
         {
-            Assert.Null(box.IsChecked);
+            Assert.False(box.IsChecked);
             Click(window, box);
             Assert.True(box.IsChecked);
             Click(window, box);

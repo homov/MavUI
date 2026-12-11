@@ -115,10 +115,15 @@ public class Badge : TemplatedControl
     /// <inheritdoc />
     protected override AutomationPeer OnCreateAutomationPeer() => new BadgeAutomationPeer(this);
 
+    private Border? _pill;
+    private TextBlock? _text;
+
     /// <inheritdoc />
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
+        _pill = e.NameScope.Find<Border>("PART_Pill");
+        _text = e.NameScope.Find<TextBlock>("PART_Text");
         UpdateState();
     }
 
@@ -143,16 +148,13 @@ public class Badge : TemplatedControl
         PseudoClasses.Set(":small", variant == BadgeVariant.Small);
         PseudoClasses.Set(":large", variant == BadgeVariant.Large);
 
-        var pill = this.FindControl<Border>("PART_Pill");
-        var text = this.FindControl<TextBlock>("PART_Text");
+        if (_pill is not null)
+            _pill.IsVisible = variant == BadgeVariant.Dot || Value > 0;
 
-        if (pill is not null)
-            pill.IsVisible = variant == BadgeVariant.Dot || Value > 0;
-
-        if (text is not null)
+        if (_text is not null)
         {
-            text.IsVisible = variant != BadgeVariant.Dot;
-            text.Text = Value > MaxValue
+            _text.IsVisible = variant != BadgeVariant.Dot;
+            _text.Text = Value > MaxValue
                 ? string.Create(CultureInfo.CurrentCulture, $"{MaxValue}+")
                 : Value.ToString(CultureInfo.CurrentCulture);
         }

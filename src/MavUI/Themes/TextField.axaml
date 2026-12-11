@@ -6,7 +6,7 @@
     <Setter Property="Background" Value="{DynamicResource Mav.Color.SurfaceContainerHighest}" />
     <Setter Property="Foreground" Value="{DynamicResource Mav.Color.OnSurface}" />
     <Setter Property="BorderBrush" Value="Transparent" />
-    <Setter Property="BorderThickness" Value="0,0,0,2" />
+    <Setter Property="BorderThickness" Value="{DynamicResource Mav.BorderThickness.TextField.Filled}" />
     <Setter Property="CornerRadius" Value="{DynamicResource Mav.Shape.ExtraSmall}" />
     <Setter Property="ContentPadding" Value="{DynamicResource Mav.Size.TextField.Padding}" />
     <Setter Property="MinHeight" Value="{DynamicResource Mav.Size.TextField.Height}" />
@@ -37,8 +37,8 @@
                 <m:Icon Name="PART_Leading"
                         Grid.Column="0"
                         Glyph="{TemplateBinding LeadingIcon}"
-                        Size="20"
-                        Margin="0,0,8,0"
+                        Size="{DynamicResource Mav.Size.Icon.Large}"
+                        Margin="{DynamicResource Mav.Size.TextField.LeadingIconMargin}"
                         IsVisible="False" />
 
                 <TextBlock Name="PART_Prefix"
@@ -51,9 +51,9 @@
                 <TextBox Name="PART_TextBox"
                          Grid.Column="2"
                          Background="Transparent"
-                         BorderThickness="0"
-                         Padding="0"
-                         MinHeight="0"
+                         BorderThickness="{DynamicResource Mav.BorderThickness.None}"
+                         Padding="{DynamicResource Mav.Thickness.None}"
+                         MinHeight="{DynamicResource Mav.Size.None}"
                          VerticalAlignment="Center"
                          VerticalContentAlignment="Center"
                          FontSize="{DynamicResource Mav.Type.BodyLarge.FontSize}"
@@ -69,20 +69,20 @@
                 <m:Icon Name="PART_Trailing"
                         Grid.Column="4"
                         Glyph="{TemplateBinding TrailingIcon}"
-                        Size="20"
-                        Margin="8,0,0,0"
+                        Size="{DynamicResource Mav.Size.Icon.Large}"
+                        Margin="{DynamicResource Mav.Size.TextField.TrailingIconMargin}"
                         IsVisible="False" />
 
                 <Button Name="PART_Clear"
                         Grid.Column="5"
-                        Width="20"
-                        Height="20"
-                        Padding="0"
+                        Width="{DynamicResource Mav.Size.TextField.ClearButtonSize}"
+                        Height="{DynamicResource Mav.Size.TextField.ClearButtonSize}"
+                        Padding="{DynamicResource Mav.Thickness.None}"
                         Background="Transparent"
-                        BorderThickness="0"
+                        BorderThickness="{DynamicResource Mav.BorderThickness.None}"
                         Focusable="False"
                         IsVisible="False">
-                  <m:Icon Glyph="{m:IconGlyph Close}" Size="16" />
+                  <m:Icon Glyph="{m:IconGlyph Close}" Size="{DynamicResource Mav.Size.TextField.ClearIconSize}" />
                 </Button>
               </Grid>
             </Grid>
@@ -110,14 +110,14 @@
     <Style Selector="^:floating /template/ TextBlock#PART_Label">
       <Setter Property="Grid.Row" Value="0" />
       <Setter Property="FontSize" Value="{DynamicResource Mav.Type.BodySmall.FontSize}" />
-      <Setter Property="Margin" Value="0,0,0,2" />
+      <Setter Property="Margin" Value="{DynamicResource Mav.Size.TextField.LabelMargin.Floating}" />
       <Setter Property="Foreground" Value="{DynamicResource Mav.Color.Primary}" />
     </Style>
 
     <Style Selector="^:outlined">
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="BorderBrush" Value="{DynamicResource Mav.Color.Outline}" />
-      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="BorderThickness" Value="{DynamicResource Mav.BorderThickness.Outline}" />
       <Setter Property="CornerRadius" Value="{DynamicResource Mav.Shape.ExtraSmall}" />
     </Style>
 

@@ -21,13 +21,11 @@ internal static class ImageAssert
         WriteableBitmap actual,
         [CallerFilePath] string callerFile = "")
     {
-        var directory = Path.Combine(Path.GetDirectoryName(callerFile)!, "baselines");
-        var baselinePath = Path.Combine(directory, name + ".png");
+        var baselinePath = ResolveBaselinePath(name, callerFile);
 
         if (Environment.GetEnvironmentVariable("MAVUI_UPDATE_BASELINES") == "1")
         {
-            Directory.CreateDirectory(directory);
-            actual.Save(baselinePath, PngBitmapEncoderOptions.Default);
+            SaveBaseline(baselinePath, actual);
             return;
         }
 
@@ -35,8 +33,7 @@ internal static class ImageAssert
         {
             if (Environment.GetEnvironmentVariable("MAVUI_CREATE_MISSING_BASELINES") == "1")
             {
-                Directory.CreateDirectory(directory);
-                actual.Save(baselinePath, PngBitmapEncoderOptions.Default);
+                SaveBaseline(baselinePath, actual);
                 return;
             }
 
@@ -74,6 +71,74 @@ internal static class ImageAssert
             Assert.Fail(
                 $"Baseline '{name}' differs in {different}/{total} pixels ({fraction:P2}). " +
                 $"Actual frame written to {ActualPath(name)}.");
+        }
+    }
+
+    private static string ResolveBaselinePath(string name, string callerFile)
+    {
+        var fileName = name + ".png";
+        var sourceDirectory = Path.Combine(Path.GetDirectoryName(callerFile)!, "baselines");
+        var sourcePath = Path.Combine(sourceDirectory, fileName);
+        if (File.Exists(sourcePath))
+            return sourcePath;
+
+        // Fallback: when CallerFilePath points to a different machine/path, look for
+        // the source baselines relative to the test output/base directory.
+        var outputPath = Path.Combine(AppContext.BaseDirectory, "baselines", fileName);
+        if (File.Exists(outputPath))
+            return outputPath;
+
+        var repoSourcePath = FindRepoBaselinePath(fileName);
+        if (repoSourcePath is not null && File.Exists(repoSourcePath))
+            return repoSourcePath;
+
+        // For creation, prefer the source tree location when it exists; otherwise
+        // prefer the repo source path, then fall back to CallerFilePath location.
+        if (Directory.Exists(sourceDirectory))
+            return sourcePath;
+
+        if (repoSourcePath is not null)
+            return repoSourcePath;
+
+        return sourcePath;
+    }
+
+    private static string? FindRepoBaselinePath(string fileName)
+    {
+        // Walk up from the test base directory to find the source baselines folder.
+        // This handles the case where CallerFilePath is baked to a build-machine path.
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        for (var i = 0; i < 8 && dir is not null; i++, dir = dir.Parent)
+        {
+            var candidate = Path.Combine(dir.FullName, "tests", "MavUI.VisualTests", "baselines", fileName);
+            var candidateDir = Path.GetDirectoryName(candidate)!;
+            if (Directory.Exists(candidateDir))
+                return candidate;
+        }
+
+        return null;
+    }
+
+    private static void SaveBaseline(string path, WriteableBitmap actual)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        actual.Save(path, PngBitmapEncoderOptions.Default);
+
+        // Best-effort mirror into the source checkout so CI auto-commit can pick it up
+        // even when the primary path resolves to a build output location.
+        var fileName = Path.GetFileName(path);
+        var repoPath = FindRepoBaselinePath(fileName);
+        if (repoPath is not null && !string.Equals(Path.GetFullPath(repoPath), Path.GetFullPath(path), StringComparison.Ordinal))
+        {
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(repoPath)!);
+                actual.Save(repoPath, PngBitmapEncoderOptions.Default);
+            }
+            catch
+            {
+                // Best effort.
+            }
         }
     }
 

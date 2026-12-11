@@ -11,6 +11,7 @@
         <ResourceInclude Source="avares://MavUI/Themes/Generated/Elevation.axaml" />
         <ResourceInclude Source="avares://MavUI/Themes/Generated/State.axaml" />
         <ResourceInclude Source="avares://MavUI/Themes/Generated/Motion.axaml" />
+        <ResourceInclude Source="avares://MavUI/Themes/LayoutTokens.axaml" />
         <ResourceInclude Source="avares://MavUI/Themes/Controls.axaml" />
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>

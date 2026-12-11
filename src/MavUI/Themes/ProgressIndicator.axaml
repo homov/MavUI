@@ -28,7 +28,7 @@
             </Grid>
 
             <Border Name="PART_IndeterminateBar"
-                    Width="48"
+                    Width="{DynamicResource Mav.Size.ProgressIndicator.IndeterminateLength}"
                     Height="{DynamicResource Mav.Size.Slider.TrackHeight}"
                     Background="{TemplateBinding Foreground}"
                     CornerRadius="{DynamicResource Mav.Shape.Full}"
@@ -37,8 +37,8 @@
                     IsVisible="False" />
 
             <Border Name="PART_StopIndicator"
-                    Width="4"
-                    Height="4"
+                    Width="{DynamicResource Mav.Size.ProgressIndicator.StopSize}"
+                    Height="{DynamicResource Mav.Size.ProgressIndicator.StopSize}"
                     Background="{TemplateBinding Foreground}"
                     CornerRadius="{DynamicResource Mav.Shape.Full}"
                     HorizontalAlignment="Right"

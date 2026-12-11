@@ -11,12 +11,13 @@
 
     <Setter Property="Template">
       <ControlTemplate>
-        <StackPanel Spacing="{DynamicResource Mav.Space.ExtraSmall}">
+        <StackPanel Spacing="{DynamicResource Mav.Space.ExtraSmall}"
+                    Background="{TemplateBinding Background}">
           <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
             <Panel Grid.RowSpan="2"
                    Width="{DynamicResource Mav.Size.Control.MinTarget}"
                    Height="{DynamicResource Mav.Size.Control.MinTarget}"
-                   Margin="0,0,4,0"
+                   Margin="{DynamicResource Mav.Size.Selection.IndicatorMargin}"
                    VerticalAlignment="Center">
               <m:StateLayer Background="{TemplateBinding Foreground}"
                             CornerRadius="{DynamicResource Mav.Shape.Full}" />
@@ -26,7 +27,7 @@
                       CornerRadius="{DynamicResource Mav.Shape.ExtraSmall}"
                       Background="Transparent"
                       BorderBrush="{DynamicResource Mav.Color.OnSurfaceVariant}"
-                      BorderThickness="2"
+                      BorderThickness="{DynamicResource Mav.BorderThickness.Selection}"
                       HorizontalAlignment="Center"
                       VerticalAlignment="Center">
                 <Panel ClipToBounds="True">
@@ -70,7 +71,7 @@
                      FontSize="{DynamicResource Mav.Type.BodySmall.FontSize}"
                      Foreground="{DynamicResource Mav.Color.Error}"
                      IsVisible="False"
-                     Margin="0,0,0,0" />
+                     Margin="{DynamicResource Mav.Thickness.None}" />
         </StackPanel>
       </ControlTemplate>
     </Setter>
