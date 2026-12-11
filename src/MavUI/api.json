@@ -3,6 +3,84 @@
   "targetFramework": "net11.0",
   "types": [
     {
+      "name": "Badge",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Controls.Primitives.TemplatedControl",
+      "summary": "Material Design 3 badge. Use it as a standalone control, or attach it to another control with TargetProperty: m:Badge.Target=\u0022{m:Badge Value=3}\u0022. An attached badge is drawn in the adorner layer, so it is not clipped by the target.",
+      "pseudoClasses": [
+        ":dot",
+        ":small",
+        ":large"
+      ],
+      "properties": [
+        {
+          "name": "Variant",
+          "type": "BadgeVariant",
+          "summary": "Gets or sets the badge size.",
+          "default": "Dot"
+        },
+        {
+          "name": "Value",
+          "type": "int",
+          "summary": "Gets or sets the number drawn in the badge.",
+          "default": "0"
+        },
+        {
+          "name": "MaxValue",
+          "type": "int",
+          "summary": "Gets or sets the value above which the badge shows as MaxValue\u002B.",
+          "default": "999"
+        },
+        {
+          "name": "Placement",
+          "type": "BadgePlacement",
+          "summary": "Gets or sets the corner used when the badge is attached to a target.",
+          "default": "TopEnd"
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "BadgeAutomationPeer",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Automation.Peers.ControlAutomationPeer",
+      "summary": "Automation peer for Badge.",
+      "pseudoClasses": [],
+      "properties": [],
+      "events": []
+    },
+    {
+      "name": "BadgePlacement",
+      "namespace": "MavUI.Controls",
+      "kind": "enum",
+      "summary": "Corner of the target where an attached badge is drawn.",
+      "pseudoClasses": [],
+      "properties": [],
+      "events": [],
+      "members": [
+        "TopEnd",
+        "TopStart",
+        "BottomEnd",
+        "BottomStart"
+      ]
+    },
+    {
+      "name": "BadgeVariant",
+      "namespace": "MavUI.Controls",
+      "kind": "enum",
+      "summary": "Material Design 3 badge size.",
+      "pseudoClasses": [],
+      "properties": [],
+      "events": [],
+      "members": [
+        "Dot",
+        "Small",
+        "Large"
+      ]
+    },
+    {
       "name": "Button",
       "namespace": "MavUI.Controls",
       "kind": "class",
@@ -135,6 +213,76 @@
         "Elevated",
         "Outlined"
       ]
+    },
+    {
+      "name": "Checkbox",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Controls.Primitives.ToggleButton",
+      "summary": "Material Design 3 checkbox. Derives from ToggleButton, so checked/indeterminate state, commands, keyboard activation and automation come from the base class.",
+      "pseudoClasses": [
+        ":error"
+      ],
+      "properties": [
+        {
+          "name": "Label",
+          "type": "string",
+          "summary": "Gets or sets the label next to the box."
+        },
+        {
+          "name": "SupportingText",
+          "type": "string",
+          "summary": "Gets or sets the helper text below the label."
+        },
+        {
+          "name": "ErrorText",
+          "type": "string",
+          "summary": "Gets or sets the error text shown below the label."
+        },
+        {
+          "name": "IsError",
+          "type": "bool",
+          "summary": "Gets or sets whether the checkbox is in the error state.",
+          "default": false
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "Divider",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Controls.Primitives.TemplatedControl",
+      "summary": "Material Design 3 divider: a one-pixel rule with an optional inset from the container edge.",
+      "pseudoClasses": [
+        ":horizontal",
+        ":vertical"
+      ],
+      "properties": [
+        {
+          "name": "Orientation",
+          "type": "Orientation",
+          "summary": "Gets or sets whether the rule is horizontal or vertical.",
+          "default": "Horizontal"
+        },
+        {
+          "name": "Inset",
+          "type": "Thickness",
+          "summary": "Gets or sets the inset applied to the rule.",
+          "default": "0,0,0,0"
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "DividerAutomationPeer",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Automation.Peers.ControlAutomationPeer",
+      "summary": "Automation peer for Divider.",
+      "pseudoClasses": [],
+      "properties": [],
+      "events": []
     },
     {
       "name": "FocusRing",
@@ -4612,6 +4760,115 @@
       "events": []
     },
     {
+      "name": "ProgressIndicator",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Controls.Primitives.RangeBase",
+      "summary": "Material Design 3 progress indicator. Determinate mode follows Value between Minimum and Maximum; indeterminate mode animates a segment until IsIndeterminate is cleared.",
+      "pseudoClasses": [
+        ":linear",
+        ":circular",
+        ":determinate",
+        ":indeterminate"
+      ],
+      "properties": [
+        {
+          "name": "Shape",
+          "type": "ProgressIndicatorShape",
+          "summary": "Gets or sets whether the indicator is linear or circular.",
+          "default": "Linear"
+        },
+        {
+          "name": "IsIndeterminate",
+          "type": "bool",
+          "summary": "Gets or sets whether progress is unknown and animated.",
+          "default": false
+        },
+        {
+          "name": "ShowTrack",
+          "type": "bool",
+          "summary": "Gets or sets whether the unfilled track is drawn.",
+          "default": true
+        },
+        {
+          "name": "ShowStopIndicator",
+          "type": "bool",
+          "summary": "Gets or sets whether the linear stop indicator is drawn.",
+          "default": true
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "ProgressIndicatorAutomationPeer",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Automation.Peers.ControlAutomationPeer",
+      "summary": "Automation peer for ProgressIndicator.",
+      "pseudoClasses": [],
+      "properties": [
+        {
+          "name": "IsReadOnly",
+          "type": "bool"
+        },
+        {
+          "name": "Minimum",
+          "type": "double"
+        },
+        {
+          "name": "Maximum",
+          "type": "double"
+        },
+        {
+          "name": "Value",
+          "type": "double"
+        },
+        {
+          "name": "SmallChange",
+          "type": "double"
+        },
+        {
+          "name": "LargeChange",
+          "type": "double"
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "ProgressIndicatorShape",
+      "namespace": "MavUI.Controls",
+      "kind": "enum",
+      "summary": "Material Design 3 progress indicator shape.",
+      "pseudoClasses": [],
+      "properties": [],
+      "events": [],
+      "members": [
+        "Linear",
+        "Circular"
+      ]
+    },
+    {
+      "name": "RadioButton",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Controls.RadioButton",
+      "summary": "Material Design 3 radio button. Derives from the Avalonia radio button, so grouping, arrow-key navigation and automation keep their normal behaviour.",
+      "pseudoClasses": [],
+      "properties": [
+        {
+          "name": "Label",
+          "type": "string",
+          "summary": "Gets or sets the label next to the radio."
+        },
+        {
+          "name": "SupportingText",
+          "type": "string",
+          "summary": "Gets or sets the helper text below the label."
+        }
+      ],
+      "events": []
+    },
+    {
       "name": "Ripple",
       "namespace": "MavUI.Controls",
       "kind": "class",
@@ -4624,6 +4881,73 @@
           "type": "IBrush",
           "summary": "Gets or sets the brush the ripple is painted with. Its alpha is controlled by the ripple.",
           "default": "Black"
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "Slider",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Controls.Primitives.RangeBase",
+      "summary": "Material Design 3 slider. Derives from RangeBase, so value coercion, binding and the ValueChanged event keep their normal behaviour.",
+      "pseudoClasses": [
+        ":dragging",
+        ":empty"
+      ],
+      "properties": [
+        {
+          "name": "StepFrequency",
+          "type": "double",
+          "summary": "Gets or sets the increment used by pointer and keyboard input, or zero for continuous.",
+          "default": "0"
+        },
+        {
+          "name": "ShowValueLabel",
+          "type": "bool",
+          "summary": "Gets or sets whether the current value is shown above the thumb.",
+          "default": false
+        },
+        {
+          "name": "TrackThickness",
+          "type": "double",
+          "summary": "Gets or sets the visible track thickness in pixels; NaN uses the density token.",
+          "default": "NaN"
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "SliderAutomationPeer",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Automation.Peers.ControlAutomationPeer",
+      "summary": "Automation peer for Slider.",
+      "pseudoClasses": [],
+      "properties": [
+        {
+          "name": "IsReadOnly",
+          "type": "bool"
+        },
+        {
+          "name": "Minimum",
+          "type": "double"
+        },
+        {
+          "name": "Maximum",
+          "type": "double"
+        },
+        {
+          "name": "Value",
+          "type": "double"
+        },
+        {
+          "name": "SmallChange",
+          "type": "double"
+        },
+        {
+          "name": "LargeChange",
+          "type": "double"
         }
       ],
       "events": []
@@ -4714,6 +5038,154 @@
         "Secondary",
         "Tertiary",
         "Error"
+      ]
+    },
+    {
+      "name": "Switch",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Controls.Primitives.ToggleButton",
+      "summary": "Material Design 3 switch. Derives from ToggleButton: click, Space and automation toggle IsChecked; the template only draws the track and the thumb.",
+      "pseudoClasses": [],
+      "properties": [
+        {
+          "name": "Label",
+          "type": "string",
+          "summary": "Gets or sets the label next to the track."
+        },
+        {
+          "name": "SupportingText",
+          "type": "string",
+          "summary": "Gets or sets the helper text below the label."
+        },
+        {
+          "name": "Icon",
+          "type": "string",
+          "summary": "Gets or sets the glyph drawn inside the thumb when checked."
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "TextField",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Controls.Primitives.TemplatedControl",
+      "summary": "Material Design 3 text field. The control is the container and the label; the editing surface is a TextBox in the template, so selection, IME and platform text input keep their normal behaviour.",
+      "pseudoClasses": [
+        ":filled",
+        ":outlined",
+        ":error",
+        ":floating",
+        ":empty",
+        ":readonly"
+      ],
+      "properties": [
+        {
+          "name": "Variant",
+          "type": "TextFieldVariant",
+          "summary": "Gets or sets the container variant.",
+          "default": "Filled"
+        },
+        {
+          "name": "Label",
+          "type": "string",
+          "summary": "Gets or sets the floating label."
+        },
+        {
+          "name": "Placeholder",
+          "type": "string",
+          "summary": "Gets or sets the placeholder shown while the field is empty and focused."
+        },
+        {
+          "name": "Text",
+          "type": "string",
+          "summary": "Gets or sets the text. Two-way by default."
+        },
+        {
+          "name": "SupportingText",
+          "type": "string",
+          "summary": "Gets or sets the helper text below the field."
+        },
+        {
+          "name": "ErrorText",
+          "type": "string",
+          "summary": "Gets or sets the error text shown instead of the supporting text."
+        },
+        {
+          "name": "IsError",
+          "type": "bool",
+          "summary": "Gets or sets whether the field is in the error state.",
+          "default": false
+        },
+        {
+          "name": "LeadingIcon",
+          "type": "string",
+          "summary": "Gets or sets the glyph before the input."
+        },
+        {
+          "name": "TrailingIcon",
+          "type": "string",
+          "summary": "Gets or sets the glyph after the input."
+        },
+        {
+          "name": "Prefix",
+          "type": "string",
+          "summary": "Gets or sets the text shown before the input value, such as a currency sign."
+        },
+        {
+          "name": "Suffix",
+          "type": "string",
+          "summary": "Gets or sets the text shown after the input value, such as a unit."
+        },
+        {
+          "name": "IsReadOnly",
+          "type": "bool",
+          "summary": "Gets or sets whether the text can be edited.",
+          "default": false
+        },
+        {
+          "name": "IsClearable",
+          "type": "bool",
+          "summary": "Gets or sets whether a clear button appears while the field has text.",
+          "default": false
+        },
+        {
+          "name": "MaxLength",
+          "type": "int",
+          "summary": "Gets or sets the maximum number of characters, or zero for no limit.",
+          "default": "0"
+        },
+        {
+          "name": "ContentPadding",
+          "type": "Thickness",
+          "summary": "Gets or sets the padding inside the container.",
+          "default": "0,0,0,0"
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "TextFieldAutomationPeer",
+      "namespace": "MavUI.Controls",
+      "kind": "class",
+      "baseType": "Avalonia.Automation.Peers.ControlAutomationPeer",
+      "summary": "Automation peer for TextField.",
+      "pseudoClasses": [],
+      "properties": [],
+      "events": []
+    },
+    {
+      "name": "TextFieldVariant",
+      "namespace": "MavUI.Controls",
+      "kind": "enum",
+      "summary": "Material Design 3 text field container variants.",
+      "pseudoClasses": [],
+      "properties": [],
+      "events": [],
+      "members": [
+        "Filled",
+        "Outlined"
       ]
     },
     {
