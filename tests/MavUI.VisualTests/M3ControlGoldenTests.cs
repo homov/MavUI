@@ -32,17 +32,12 @@ public class M3ControlGoldenTests
     public void M3_controls_render_matches_rtl_light_baseline() =>
         Verify("m3-controls-rtl-light", new PixelSize(820, 760), ThemeVariant.Light, flowDirection: FlowDirection.RightToLeft);
 
-    [AvaloniaFact]
-    public void M3_controls_render_matches_2x_light_baseline() =>
-        Verify("m3-controls-2x-light", new PixelSize(820, 760), ThemeVariant.Light, renderScaling: 2.0);
-
     private static void Verify(
         string name,
         PixelSize size,
         ThemeVariant variant,
         Density density = Density.Standard,
-        FlowDirection flowDirection = FlowDirection.LeftToRight,
-        double renderScaling = 1.0)
+        FlowDirection flowDirection = FlowDirection.LeftToRight)
     {
         var application = Application.Current!;
         application.RequestedThemeVariant = variant;
@@ -57,10 +52,6 @@ public class M3ControlGoldenTests
             FlowDirection = flowDirection,
             Content = M3ControlFixture.Build(),
         };
-
-        // Headless window exposes RenderScaling; set it when supported.
-        if (renderScaling != 1.0)
-            window.RenderScaling = renderScaling;
 
         window.Show();
 

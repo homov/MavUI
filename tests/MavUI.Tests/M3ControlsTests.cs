@@ -182,11 +182,11 @@ public class M3ControlsTests
             slider.Focus();
             Dispatcher.UIThread.RunJobs();
 
-            window.KeyPress(Key.Left, RawInputModifiers.None);
+            window.KeyPress(Key.Left, RawInputModifiers.None, PhysicalKey.ArrowLeft, null);
             Dispatcher.UIThread.RunJobs();
             Assert.True(slider.LowerValue > 50);
 
-            window.KeyPress(Key.Right, RawInputModifiers.None);
+            window.KeyPress(Key.Right, RawInputModifiers.None, PhysicalKey.ArrowRight, null);
             Dispatcher.UIThread.RunJobs();
             Assert.Equal(50, slider.LowerValue);
         }
