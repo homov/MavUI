@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
@@ -54,7 +55,7 @@ public class FormControlsTests
         try
         {
             Dispatcher.UIThread.RunJobs();
-            var clear = field.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "PART_Clear");
+            var clear = field.GetVisualDescendants().OfType<Avalonia.Controls.Button>().Single(b => b.Name == "PART_Clear");
             Assert.True(clear.IsVisible);
 
             Click(window, clear);
