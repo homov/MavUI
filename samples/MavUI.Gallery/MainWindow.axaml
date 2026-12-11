@@ -1,0 +1,44 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:m="using:MavUI.Controls"
+        x:Class="MavUI.Gallery.MainWindow"
+        Title="MavUI Gallery"
+        Width="960"
+        Height="640"
+        Background="{DynamicResource Mav.Color.Surface}">
+  <ScrollViewer>
+    <StackPanel Margin="32" Spacing="24">
+      <TextBlock Text="Material Design 3 for Avalonia"
+                 FontSize="28"
+                 FontWeight="SemiBold"
+                 Foreground="{DynamicResource Mav.Color.OnSurface}" />
+      <TextBlock Text="Buttons"
+                 FontSize="14"
+                 FontWeight="Medium"
+                 Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}" />
+
+      <WrapPanel Orientation="Horizontal" ItemSpacing="12" LineSpacing="12">
+        <m:Button Variant="Filled" Content="Filled" />
+        <m:Button Variant="Tonal" Content="Tonal" />
+        <m:Button Variant="Outlined" Content="Outlined" />
+        <m:Button Variant="Text" Content="Text" />
+        <m:Button Variant="Elevated" Content="Elevated" />
+      </WrapPanel>
+
+      <WrapPanel Orientation="Horizontal" ItemSpacing="12" LineSpacing="12">
+        <m:Button Variant="Filled" Content="Disabled" IsEnabled="False" />
+        <m:Button Variant="Outlined" Content="Disabled" IsEnabled="False" />
+      </WrapPanel>
+
+      <Separator Background="{DynamicResource Mav.Color.OutlineVariant}" />
+
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <Button Content="Toggle theme" Click="OnToggleTheme" />
+        <Button Content="Toggle density" Click="OnToggleDensity" />
+        <TextBlock x:Name="Status"
+                   VerticalAlignment="Center"
+                   Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</Window>

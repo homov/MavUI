@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/MavUI/MavUI.csproj" />
+  <Project Path="src/MavUI.Tokens/MavUI.Tokens.csproj" />
+  <Project Path="samples/MavUI.Gallery/MavUI.Gallery.csproj" />
+  <Project Path="tests/MavUI.Tests/MavUI.Tests.csproj" />
+</Solution>

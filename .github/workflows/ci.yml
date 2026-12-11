@@ -1,0 +1,72 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+
+jobs:
+  build:
+    name: build + test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+
+      - name: restore
+        run: dotnet restore MavUI.slnx
+
+      - name: build
+        run: dotnet build MavUI.slnx -c Release --no-restore
+
+      - name: test
+        run: dotnet test tests/MavUI.Tests/MavUI.Tests.csproj -c Release --no-build
+
+      - name: render reference frames
+        run: |
+          dotnet run --project samples/MavUI.Gallery -c Release --no-build -- --screenshot artifacts/screenshots/gallery-light.png
+          dotnet run --project samples/MavUI.Gallery -c Release --no-build -- --screenshot artifacts/screenshots/gallery-android.png --profile android
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-jit
+          path: artifacts/screenshots
+          if-no-files-found: error
+
+  aot:
+    name: native aot gate
+    # Costly leg: main pushes and PRs explicitly labelled with `aot`.
+    if: >-
+      github.event_name != 'pull_request'
+      || contains(github.event.pull_request.labels.*.name, 'aot')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+
+      - name: native aot smoke
+        run: pwsh -NoProfile -File eng/aot-smoke.ps1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-aot
+          path: artifacts/screenshots
+          if-no-files-found: error

@@ -1,0 +1,38 @@
+# MavUI
+
+Material Design 3 for Avalonia 12 (`net11.0`). Controls live in `MavUI.Controls` and use Material
+vocabulary without name prefixes; resources are prefixed `Mav.`.
+
+- All controls: `MavUI.Controls.{Name}` (for example `Button`, `IconButton`, `Card`).
+- Theme: `MavUI.Theming.MavTheme` (a `Styles` instance; add after the base theme).
+- Density: `MavUI.Theming.Density` = `Compact` | `Standard` | `Comfortable`, set live on `MavTheme.Density`.
+- Variants: one enum per family (`ButtonVariant`, ...) on a `Variant` property, not style classes.
+- Keys: `Mav.Color.*`, `Mav.Shape.*`, `Mav.Type.*.FontSize`, `Mav.Size.*`.
+- Never hard-code sizes in templates; use `DynamicResource Mav.Size.*` so density switching works.
+
+## Setup
+
+```xml
+<Application.Styles>
+  <FluentTheme />
+  <MavTheme xmlns="using:MavUI.Theming" />
+</Application.Styles>
+```
+
+```xml
+<m:Button xmlns:m="using:MavUI.Controls" Variant="Filled" Content="Save" />
+```
+
+## Available today
+
+| Type | Members |
+|---|---|
+| `Button` | `Variant`: `Filled`, `Tonal`, `Outlined`, `Text`, `Elevated` |
+| `ButtonVariant` | the enum above |
+| `MavTheme` | `Density` |
+| `Density` | `Compact`, `Standard`, `Comfortable` |
+
+C# note: alias the type when both namespaces are imported —
+`using Button = MavUI.Controls.Button;`.
+
+The full catalogue, phases and Definition of Done are in `PLAN.md`.

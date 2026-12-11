@@ -1,0 +1,88 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:m="using:MavUI.Controls">
+
+  <ControlTheme x:Key="{x:Type m:Button}" TargetType="m:Button">
+    <Setter Property="Height" Value="{DynamicResource Mav.Size.Button.Height}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Mav.Size.Control.MinTarget}" />
+    <Setter Property="Padding" Value="{DynamicResource Mav.Size.Button.Padding}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Mav.Shape.Full}" />
+    <Setter Property="FontSize" Value="{DynamicResource Mav.Type.LabelLarge.FontSize}" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Background" Value="{DynamicResource Mav.Color.Primary}" />
+    <Setter Property="Foreground" Value="{DynamicResource Mav.Color.OnPrimary}" />
+    <Setter Property="Cursor" Value="Hand" />
+
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Surface"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}">
+          <Panel>
+            <Border Name="PART_StateLayer"
+                    Background="{TemplateBinding Foreground}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Opacity="0" />
+            <Border Padding="{TemplateBinding Padding}">
+              <ContentPresenter Name="PART_Content"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+            </Border>
+          </Panel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:tonal">
+      <Setter Property="Background" Value="{DynamicResource Mav.Color.SecondaryContainer}" />
+      <Setter Property="Foreground" Value="{DynamicResource Mav.Color.OnSecondaryContainer}" />
+    </Style>
+
+    <Style Selector="^:outlined">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource Mav.Color.Primary}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Mav.Color.Outline}" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+    <Style Selector="^:text">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource Mav.Color.Primary}" />
+    </Style>
+
+    <Style Selector="^:elevated">
+      <Setter Property="Background" Value="{DynamicResource Mav.Color.SurfaceContainerLow}" />
+      <Setter Property="Foreground" Value="{DynamicResource Mav.Color.Primary}" />
+    </Style>
+
+    <Style Selector="^:elevated /template/ Border#PART_Surface">
+      <Setter Property="BoxShadow" Value="0 1 2 0 #14000000, 0 1 3 1 #0D000000" />
+    </Style>
+
+    <Style Selector="^:pointerover /template/ Border#PART_StateLayer">
+      <Setter Property="Opacity" Value="0.08" />
+    </Style>
+
+    <Style Selector="^:pressed /template/ Border#PART_StateLayer">
+      <Setter Property="Opacity" Value="0.12" />
+    </Style>
+
+    <Style Selector="^:focus /template/ Border#PART_StateLayer">
+      <Setter Property="Opacity" Value="0.12" />
+    </Style>
+
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.38" />
+      <Setter Property="Cursor" Value="Arrow" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>
