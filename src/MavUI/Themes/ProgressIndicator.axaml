@@ -1,0 +1,82 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:m="using:MavUI.Controls">
+
+  <ControlTheme x:Key="{x:Type m:ProgressIndicator}" TargetType="m:ProgressIndicator">
+    <Setter Property="Foreground" Value="{DynamicResource Mav.Color.Primary}" />
+    <Setter Property="Background" Value="{DynamicResource Mav.Color.SurfaceContainerHighest}" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Grid Name="PART_Linear"
+                Height="{DynamicResource Mav.Size.Slider.TrackHeight}"
+                VerticalAlignment="Center"
+                ClipToBounds="True">
+            <Border Name="PART_LinearTrack"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="{DynamicResource Mav.Shape.Full}"
+                    IsVisible="{TemplateBinding ShowTrack}" />
+
+            <Grid Name="PART_LinearColumns" ColumnDefinitions="0*,1*">
+              <Border Name="PART_LinearIndicator"
+                      Grid.Column="0"
+                      Background="{TemplateBinding Foreground}"
+                      CornerRadius="{DynamicResource Mav.Shape.Full}" />
+            </Grid>
+
+            <Border Name="PART_IndeterminateBar"
+                    Width="48"
+                    Height="{DynamicResource Mav.Size.Slider.TrackHeight}"
+                    Background="{TemplateBinding Foreground}"
+                    CornerRadius="{DynamicResource Mav.Shape.Full}"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    IsVisible="False" />
+
+            <Border Name="PART_StopIndicator"
+                    Width="4"
+                    Height="4"
+                    Background="{TemplateBinding Foreground}"
+                    CornerRadius="{DynamicResource Mav.Shape.Full}"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    IsVisible="False" />
+          </Grid>
+
+          <Panel Name="PART_Circular"
+                 Width="{DynamicResource Mav.Size.Progress.CircularSize}"
+                 Height="{DynamicResource Mav.Size.Progress.CircularSize}"
+                 IsVisible="False">
+            <Ellipse Name="PART_CircularTrack"
+                     Stroke="{TemplateBinding Background}"
+                     StrokeThickness="{DynamicResource Mav.Size.Progress.Thickness}" />
+            <Path Name="PART_CircularArc"
+                  Stroke="{TemplateBinding Foreground}"
+                  StrokeThickness="{DynamicResource Mav.Size.Progress.Thickness}"
+                  StrokeLineCap="Round" />
+          </Panel>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:linear /template/ Grid#PART_Linear">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+
+    <Style Selector="^:circular /template/ Grid#PART_Linear">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+
+    <Style Selector="^:circular /template/ Panel#PART_Circular">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource Mav.State.DisabledContent}" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

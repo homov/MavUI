@@ -1,0 +1,71 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:m="using:MavUI.Controls">
+
+  <ControlTheme x:Key="{x:Type m:Switch}" TargetType="m:Switch">
+    <Setter Property="Foreground" Value="{DynamicResource Mav.Color.OnSurface}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel Spacing="{DynamicResource Mav.Space.ExtraSmall}">
+          <Grid ColumnDefinitions="Auto,*">
+            <Border Name="PART_Track"
+                    Width="{DynamicResource Mav.Size.Switch.TrackWidth}"
+                    Height="{DynamicResource Mav.Size.Switch.TrackHeight}"
+                    CornerRadius="{DynamicResource Mav.Shape.Full}"
+                    Background="{DynamicResource Mav.Color.SurfaceContainerHighest}"
+                    BorderBrush="{DynamicResource Mav.Color.Outline}"
+                    BorderThickness="2"
+                    Margin="0,0,8,0"
+                    VerticalAlignment="Center">
+              <Border Name="PART_Thumb"
+                      Width="{DynamicResource Mav.Size.Switch.ThumbSize}"
+                      Height="{DynamicResource Mav.Size.Switch.ThumbSize}"
+                      CornerRadius="{DynamicResource Mav.Shape.Full}"
+                      Background="{DynamicResource Mav.Color.Outline}"
+                      HorizontalAlignment="Left"
+                      VerticalAlignment="Center"
+                      Margin="4,0,0,0">
+                <m:Icon Name="PART_Icon"
+                        Glyph="{TemplateBinding Icon}"
+                        Size="{DynamicResource Mav.Size.Switch.ThumbSize}"
+                        Foreground="{DynamicResource Mav.Color.OnPrimary}"
+                        IsVisible="False" />
+              </Border>
+            </Border>
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+              <TextBlock Text="{TemplateBinding Label}"
+                         FontSize="{DynamicResource Mav.Type.BodyLarge.FontSize}"
+                         TextWrapping="Wrap" />
+              <TextBlock Text="{TemplateBinding SupportingText}"
+                         FontSize="{DynamicResource Mav.Type.BodySmall.FontSize}"
+                         Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}"
+                         TextWrapping="Wrap" />
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:checked /template/ Border#PART_Track">
+      <Setter Property="Background" Value="{DynamicResource Mav.Color.Primary}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Mav.Color.Primary}" />
+    </Style>
+
+    <Style Selector="^:checked /template/ Border#PART_Thumb">
+      <Setter Property="Background" Value="{DynamicResource Mav.Color.OnPrimary}" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="Margin" Value="0,0,4,0" />
+    </Style>
+
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource Mav.State.DisabledContent}" />
+      <Setter Property="Cursor" Value="Arrow" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

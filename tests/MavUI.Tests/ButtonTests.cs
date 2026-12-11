@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
+using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using MavUI.Theming;
 using Xunit;
@@ -21,7 +22,11 @@ public static class TestAppBuilder
 
 public sealed class TestApp : Application
 {
-    public override void Initialize() => Styles.Add(new MavTheme());
+    public override void Initialize()
+    {
+        Styles.Add(new FluentTheme());
+        Styles.Add(new MavTheme());
+    }
 }
 
 public class ButtonTests

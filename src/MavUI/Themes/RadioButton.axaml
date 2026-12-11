@@ -1,0 +1,75 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:m="using:MavUI.Controls">
+
+  <ControlTheme x:Key="{x:Type m:RadioButton}" TargetType="m:RadioButton">
+    <Setter Property="Foreground" Value="{DynamicResource Mav.Color.OnSurface}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel Spacing="{DynamicResource Mav.Space.ExtraSmall}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Panel Grid.RowSpan="2"
+                   Width="{DynamicResource Mav.Size.Control.MinTarget}"
+                   Height="{DynamicResource Mav.Size.Control.MinTarget}"
+                   Margin="0,0,4,0"
+                   VerticalAlignment="Center">
+              <m:StateLayer Background="{TemplateBinding Foreground}"
+                            CornerRadius="{DynamicResource Mav.Shape.Full}" />
+              <Border Name="PART_Ring"
+                      Width="{DynamicResource Mav.Size.Checkbox.BoxSize}"
+                      Height="{DynamicResource Mav.Size.Checkbox.BoxSize}"
+                      CornerRadius="{DynamicResource Mav.Shape.Full}"
+                      Background="Transparent"
+                      BorderBrush="{DynamicResource Mav.Color.OnSurfaceVariant}"
+                      BorderThickness="2"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center">
+                <Border Name="PART_Dot"
+                        Width="8"
+                        Height="8"
+                        CornerRadius="{DynamicResource Mav.Shape.Full}"
+                        Background="{DynamicResource Mav.Color.Primary}"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        IsVisible="False" />
+              </Border>
+            </Panel>
+
+            <TextBlock Grid.Column="1"
+                       Grid.Row="0"
+                       Text="{TemplateBinding Label}"
+                       FontSize="{DynamicResource Mav.Type.BodyLarge.FontSize}"
+                       VerticalAlignment="Center"
+                       TextWrapping="Wrap" />
+
+            <TextBlock Grid.Column="1"
+                       Grid.Row="1"
+                       Text="{TemplateBinding SupportingText}"
+                       FontSize="{DynamicResource Mav.Type.BodySmall.FontSize}"
+                       Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}"
+                       TextWrapping="Wrap" />
+          </Grid>
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:checked /template/ Border#PART_Ring">
+      <Setter Property="BorderBrush" Value="{DynamicResource Mav.Color.Primary}" />
+    </Style>
+
+    <Style Selector="^:checked /template/ Border#PART_Dot">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource Mav.State.DisabledContent}" />
+      <Setter Property="Cursor" Value="Arrow" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

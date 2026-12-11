@@ -6,5 +6,14 @@
     <ResourceInclude Source="avares://MavUI/Themes/IconButton.axaml" />
     <ResourceInclude Source="avares://MavUI/Themes/Card.axaml" />
     <ResourceInclude Source="avares://MavUI/Themes/Surface.axaml" />
+    <ResourceInclude Source="avares://MavUI/Themes/TextField.axaml" />
+    <ResourceInclude Source="avares://MavUI/Themes/Checkbox.axaml" />
+    <ResourceInclude Source="avares://MavUI/Themes/RadioButton.axaml" />
+    <ResourceInclude Source="avares://MavUI/Themes/Switch.axaml" />
+    <ResourceInclude Source="avares://MavUI/Themes/Divider.axaml" />
+    <ResourceInclude Source="avares://MavUI/Themes/Slider.axaml" />
+    <ResourceInclude Source="avares://MavUI/Themes/ProgressIndicator.axaml" />
+    <ResourceInclude Source="avares://MavUI/Themes/Badge.axaml" />
+    <ResourceInclude Source="avares://MavUI/Themes/ToolTip.axaml" />
   </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

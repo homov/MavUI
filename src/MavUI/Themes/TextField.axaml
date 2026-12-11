@@ -1,0 +1,143 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:m="using:MavUI.Controls">
+
+  <ControlTheme x:Key="{x:Type m:TextField}" TargetType="m:TextField">
+    <Setter Property="Background" Value="{DynamicResource Mav.Color.SurfaceContainerHighest}" />
+    <Setter Property="Foreground" Value="{DynamicResource Mav.Color.OnSurface}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0,0,0,2" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Mav.Shape.ExtraSmall}" />
+    <Setter Property="ContentPadding" Value="{DynamicResource Mav.Size.TextField.Padding}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Mav.Size.TextField.Height}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel Spacing="{DynamicResource Mav.Space.ExtraSmall}">
+          <Border Name="PART_Container"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  Padding="{TemplateBinding ContentPadding}"
+                  MinHeight="{TemplateBinding MinHeight}">
+            <Grid RowDefinitions="Auto,Auto" VerticalAlignment="Center">
+              <TextBlock Name="PART_Label"
+                         Grid.Row="1"
+                         Text="{TemplateBinding Label}"
+                         FontSize="{DynamicResource Mav.Type.BodyLarge.FontSize}"
+                         Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}"
+                         IsHitTestVisible="False" />
+
+              <Grid Name="PART_InputRow"
+                    Grid.Row="1"
+                    ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto"
+                    VerticalAlignment="Center">
+                <m:Icon Name="PART_Leading"
+                        Grid.Column="0"
+                        Glyph="{TemplateBinding LeadingIcon}"
+                        Size="20"
+                        Margin="0,0,8,0"
+                        IsVisible="False" />
+
+                <TextBlock Name="PART_Prefix"
+                           Grid.Column="1"
+                           VerticalAlignment="Center"
+                           FontSize="{DynamicResource Mav.Type.BodyLarge.FontSize}"
+                           Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}"
+                           IsVisible="False" />
+
+                <TextBox Name="PART_TextBox"
+                         Grid.Column="2"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         Padding="0"
+                         MinHeight="0"
+                         VerticalAlignment="Center"
+                         VerticalContentAlignment="Center"
+                         FontSize="{DynamicResource Mav.Type.BodyLarge.FontSize}"
+                         Foreground="{TemplateBinding Foreground}" />
+
+                <TextBlock Name="PART_Suffix"
+                           Grid.Column="3"
+                           VerticalAlignment="Center"
+                           FontSize="{DynamicResource Mav.Type.BodyLarge.FontSize}"
+                           Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}"
+                           IsVisible="False" />
+
+                <m:Icon Name="PART_Trailing"
+                        Grid.Column="4"
+                        Glyph="{TemplateBinding TrailingIcon}"
+                        Size="20"
+                        Margin="8,0,0,0"
+                        IsVisible="False" />
+
+                <Button Name="PART_Clear"
+                        Grid.Column="5"
+                        Width="20"
+                        Height="20"
+                        Padding="0"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Focusable="False"
+                        IsVisible="False">
+                  <m:Icon Glyph="{m:IconGlyph Close}" Size="16" />
+                </Button>
+              </Grid>
+            </Grid>
+          </Border>
+
+          <TextBlock Name="PART_Supporting"
+                     Text="{TemplateBinding SupportingText}"
+                     FontSize="{DynamicResource Mav.Type.BodySmall.FontSize}"
+                     Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}"
+                     Margin="{DynamicResource Mav.Size.TextField.Padding}"
+                     IsVisible="False" />
+
+          <TextBlock Name="PART_Error"
+                     Text="{TemplateBinding ErrorText}"
+                     FontSize="{DynamicResource Mav.Type.BodySmall.FontSize}"
+                     Foreground="{DynamicResource Mav.Color.Error}"
+                     Margin="{DynamicResource Mav.Size.TextField.Padding}"
+                     IsVisible="False" />
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:floating /template/ TextBlock#PART_Label">
+      <Setter Property="Grid.Row" Value="0" />
+      <Setter Property="FontSize" Value="{DynamicResource Mav.Type.BodySmall.FontSize}" />
+      <Setter Property="Margin" Value="0,0,0,2" />
+      <Setter Property="Foreground" Value="{DynamicResource Mav.Color.Primary}" />
+    </Style>
+
+    <Style Selector="^:outlined">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Mav.Color.Outline}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="{DynamicResource Mav.Shape.ExtraSmall}" />
+    </Style>
+
+    <Style Selector="^:filled:focus-within">
+      <Setter Property="BorderBrush" Value="{DynamicResource Mav.Color.Primary}" />
+    </Style>
+
+    <Style Selector="^:outlined:focus-within">
+      <Setter Property="BorderBrush" Value="{DynamicResource Mav.Color.Primary}" />
+    </Style>
+
+    <Style Selector="^:error">
+      <Setter Property="BorderBrush" Value="{DynamicResource Mav.Color.Error}" />
+    </Style>
+
+    <Style Selector="^:error:floating /template/ TextBlock#PART_Label">
+      <Setter Property="Foreground" Value="{DynamicResource Mav.Color.Error}" />
+    </Style>
+
+    <Style Selector="^:readonly">
+      <Setter Property="Background" Value="{DynamicResource Mav.Color.SurfaceContainerLow}" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

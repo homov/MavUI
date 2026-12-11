@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
+using Avalonia.Themes.Fluent;
 using MavUI.Theming;
 
 [assembly: AvaloniaTestApplication(typeof(MavUI.VisualTests.VisualTestAppBuilder))]
@@ -22,5 +23,9 @@ public static class VisualTestAppBuilder
 
 public sealed class VisualTestApp : Application
 {
-    public override void Initialize() => Styles.Add(new MavTheme());
+    public override void Initialize()
+    {
+        Styles.Add(new FluentTheme());
+        Styles.Add(new MavTheme());
+    }
 }

@@ -33,6 +33,16 @@ internal static class TokenResources
         ("Mav.Size.FloatingActionButton.Size", 40d),
         ("Mav.Size.Dialog.Padding", new Thickness(16, 0, 16, 0)),
         ("Mav.Size.Slider.TrackHeight", 2d),
+        ("Mav.Size.TextField.Padding", new Thickness(12, 0, 12, 0)),
+        ("Mav.Size.Switch.TrackWidth", 44d),
+        ("Mav.Size.Switch.TrackHeight", 28d),
+        ("Mav.Size.Switch.ThumbSize", 20d),
+        ("Mav.Size.Slider.ThumbSize", 16d),
+        ("Mav.Size.Progress.Thickness", 4d),
+        ("Mav.Size.Progress.CircularSize", 32d),
+        ("Mav.Size.Badge.Size", 16d),
+        ("Mav.Size.Badge.LargeSize", 24d),
+        ("Mav.Size.Badge.DotSize", 6d),
     ];
 
     internal static readonly (string Key, object Value)[] Standard =
@@ -52,6 +62,16 @@ internal static class TokenResources
         ("Mav.Size.FloatingActionButton.Size", 56d),
         ("Mav.Size.Dialog.Padding", new Thickness(24, 0, 24, 0)),
         ("Mav.Size.Slider.TrackHeight", 4d),
+        ("Mav.Size.TextField.Padding", new Thickness(16, 0, 16, 0)),
+        ("Mav.Size.Switch.TrackWidth", 52d),
+        ("Mav.Size.Switch.TrackHeight", 32d),
+        ("Mav.Size.Switch.ThumbSize", 24d),
+        ("Mav.Size.Slider.ThumbSize", 20d),
+        ("Mav.Size.Progress.Thickness", 4d),
+        ("Mav.Size.Progress.CircularSize", 40d),
+        ("Mav.Size.Badge.Size", 16d),
+        ("Mav.Size.Badge.LargeSize", 24d),
+        ("Mav.Size.Badge.DotSize", 6d),
     ];
 
     internal static readonly (string Key, object Value)[] Comfortable =
@@ -71,6 +91,16 @@ internal static class TokenResources
         ("Mav.Size.FloatingActionButton.Size", 56d),
         ("Mav.Size.Dialog.Padding", new Thickness(24, 0, 24, 0)),
         ("Mav.Size.Slider.TrackHeight", 6d),
+        ("Mav.Size.TextField.Padding", new Thickness(16, 0, 16, 0)),
+        ("Mav.Size.Switch.TrackWidth", 52d),
+        ("Mav.Size.Switch.TrackHeight", 32d),
+        ("Mav.Size.Switch.ThumbSize", 24d),
+        ("Mav.Size.Slider.ThumbSize", 20d),
+        ("Mav.Size.Progress.Thickness", 6d),
+        ("Mav.Size.Progress.CircularSize", 40d),
+        ("Mav.Size.Badge.Size", 16d),
+        ("Mav.Size.Badge.LargeSize", 24d),
+        ("Mav.Size.Badge.DotSize", 6d),
     ];
 
 }

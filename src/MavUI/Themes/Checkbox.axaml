@@ -1,0 +1,94 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:m="using:MavUI.Controls">
+
+  <ControlTheme x:Key="{x:Type m:Checkbox}" TargetType="m:Checkbox">
+    <Setter Property="Foreground" Value="{DynamicResource Mav.Color.OnSurface}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel Spacing="{DynamicResource Mav.Space.ExtraSmall}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Panel Grid.RowSpan="2"
+                   Width="{DynamicResource Mav.Size.Control.MinTarget}"
+                   Height="{DynamicResource Mav.Size.Control.MinTarget}"
+                   Margin="0,0,4,0"
+                   VerticalAlignment="Center">
+              <m:StateLayer Background="{TemplateBinding Foreground}"
+                            CornerRadius="{DynamicResource Mav.Shape.Full}" />
+              <Border Name="PART_Box"
+                      Width="{DynamicResource Mav.Size.Checkbox.BoxSize}"
+                      Height="{DynamicResource Mav.Size.Checkbox.BoxSize}"
+                      CornerRadius="{DynamicResource Mav.Shape.ExtraSmall}"
+                      Background="Transparent"
+                      BorderBrush="{DynamicResource Mav.Color.OnSurfaceVariant}"
+                      BorderThickness="2"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center">
+                <Panel ClipToBounds="True">
+                  <m:Icon Name="PART_Check"
+                          Glyph="{m:IconGlyph Check}"
+                          Size="{DynamicResource Mav.Size.Checkbox.BoxSize}"
+                          Foreground="{DynamicResource Mav.Color.OnPrimary}"
+                          IsVisible="False" />
+                  <m:Icon Name="PART_Indeterminate"
+                          Glyph="{m:IconGlyph Remove}"
+                          Size="{DynamicResource Mav.Size.Checkbox.BoxSize}"
+                          Foreground="{DynamicResource Mav.Color.OnPrimary}"
+                          IsVisible="False" />
+                </Panel>
+              </Border>
+            </Panel>
+
+            <TextBlock Grid.Column="1"
+                       Grid.Row="0"
+                       Text="{TemplateBinding Label}"
+                       FontSize="{DynamicResource Mav.Type.BodyLarge.FontSize}"
+                       VerticalAlignment="Center"
+                       TextWrapping="Wrap" />
+
+            <TextBlock Grid.Column="1"
+                       Grid.Row="1"
+                       Text="{TemplateBinding SupportingText}"
+                       FontSize="{DynamicResource Mav.Type.BodySmall.FontSize}"
+                       Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}"
+                       TextWrapping="Wrap" />
+          </Grid>
+
+          <TextBlock Text="{TemplateBinding ErrorText}"
+                     FontSize="{DynamicResource Mav.Type.BodySmall.FontSize}"
+                     Foreground="{DynamicResource Mav.Color.Error}"
+                     IsVisible="{TemplateBinding IsError}"
+                     Margin="0,0,0,0" />
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:checked /template/ Border#PART_Box, ^:indeterminate /template/ Border#PART_Box">
+      <Setter Property="Background" Value="{DynamicResource Mav.Color.Primary}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Mav.Color.Primary}" />
+    </Style>
+
+    <Style Selector="^:checked /template/ #PART_Check" x:SetterTargetType="m:Icon">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+
+    <Style Selector="^:indeterminate /template/ #PART_Indeterminate" x:SetterTargetType="m:Icon">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+
+    <Style Selector="^:error /template/ Border#PART_Box">
+      <Setter Property="BorderBrush" Value="{DynamicResource Mav.Color.Error}" />
+    </Style>
+
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource Mav.State.DisabledContent}" />
+      <Setter Property="Cursor" Value="Arrow" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>
