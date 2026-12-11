@@ -111,6 +111,14 @@ public class ButtonGroup : ItemsControl
     {
         base.OnApplyTemplate(e);
         UpdatePseudoClasses();
+        UpdateConnectedShapes();
+    }
+
+    /// <inheritdoc />
+    protected override void OnLoaded(RoutedEventArgs e)
+    {
+        base.OnLoaded(e);
+        UpdateConnectedShapes();
     }
 
     /// <inheritdoc />
@@ -263,7 +271,7 @@ public class ButtonGroup : ItemsControl
             else
                 radius = ConnectedMiddleRadius;
 
-            tc.SetValue(TemplatedControl.CornerRadiusProperty, radius);
+            tc.SetValue(TemplatedControl.CornerRadiusProperty, radius, Avalonia.Data.BindingPriority.LocalValue);
         }
     }
 
