@@ -38,6 +38,8 @@ public class RadioButton : Avalonia.Controls.RadioButton
         set => SetValue(SupportingTextProperty, value);
     }
 
+    private TextBlock? _supporting;
+
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(RadioButton);
 
@@ -45,13 +47,13 @@ public class RadioButton : Avalonia.Controls.RadioButton
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
+        _supporting = e.NameScope.Find<TextBlock>("PART_Supporting");
         UpdateSupportingText();
     }
 
     private void UpdateSupportingText()
     {
-        var supporting = this.FindControl<TextBlock>("PART_Supporting");
-        if (supporting is not null)
-            supporting.IsVisible = !string.IsNullOrEmpty(SupportingText);
+        if (_supporting is not null)
+            _supporting.IsVisible = !string.IsNullOrEmpty(SupportingText);
     }
 }

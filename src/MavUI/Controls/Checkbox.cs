@@ -63,6 +63,9 @@ public class Checkbox : ToggleButton
         set => SetValue(IsErrorProperty, value);
     }
 
+    private TextBlock? _error;
+    private TextBlock? _supporting;
+
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(Checkbox);
 
@@ -70,6 +73,8 @@ public class Checkbox : ToggleButton
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
+        _error = e.NameScope.Find<TextBlock>("PART_Error");
+        _supporting = e.NameScope.Find<TextBlock>("PART_Supporting");
         UpdateErrorState();
         UpdateSupportingText();
     }
@@ -78,15 +83,13 @@ public class Checkbox : ToggleButton
     {
         PseudoClasses.Set(":error", IsError);
 
-        var error = this.FindControl<TextBlock>("PART_Error");
-        if (error is not null)
-            error.IsVisible = IsError && !string.IsNullOrEmpty(ErrorText);
+        if (_error is not null)
+            _error.IsVisible = IsError && !string.IsNullOrEmpty(ErrorText);
     }
 
     private void UpdateSupportingText()
     {
-        var supporting = this.FindControl<TextBlock>("PART_Supporting");
-        if (supporting is not null)
-            supporting.IsVisible = !string.IsNullOrEmpty(SupportingText);
+        if (_supporting is not null)
+            _supporting.IsVisible = !string.IsNullOrEmpty(SupportingText);
     }
 }

@@ -51,6 +51,9 @@ public class Switch : ToggleButton
         set => SetValue(IconProperty, value);
     }
 
+    private Icon? _icon;
+    private TextBlock? _supporting;
+
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(Switch);
 
@@ -58,21 +61,21 @@ public class Switch : ToggleButton
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
+        _icon = e.NameScope.Find<Icon>("PART_Icon");
+        _supporting = e.NameScope.Find<TextBlock>("PART_Supporting");
         UpdateIcon();
         UpdateSupportingText();
     }
 
     private void UpdateIcon()
     {
-        var icon = this.FindControl<Icon>("PART_Icon");
-        if (icon is not null)
-            icon.IsVisible = IsChecked == true && !string.IsNullOrEmpty(Icon);
+        if (_icon is not null)
+            _icon.IsVisible = IsChecked == true && !string.IsNullOrEmpty(Icon);
     }
 
     private void UpdateSupportingText()
     {
-        var supporting = this.FindControl<TextBlock>("PART_Supporting");
-        if (supporting is not null)
-            supporting.IsVisible = !string.IsNullOrEmpty(SupportingText);
+        if (_supporting is not null)
+            _supporting.IsVisible = !string.IsNullOrEmpty(SupportingText);
     }
 }
