@@ -8,6 +8,7 @@ using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using ToggleButton = Avalonia.Controls.Primitives.ToggleButton;
 using MavUI.Controls;
 using Xunit;
 using SplitButton = MavUI.Controls.SplitButton;
