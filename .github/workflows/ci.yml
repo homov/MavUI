@@ -51,6 +51,15 @@ jobs:
           done < <(tail -40 test-output.txt)
           exit 1
 
+      - name: surface test summary
+        if: always()
+        run: |
+          if [ -f test-output.txt ]; then
+            while IFS= read -r line; do
+              [ -n "$line" ] && echo "::notice title=tests::$line"
+            done < <(tail -12 test-output.txt)
+          fi
+
       - name: visual tests
         id: visual_tests
         env:
@@ -65,12 +74,21 @@ jobs:
           done < <(tail -40 visual-test-output.txt)
           exit 1
 
+      - name: surface visual test summary
+        if: always()
+        run: |
+          if [ -f visual-test-output.txt ]; then
+            while IFS= read -r line; do
+              [ -n "$line" ] && echo "::notice title=visual-tests::$line"
+            done < <(tail -12 visual-test-output.txt)
+          fi
+
       - name: debug visual baselines
         if: always()
         run: |
           ls -la tests/MavUI.VisualTests/baselines/ || true
           git status --short -- tests/MavUI.VisualTests/baselines/ src/MavUI/api.json || true
-          for f in tests/MavUI.VisualTests/baselines/form-controls-*.png tests/MavUI.VisualTests/baselines/m3-controls-*.png; do
+          for f in tests/MavUI.VisualTests/baselines/*.png; do
             [ -f "$f" ] && echo "::notice title=baseline::$(basename "$f") $(wc -c < "$f") bytes"
           done
           echo "::notice title=git-status::$(git status --short -- tests/MavUI.VisualTests/baselines/ src/MavUI/api.json | tr '\n' '; ')"
