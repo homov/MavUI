@@ -51,8 +51,8 @@ jobs:
         shell: bash
         run: |
           if [ -f test-output.txt ]; then
-            grep -in "fail\|error\|assert\|exception\|expected\|actual\|stack\|at MavUI" test-output.txt | head -120 | while IFS= read -r line; do
-              [ -n "$line" ] && echo "::error title=test::$line"
+            grep -in "fail\|error\|assert\|exception\|expected\|actual\|stack\|at " test-output.txt | tail -300 | base64 -w 0 | sed 's/.\{220\}/&\n/g' | head -80 | nl -ba | while read n line; do
+              echo "::error title=t$n::$line"
             done
           fi
           exit 1
