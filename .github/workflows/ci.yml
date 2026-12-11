@@ -51,12 +51,8 @@ jobs:
         shell: bash
         run: |
           if [ -f test-output.txt ]; then
-            grep -n "Failed\|FAIL\|Error Message\|Stack Trace\|Expected\|Actual" test-output.txt | head -60 | while IFS= read -r line; do
+            grep -in "failed\|error\|assert\|exception\|expected\|actual" test-output.txt | head -120 | while IFS= read -r line; do
               [ -n "$line" ] && echo "::error title=test::$line"
-            done
-            echo "--- tail ---"
-            tail -40 test-output.txt | while IFS= read -r line; do
-              [ -n "$line" ] && echo "::error title=test-tail::$line"
             done
           fi
           exit 1
@@ -102,6 +98,16 @@ jobs:
               [ -n "$line" ] && echo "::notice title=visual-tests::$line"
             done < <(tail -12 visual-test-output.txt)
           fi
+
+      - name: upload test outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-outputs
+          path: |
+            test-output.txt
+            visual-test-output.txt
+          if-no-files-found: warn
 
       - name: debug visual baselines
         if: always()
