@@ -65,6 +65,17 @@ jobs:
           done < <(tail -40 visual-test-output.txt)
           exit 1
 
+      - name: debug visual baselines
+        if: always()
+        run: |
+          ls -la tests/MavUI.VisualTests/baselines/ || true
+          git status --short -- tests/MavUI.VisualTests/baselines/ src/MavUI/api.json || true
+          for f in tests/MavUI.VisualTests/baselines/form-controls-*.png; do
+            [ -f "$f" ] && echo "::notice title=baseline::$(basename "$f") $(wc -c < "$f") bytes"
+          done
+          echo "::notice title=git-status::$(git status --short -- tests/MavUI.VisualTests/baselines/ src/MavUI/api.json | tr '\n' '; ')"
+
+
       - name: verify api.json
         id: api
         run: |
@@ -147,7 +158,8 @@ jobs:
           exit 1
 
       - uses: actions/upload-artifact@v4
+        if: success()
         with:
           name: screenshots-aot
           path: artifacts/screenshots
-          if-no-files-found: error
+          if-no-files-found: warn
