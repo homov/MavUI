@@ -35,10 +35,28 @@ jobs:
         run: dotnet build MavUI.slnx -c Release --no-restore
 
       - name: test
-        run: dotnet test tests/MavUI.Tests/MavUI.Tests.csproj -c Release --no-build
+        id: test
+        run: dotnet test tests/MavUI.Tests/MavUI.Tests.csproj -c Release --no-build 2>&1 | tee test-output.txt
+
+      - name: surface test failure
+        if: failure() && steps.test.outcome == 'failure'
+        run: |
+          while IFS= read -r line; do
+            [ -n "$line" ] && echo "::error title=test::$line"
+          done < <(tail -40 test-output.txt)
+          exit 1
 
       - name: visual tests
-        run: dotnet test tests/MavUI.VisualTests/MavUI.VisualTests.csproj -c Release --no-build
+        id: visual_tests
+        run: dotnet test tests/MavUI.VisualTests/MavUI.VisualTests.csproj -c Release --no-build 2>&1 | tee visual-test-output.txt
+
+      - name: surface visual test failure
+        if: failure() && steps.visual_tests.outcome == 'failure'
+        run: |
+          while IFS= read -r line; do
+            [ -n "$line" ] && echo "::error title=visual-test::$line"
+          done < <(tail -40 visual-test-output.txt)
+          exit 1
 
       - name: verify api.json
         run: |
