@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Automation.Provider;
 using Avalonia.Controls;
@@ -8,6 +9,8 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using MavUI.Controls;
 using Xunit;
+using SplitButton = MavUI.Controls.SplitButton;
+using SplitButtonAutomationPeer = MavUI.Controls.SplitButtonAutomationPeer;
 
 namespace MavUI.Tests;
 

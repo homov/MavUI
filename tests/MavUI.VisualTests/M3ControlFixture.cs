@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using MavUI.Controls;
 using Button = MavUI.Controls.Button;
+using SplitButton = MavUI.Controls.SplitButton;
 
 namespace MavUI.VisualTests;
 
@@ -25,10 +26,10 @@ internal static class M3ControlFixture
         panel.Children.Add(Heading("Chips"));
 
         var chips = new WrapPanel { Orientation = Orientation.Horizontal, ItemSpacing = 8, LineSpacing = 8 };
-        chips.Children.Add(new Chip { Label = "Assist", Variant = ChipVariant.Assist, LeadingIcon = Icons.Add });
+        chips.Children.Add(new Chip { Label = "Assist", Variant = ChipVariant.Assist, LeadingIcon = Icons.Add.ToGlyph() });
         chips.Children.Add(new Chip { Label = "Filter", Variant = ChipVariant.Filter });
         chips.Children.Add(new Chip { Label = "Selected", Variant = ChipVariant.Filter, IsSelected = true });
-        chips.Children.Add(new Chip { Label = "Input", Variant = ChipVariant.Input, TrailingIcon = Icons.Close });
+        chips.Children.Add(new Chip { Label = "Input", Variant = ChipVariant.Input, TrailingIcon = Icons.Close.ToGlyph() });
         chips.Children.Add(new Chip { Label = "Suggestion", Variant = ChipVariant.Suggestion });
         chips.Children.Add(new Chip { Label = "Elevated", Variant = ChipVariant.Assist, IsElevated = true });
         panel.Children.Add(chips);
