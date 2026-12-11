@@ -3,10 +3,11 @@
 Material Design 3 control library for [Avalonia](https://avaloniaui.net) 12, targeting `net11.0`.
 The plan lives in [PLAN.md](PLAN.md).
 
-Status: **M1 — core, closed**. Tokens, theme, density profiles, fonts and the core controls
-(`Button`, `IconButton`, `Icon`, `Card`, `Surface`) with `Ripple`, `StateLayer`, `FocusRing` and
-`Typography` are done; **M2 — basic form controls is in progress** (`TextField`, `Checkbox`,
-`RadioButton`, `Switch`, `Slider`, `Divider`, `Badge`, `ProgressIndicator`, `ToolTip`).
+Status: **M2 — basic form controls, closed**. Tokens, theme, density profiles, fonts and the core
+controls (`Button`, `IconButton`, `Icon`, `Card`, `Surface`) plus the M2 form controls
+(`TextField`, `Checkbox`, `RadioButton`, `Switch`, `Slider`, `Divider`, `Badge`,
+`ProgressIndicator`, `ToolTip`) are done; **M3 — composite form controls is in progress**
+(`Chip`, `ChipGroup`, `SegmentedButton`, `RangeSlider`, `ButtonGroup`, `SplitButton`).
 
 ## Layout
 
