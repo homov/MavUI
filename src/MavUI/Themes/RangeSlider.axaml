@@ -1,0 +1,73 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:m="using:MavUI.Controls">
+
+  <ControlTheme x:Key="{x:Type m:RangeSlider}" TargetType="m:RangeSlider">
+    <Setter Property="Foreground" Value="{DynamicResource Mav.Color.Primary}" />
+    <Setter Property="Background" Value="{DynamicResource Mav.Color.SurfaceContainerHighest}" />
+    <Setter Property="Focusable" Value="True" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="MinHeight" Value="{DynamicResource Mav.Size.Slider.ThumbSize}" />
+
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel Spacing="4">
+          <Panel Height="20">
+            <TextBlock Name="PART_LowerLabel"
+                       HorizontalAlignment="Left"
+                       FontSize="{DynamicResource Mav.Type.LabelMedium.FontSize}"
+                       Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}"
+                       IsVisible="False" />
+            <TextBlock Name="PART_UpperLabel"
+                       HorizontalAlignment="Left"
+                       FontSize="{DynamicResource Mav.Type.LabelMedium.FontSize}"
+                       Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}"
+                       IsVisible="False" />
+          </Panel>
+
+          <Grid Name="PART_Area"
+                Height="{DynamicResource Mav.Size.Slider.ThumbSize}"
+                VerticalAlignment="Center">
+            <Border Name="PART_Track"
+                    Height="{DynamicResource Mav.Size.Slider.TrackHeight}"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="{DynamicResource Mav.Shape.Full}"
+                    VerticalAlignment="Center" />
+
+            <Border Name="PART_Active"
+                    Width="0"
+                    Height="{DynamicResource Mav.Size.Slider.TrackHeight}"
+                    Background="{TemplateBinding Foreground}"
+                    CornerRadius="{DynamicResource Mav.Shape.Full}"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center" />
+
+            <Border Name="PART_LowerThumb"
+                    Width="{DynamicResource Mav.Size.Slider.ThumbSize}"
+                    Height="{DynamicResource Mav.Size.Slider.ThumbSize}"
+                    Background="{TemplateBinding Foreground}"
+                    CornerRadius="{DynamicResource Mav.Shape.Full}"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center" />
+
+            <Border Name="PART_UpperThumb"
+                    Width="{DynamicResource Mav.Size.Slider.ThumbSize}"
+                    Height="{DynamicResource Mav.Size.Slider.ThumbSize}"
+                    Background="{TemplateBinding Foreground}"
+                    CornerRadius="{DynamicResource Mav.Shape.Full}"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center" />
+          </Grid>
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource Mav.State.DisabledContent}" />
+      <Setter Property="Cursor" Value="Arrow" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

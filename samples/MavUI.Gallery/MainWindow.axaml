@@ -182,6 +182,57 @@
 
       <m:Divider />
 
+      <TextBlock Text="Chips"
+                 FontSize="14"
+                 FontWeight="Medium"
+                 Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}" />
+
+      <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
+        <m:Chip Label="Assist" Variant="Assist" LeadingIcon="{m:IconGlyph Add}" />
+        <m:Chip Label="Filter" Variant="Filter" />
+        <m:Chip Label="Selected filter" Variant="Filter" IsSelected="True" />
+        <m:Chip Label="Input" Variant="Input" TrailingIcon="{m:IconGlyph Close}" />
+        <m:Chip Label="Suggestion" Variant="Suggestion" />
+        <m:Chip Label="Elevated" Variant="Assist" IsElevated="True" />
+      </WrapPanel>
+
+      <m:ChipGroup SelectionMode="Single">
+        <m:Chip Label="Day" Variant="Filter" />
+        <m:Chip Label="Week" Variant="Filter" IsSelected="True" />
+        <m:Chip Label="Month" Variant="Filter" />
+      </m:ChipGroup>
+
+      <m:Divider />
+
+      <TextBlock Text="Segmented button, range slider, split button"
+                 FontSize="14"
+                 FontWeight="Medium"
+                 Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}" />
+
+      <m:SegmentedButton SelectedIndex="0">
+        <m:SegmentedButtonItem Content="Day" />
+        <m:SegmentedButtonItem Content="Week" />
+        <m:SegmentedButtonItem Content="Month" />
+      </m:SegmentedButton>
+
+      <StackPanel Spacing="16" MaxWidth="420" HorizontalAlignment="Left">
+        <m:RangeSlider Minimum="0" Maximum="100" LowerValue="20" UpperValue="80" ShowValueLabel="True" />
+      </StackPanel>
+
+      <m:ButtonGroup>
+        <m:Button Content="Save" Variant="Tonal" />
+        <m:Button Content="Cancel" Variant="Outlined" />
+      </m:ButtonGroup>
+
+      <m:SplitButton Content="Send">
+        <m:SplitButton.Menu>
+          <MenuFlyout>
+            <MenuItem Header="Schedule send" />
+            <MenuItem Header="Save draft" />
+          </MenuFlyout>
+        </m:SplitButton.Menu>
+      </m:SplitButton>
+
       <WrapPanel Orientation="Horizontal" ItemSpacing="12" LineSpacing="12">
         <Button Content="Toggle theme" Click="OnToggleTheme" />
         <Button Content="Toggle density" Click="OnToggleDensity" />

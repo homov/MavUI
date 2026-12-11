@@ -15,5 +15,11 @@
     <ResourceInclude Source="avares://MavUI/Themes/ProgressIndicator.axaml" />
     <ResourceInclude Source="avares://MavUI/Themes/Badge.axaml" />
     <ResourceInclude Source="avares://MavUI/Themes/ToolTip.axaml" />
+    <ResourceInclude Source="avares://MavUI/Themes/Chip.axaml" />
+    <ResourceInclude Source="avares://MavUI/Themes/ChipGroup.axaml" />
+    <ResourceInclude Source="avares://MavUI/Themes/RangeSlider.axaml" />
+    <ResourceInclude Source="avares://MavUI/Themes/SegmentedButton.axaml" />
+    <ResourceInclude Source="avares://MavUI/Themes/ButtonGroup.axaml" />
+    <ResourceInclude Source="avares://MavUI/Themes/SplitButton.axaml" />
   </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>
