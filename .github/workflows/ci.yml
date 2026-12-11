@@ -70,10 +70,17 @@ jobs:
         run: |
           ls -la tests/MavUI.VisualTests/baselines/ || true
           git status --short -- tests/MavUI.VisualTests/baselines/ src/MavUI/api.json || true
-          for f in tests/MavUI.VisualTests/baselines/form-controls-*.png; do
+          for f in tests/MavUI.VisualTests/baselines/form-controls-*.png tests/MavUI.VisualTests/baselines/m3-controls-*.png; do
             [ -f "$f" ] && echo "::notice title=baseline::$(basename "$f") $(wc -c < "$f") bytes"
           done
           echo "::notice title=git-status::$(git status --short -- tests/MavUI.VisualTests/baselines/ src/MavUI/api.json | tr '\n' '; ')"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-baselines
+          path: tests/MavUI.VisualTests/baselines
+          if-no-files-found: warn
 
 
       - name: verify api.json
