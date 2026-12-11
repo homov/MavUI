@@ -64,9 +64,22 @@ jobs:
           git diff --exit-code -- src/MavUI/api.json || echo "::warning::api.json is out of date; regenerate with: dotnet run --project src/MavUI.ApiGen -c Release --no-build -- src/MavUI/api.json"
 
       - name: render reference frames
+        id: render
         run: |
-          xvfb-run -a dotnet run --project samples/MavUI.Gallery -c Release --no-build -- --screenshot artifacts/screenshots/gallery-light.png
-          xvfb-run -a dotnet run --project samples/MavUI.Gallery -c Release --no-build -- --screenshot artifacts/screenshots/gallery-android.png --profile android
+          sudo apt-get update
+          sudo apt-get install -y xvfb
+          xvfb-run -a dotnet run --project samples/MavUI.Gallery -c Release --no-build -- --screenshot artifacts/screenshots/gallery-light.png 2>&1 | tee render-output.txt
+          xvfb-run -a dotnet run --project samples/MavUI.Gallery -c Release --no-build -- --screenshot artifacts/screenshots/gallery-android.png --profile android 2>&1 | tee -a render-output.txt
+
+      - name: surface render failure
+        if: failure() && steps.render.outcome == 'failure'
+        run: |
+          if [ -f render-output.txt ]; then
+            while IFS= read -r line; do
+              [ -n "$line" ] && echo "::error title=render::$line"
+            done < <(tail -40 render-output.txt)
+          fi
+          exit 1
 
       - uses: actions/upload-artifact@v4
         with:
