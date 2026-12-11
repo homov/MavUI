@@ -11,7 +11,8 @@
 
     <Setter Property="Template">
       <ControlTemplate>
-        <StackPanel Spacing="{DynamicResource Mav.Space.ExtraSmall}">
+        <StackPanel Spacing="{DynamicResource Mav.Space.ExtraSmall}"
+                    Background="{TemplateBinding Background}">
           <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
             <Panel Grid.RowSpan="2"
                    Width="{DynamicResource Mav.Size.Control.MinTarget}"

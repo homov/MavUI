@@ -90,7 +90,7 @@ public class TextField : TemplatedControl
         AvaloniaProperty.Register<TextField, Thickness>(nameof(ContentPadding));
 
     private TextBox? _textBox;
-    private Button? _clearButton;
+    private Avalonia.Controls.Button? _clearButton;
     private Icon? _leadingIcon;
     private Icon? _trailingIcon;
     private TextBlock? _prefixText;
@@ -244,7 +244,7 @@ public class TextField : TemplatedControl
             _clearButton.Click -= OnClearClick;
 
         _textBox = e.NameScope.Find<TextBox>("PART_TextBox");
-        _clearButton = e.NameScope.Find<Button>("PART_Clear");
+        _clearButton = e.NameScope.Find<Avalonia.Controls.Button>("PART_Clear");
         _leadingIcon = e.NameScope.Find<Icon>("PART_Leading");
         _trailingIcon = e.NameScope.Find<Icon>("PART_Trailing");
         _prefixText = e.NameScope.Find<TextBlock>("PART_Prefix");

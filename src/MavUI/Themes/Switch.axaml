@@ -10,7 +10,8 @@
 
     <Setter Property="Template">
       <ControlTemplate>
-        <StackPanel Spacing="{DynamicResource Mav.Space.ExtraSmall}">
+        <StackPanel Spacing="{DynamicResource Mav.Space.ExtraSmall}"
+                    Background="{TemplateBinding Background}">
           <Grid ColumnDefinitions="Auto,*">
             <Panel Margin="0,0,8,0" VerticalAlignment="Center">
               <Border Name="PART_Track"
