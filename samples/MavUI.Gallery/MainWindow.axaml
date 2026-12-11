@@ -224,6 +224,12 @@
         <m:Button Content="Cancel" Variant="Outlined" />
       </m:ButtonGroup>
 
+      <m:ButtonGroup Mode="Connected" SelectionMode="Single" SelectedIndex="0">
+        <ToggleButton Content="Day" IsChecked="True" />
+        <ToggleButton Content="Week" />
+        <ToggleButton Content="Month" />
+      </m:ButtonGroup>
+
       <m:SplitButton Content="Send">
         <m:SplitButton.Menu>
           <MenuFlyout>

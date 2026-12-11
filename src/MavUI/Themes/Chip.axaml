@@ -5,7 +5,7 @@
   <ControlTheme x:Key="{x:Type m:Chip}" TargetType="m:Chip">
     <Setter Property="MinHeight" Value="{DynamicResource Mav.Size.Control.MinTarget}" />
     <Setter Property="Height" Value="{DynamicResource Mav.Size.Chip.Height}" />
-    <Setter Property="Padding" Value="16,0" />
+    <Setter Property="Padding" Value="{DynamicResource Mav.Size.Chip.Padding}" />
     <Setter Property="CornerRadius" Value="{DynamicResource Mav.Shape.Small}" />
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource Mav.Color.OnSurface}" />

@@ -196,14 +196,17 @@ public class RangeSlider : TemplatedControl
 
         var step = StepFrequency > 0 ? StepFrequency : (Maximum - Minimum) / 100;
         var handled = true;
+        var rtl = FlowDirection == Avalonia.Media.FlowDirection.RightToLeft;
+        var decreaseKey = rtl ? Key.Right : Key.Left;
+        var increaseKey = rtl ? Key.Left : Key.Right;
 
         switch (e.Key)
         {
-            case Key.Left:
+            case Key key when key == decreaseKey:
             case Key.Down:
                 SetCurrentValue(LowerValueProperty, Snap(LowerValue - step));
                 break;
-            case Key.Right:
+            case Key key when key == increaseKey:
             case Key.Up:
                 SetCurrentValue(LowerValueProperty, Snap(LowerValue + step));
                 break;
@@ -214,10 +217,10 @@ public class RangeSlider : TemplatedControl
                 SetCurrentValue(UpperValueProperty, Snap(UpperValue + step));
                 break;
             case Key.Home:
-                SetCurrentValue(LowerValueProperty, Minimum);
+                SetCurrentValue(rtl ? UpperValueProperty : LowerValueProperty, Minimum);
                 break;
             case Key.End:
-                SetCurrentValue(UpperValueProperty, Maximum);
+                SetCurrentValue(rtl ? LowerValueProperty : UpperValueProperty, Maximum);
                 break;
             default:
                 handled = false;
@@ -240,6 +243,8 @@ public class RangeSlider : TemplatedControl
             return Minimum;
 
         var fraction = Math.Clamp(x / width, 0, 1);
+        if (FlowDirection == Avalonia.Media.FlowDirection.RightToLeft)
+            fraction = 1 - fraction;
         return Snap(Minimum + fraction * (Maximum - Minimum));
     }
 
@@ -335,16 +340,20 @@ public class RangeSlider : TemplatedControl
         if (double.IsNaN(thumbSize) || thumbSize <= 0)
             thumbSize = 20;
 
-        var lowerX = lowerFraction * Math.Max(0, width - thumbSize);
-        var upperX = upperFraction * Math.Max(0, width - thumbSize);
+        var rtl = FlowDirection == Avalonia.Media.FlowDirection.RightToLeft;
+        var lowerVisual = rtl ? 1 - lowerFraction : lowerFraction;
+        var upperVisual = rtl ? 1 - upperFraction : upperFraction;
+
+        var lowerX = lowerVisual * Math.Max(0, width - thumbSize);
+        var upperX = upperVisual * Math.Max(0, width - thumbSize);
 
         _lowerThumb.Margin = new Thickness(lowerX, 0, 0, 0);
         _upperThumb.Margin = new Thickness(upperX, 0, 0, 0);
 
-        var activeLeft = lowerFraction * width;
-        var activeRight = upperFraction * width;
-        _active.Margin = new Thickness(activeLeft, 0, 0, 0);
-        _active.Width = Math.Max(0, activeRight - activeLeft);
+        var lowerActive = Math.Min(lowerVisual, upperVisual) * width;
+        var upperActive = Math.Max(lowerVisual, upperVisual) * width;
+        _active.Margin = new Thickness(lowerActive, 0, 0, 0);
+        _active.Width = Math.Max(0, upperActive - lowerActive);
 
         if (_lowerLabel is not null)
             _lowerLabel.Margin = new Thickness(lowerX, 0, 0, 0);

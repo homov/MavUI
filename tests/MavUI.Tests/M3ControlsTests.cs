@@ -1,3 +1,4 @@
+using System.Linq;
 using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Automation.Provider;
@@ -210,6 +211,108 @@ public class M3ControlsTests
         var peer = new ButtonGroupAutomationPeer(group);
         Assert.Equal(AutomationControlType.Group, peer.GetAutomationControlType());
         Assert.Equal("ButtonGroup", peer.GetClassName());
+    }
+
+    [AvaloniaFact]
+    public void Button_group_connected_single_selection_tracks_index()
+    {
+        var a = new ToggleButton { Content = "Day" };
+        var b = new ToggleButton { Content = "Week" };
+        var c = new ToggleButton { Content = "Month" };
+        var group = new ButtonGroup
+        {
+            Mode = ButtonGroupMode.Connected,
+            SelectionMode = ButtonGroupSelectionMode.Single,
+        };
+        group.Items.Add(a);
+        group.Items.Add(b);
+        group.Items.Add(c);
+        var window = Show(group);
+
+        try
+        {
+            Click(window, b);
+            Assert.Equal(1, group.SelectedIndex);
+            Assert.False(a.IsChecked);
+            Assert.True(b.IsChecked);
+            Assert.False(c.IsChecked);
+
+            Click(window, c);
+            Assert.Equal(2, group.SelectedIndex);
+            Assert.False(b.IsChecked);
+            Assert.True(c.IsChecked);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void Button_group_connected_multi_selection_tracks_indices()
+    {
+        var a = new ToggleButton { Content = "A" };
+        var b = new ToggleButton { Content = "B" };
+        var c = new ToggleButton { Content = "C" };
+        var group = new ButtonGroup
+        {
+            Mode = ButtonGroupMode.Connected,
+            SelectionMode = ButtonGroupSelectionMode.Multi,
+        };
+        group.Items.Add(a);
+        group.Items.Add(b);
+        group.Items.Add(c);
+        var window = Show(group);
+
+        try
+        {
+            Click(window, a);
+            Click(window, c);
+
+            Assert.True(a.IsChecked);
+            Assert.False(b.IsChecked);
+            Assert.True(c.IsChecked);
+
+            var selected = group.SelectedIndices;
+            Assert.NotNull(selected);
+            Assert.Contains(0, selected!.Cast<object>());
+            Assert.Contains(2, selected.Cast<object>());
+            Assert.DoesNotContain(1, selected.Cast<object>());
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void Button_group_standard_mode_does_not_force_selection()
+    {
+        var a = new ToggleButton { Content = "A" };
+        var b = new ToggleButton { Content = "B" };
+        var group = new ButtonGroup
+        {
+            Mode = ButtonGroupMode.Standard,
+            SelectionMode = ButtonGroupSelectionMode.Single,
+        };
+        group.Items.Add(a);
+        group.Items.Add(b);
+        var window = Show(group);
+
+        try
+        {
+            Click(window, a);
+            Click(window, b);
+
+            // Standard mode leaves toggles independent.
+            Assert.True(a.IsChecked);
+            Assert.True(b.IsChecked);
+            Assert.Equal(-1, group.SelectedIndex);
+        }
+        finally
+        {
+            window.Close();
+        }
     }
 
     private static Window Show(Control control)

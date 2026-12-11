@@ -1,9 +1,10 @@
 using System.Collections;
 using Avalonia;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
-using Avalonia.Automation.Peers;
 using Avalonia.Controls.Primitives;
+using Avalonia.Interactivity;
 
 namespace MavUI.Controls;
 
@@ -29,8 +30,9 @@ public enum ButtonGroupSelectionMode
 
 /// <summary>
 /// Material Design 3 button group. Buttons can be arranged as a standard or connected group.
+/// In connected mode, <see cref="ToggleButton"/> children participate in single/multi selection.
 /// </summary>
-[PseudoClasses(":standard", ":connected")]
+[PseudoClasses(":standard", ":connected", ":single", ":multi")]
 public class ButtonGroup : ItemsControl
 {
     /// <summary>Defines the <see cref="Mode"/> property.</summary>
@@ -45,10 +47,24 @@ public class ButtonGroup : ItemsControl
     public static readonly StyledProperty<int> SelectedIndexProperty =
         AvaloniaProperty.Register<ButtonGroup, int>(nameof(SelectedIndex), -1);
 
+    /// <summary>Defines the <see cref="SelectedIndices"/> property.</summary>
+    public static readonly StyledProperty<IList?> SelectedIndicesProperty =
+        AvaloniaProperty.Register<ButtonGroup, IList?>(nameof(SelectedIndices));
+
     static ButtonGroup()
     {
-        ModeProperty.Changed.AddClassHandler<ButtonGroup>(static (group, _) => group.UpdatePseudoClasses());
-        SelectionModeProperty.Changed.AddClassHandler<ButtonGroup>(static (group, _) => group.UpdatePseudoClasses());
+        ModeProperty.Changed.AddClassHandler<ButtonGroup>(static (group, _) =>
+        {
+            group.UpdatePseudoClasses();
+            group.SyncSelection();
+        });
+        SelectionModeProperty.Changed.AddClassHandler<ButtonGroup>(static (group, _) =>
+        {
+            group.UpdatePseudoClasses();
+            group.SyncSelection();
+        });
+        SelectedIndexProperty.Changed.AddClassHandler<ButtonGroup>(static (group, _) => group.SyncSelectionFromIndex());
+        SelectedIndicesProperty.Changed.AddClassHandler<ButtonGroup>(static (group, _) => group.SyncSelectionFromIndices());
     }
 
     /// <summary>Gets or sets the layout mode.</summary>
@@ -65,11 +81,18 @@ public class ButtonGroup : ItemsControl
         set => SetValue(SelectionModeProperty, value);
     }
 
-    /// <summary>Gets or sets the selected index.</summary>
+    /// <summary>Gets or sets the selected index in single-selection mode.</summary>
     public int SelectedIndex
     {
         get => GetValue(SelectedIndexProperty);
         set => SetValue(SelectedIndexProperty, value);
+    }
+
+    /// <summary>Gets or sets selected indices in multi-selection mode.</summary>
+    public IList? SelectedIndices
+    {
+        get => GetValue(SelectedIndicesProperty);
+        set => SetValue(SelectedIndicesProperty, value);
     }
 
     /// <inheritdoc />
@@ -85,9 +108,111 @@ public class ButtonGroup : ItemsControl
         UpdatePseudoClasses();
     }
 
+    /// <inheritdoc />
+    protected override bool NeedsContainerOverride(object? item, int index, out object? recycleKey)
+    {
+        recycleKey = null;
+        return false;
+    }
+
+    /// <inheritdoc />
+    protected override void PrepareContainerForItemOverride(Control container, object? item, int index)
+    {
+        base.PrepareContainerForItemOverride(container, item, index);
+
+        if (container is ToggleButton toggle)
+        {
+            toggle.Click -= OnToggleButtonClick;
+            toggle.Click += OnToggleButtonClick;
+
+            if (SelectionMode == ButtonGroupSelectionMode.Single)
+                toggle.IsChecked = index == SelectedIndex;
+            else if (SelectedIndices is { } selected)
+                toggle.IsChecked = selected.Contains(index);
+        }
+    }
+
+    /// <inheritdoc />
+    protected override void ClearContainerForItemOverride(Control container)
+    {
+        if (container is ToggleButton toggle)
+            toggle.Click -= OnToggleButtonClick;
+
+        base.ClearContainerForItemOverride(container);
+    }
+
+    private void OnToggleButtonClick(object? sender, RoutedEventArgs e)
+    {
+        if (Mode != ButtonGroupMode.Connected || sender is not ToggleButton toggle)
+            return;
+
+        var index = IndexFromContainer(toggle);
+        if (index < 0)
+            return;
+
+        if (SelectionMode == ButtonGroupSelectionMode.Single)
+        {
+            for (var i = 0; i < ItemCount; i++)
+            {
+                if (ContainerFromIndex(i) is ToggleButton other)
+                    other.IsChecked = ReferenceEquals(other, toggle);
+            }
+
+            SetCurrentValue(SelectedIndexProperty, index);
+        }
+        else
+        {
+            // ToggleButton already toggled itself on click; collect selected.
+            var selected = new ArrayList();
+            for (var i = 0; i < ItemCount; i++)
+            {
+                if (ContainerFromIndex(i) is ToggleButton other && other.IsChecked == true)
+                    selected.Add(i);
+            }
+
+            SetCurrentValue(SelectedIndicesProperty, selected);
+        }
+    }
+
+    private void SyncSelection()
+    {
+        if (SelectionMode == ButtonGroupSelectionMode.Single)
+            SyncSelectionFromIndex();
+        else
+            SyncSelectionFromIndices();
+    }
+
+    private void SyncSelectionFromIndex()
+    {
+        if (Mode != ButtonGroupMode.Connected || SelectionMode != ButtonGroupSelectionMode.Single)
+            return;
+
+        var selectedIndex = SelectedIndex;
+        for (var i = 0; i < ItemCount; i++)
+        {
+            if (ContainerFromIndex(i) is ToggleButton toggle)
+                toggle.IsChecked = i == selectedIndex;
+        }
+    }
+
+    private void SyncSelectionFromIndices()
+    {
+        if (Mode != ButtonGroupMode.Connected || SelectionMode != ButtonGroupSelectionMode.Multi)
+            return;
+
+        var selected = SelectedIndices;
+        for (var i = 0; i < ItemCount; i++)
+        {
+            if (ContainerFromIndex(i) is ToggleButton toggle)
+                toggle.IsChecked = selected?.Contains(i) == true;
+        }
+    }
+
     private void UpdatePseudoClasses()
     {
         PseudoClasses.Set(":standard", Mode == ButtonGroupMode.Standard);
         PseudoClasses.Set(":connected", Mode == ButtonGroupMode.Connected);
+        PseudoClasses.Set(":single", SelectionMode == ButtonGroupSelectionMode.Single);
+        PseudoClasses.Set(":multi", SelectionMode == ButtonGroupSelectionMode.Multi);
     }
 }
