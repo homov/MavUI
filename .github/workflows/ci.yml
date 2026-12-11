@@ -135,7 +135,16 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev xvfb
 
       - name: native aot smoke
-        run: xvfb-run -a pwsh -NoProfile -File eng/aot-smoke.ps1 -Runtime linux-x64
+        id: aot
+        run: xvfb-run -a pwsh -NoProfile -File eng/aot-smoke.ps1 -Runtime linux-x64 2>&1 | tee aot-output.txt
+
+      - name: surface aot failure
+        if: failure() && steps.aot.outcome == 'failure'
+        run: |
+          while IFS= read -r line; do
+            [ -n "$line" ] && echo "::error title=aot::$line"
+          done < <(tail -60 aot-output.txt)
+          exit 1
 
       - uses: actions/upload-artifact@v4
         with:
