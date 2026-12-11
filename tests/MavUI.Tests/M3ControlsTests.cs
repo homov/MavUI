@@ -350,6 +350,157 @@ public class M3ControlsTests
         }
     }
 
+    [AvaloniaFact]
+    public void Connected_button_group_applies_segmented_corner_radii()
+    {
+        var group = new ButtonGroup
+        {
+            Mode = ButtonGroupMode.Connected,
+            SelectionMode = ButtonGroupSelectionMode.Single,
+            Items =
+            {
+                new ToggleButton { Content = "Day" },
+                new ToggleButton { Content = "Week" },
+                new ToggleButton { Content = "Month" },
+            }
+        };
+
+        var window = Show(group);
+
+        try
+        {
+            Dispatcher.UIThread.RunJobs();
+
+            var first = Assert.IsAssignableFrom<TemplatedControl>(group.ContainerFromIndex(0));
+            var middle = Assert.IsAssignableFrom<TemplatedControl>(group.ContainerFromIndex(1));
+            var last = Assert.IsAssignableFrom<TemplatedControl>(group.ContainerFromIndex(2));
+
+            Assert.Equal(new CornerRadius(9999, 8, 8, 9999), first.CornerRadius);
+            Assert.Equal(new CornerRadius(8), middle.CornerRadius);
+            Assert.Equal(new CornerRadius(8, 9999, 9999, 8), last.CornerRadius);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void Connected_button_group_restores_corner_radii_in_standard_mode()
+    {
+        var first = new ToggleButton { Content = "Day" };
+        var middle = new ToggleButton { Content = "Week" };
+        var last = new ToggleButton { Content = "Month" };
+        var originalFirst = first.CornerRadius;
+        var originalLast = last.CornerRadius;
+
+        var group = new ButtonGroup
+        {
+            Mode = ButtonGroupMode.Connected,
+            Items = { first, middle, last }
+        };
+
+        var window = Show(group);
+
+        try
+        {
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(new CornerRadius(9999, 8, 8, 9999), first.CornerRadius);
+
+            group.Mode = ButtonGroupMode.Standard;
+            Dispatcher.UIThread.RunJobs();
+
+            Assert.Equal(originalFirst, first.CornerRadius);
+            Assert.Equal(originalLast, last.CornerRadius);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void Connected_button_group_mirrors_corner_radii_in_rtl()
+    {
+        var group = new ButtonGroup
+        {
+            Mode = ButtonGroupMode.Connected,
+            FlowDirection = FlowDirection.RightToLeft,
+            Items =
+            {
+                new ToggleButton { Content = "Day" },
+                new ToggleButton { Content = "Week" },
+                new ToggleButton { Content = "Month" },
+            }
+        };
+
+        var window = Show(group);
+
+        try
+        {
+            Dispatcher.UIThread.RunJobs();
+
+            var first = Assert.IsAssignableFrom<TemplatedControl>(group.ContainerFromIndex(0));
+            var last = Assert.IsAssignableFrom<TemplatedControl>(group.ContainerFromIndex(2));
+
+            Assert.Equal(new CornerRadius(8, 9999, 9999, 8), first.CornerRadius);
+            Assert.Equal(new CornerRadius(9999, 8, 8, 9999), last.CornerRadius);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void Connected_button_group_selected_item_uses_full_corner_radius()
+    {
+        var a = new ToggleButton { Content = "Day" };
+        var b = new ToggleButton { Content = "Week" };
+        var c = new ToggleButton { Content = "Month" };
+        var group = new ButtonGroup
+        {
+            Mode = ButtonGroupMode.Connected,
+            SelectionMode = ButtonGroupSelectionMode.Single,
+            Items = { a, b, c }
+        };
+
+        var window = Show(group);
+
+        try
+        {
+            Dispatcher.UIThread.RunJobs();
+            Click(window, b);
+            Dispatcher.UIThread.RunJobs();
+
+            Assert.Equal(new CornerRadius(9999, 8, 8, 9999), a.CornerRadius);
+            Assert.Equal(new CornerRadius(9999), b.CornerRadius);
+            Assert.Equal(new CornerRadius(8, 9999, 9999, 8), c.CornerRadius);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void SegmentedButton_automation_peer_exposes_list_type()
+    {
+        var control = new SegmentedButton();
+        var peer = new SegmentedButtonAutomationPeer(control);
+
+        Assert.Equal(AutomationControlType.List, peer.GetAutomationControlType());
+    }
+
+    [AvaloniaFact]
+    public void ChipGroup_automation_peer_exposes_list_type()
+    {
+        var control = new ChipGroup();
+        var peer = new ChipGroupAutomationPeer(control);
+
+        Assert.Equal(AutomationControlType.List, peer.GetAutomationControlType());
+    }
+
     private static Window Show(Control control)
     {
         var window = new Window { Width = 640, Height = 320, Content = control };

@@ -32,6 +32,14 @@ public class M3ControlGoldenTests
     public void M3_controls_render_matches_rtl_light_baseline() =>
         Verify("m3-controls-rtl-light", new PixelSize(820, 760), ThemeVariant.Light, flowDirection: FlowDirection.RightToLeft);
 
+    [AvaloniaFact]
+    public void M3_controls_render_matches_compact_dark_baseline() =>
+        Verify("m3-controls-compact-dark", new PixelSize(820, 760), ThemeVariant.Dark, density: Density.Compact);
+
+    [AvaloniaFact]
+    public void M3_controls_render_matches_rtl_dark_baseline() =>
+        Verify("m3-controls-rtl-dark", new PixelSize(820, 760), ThemeVariant.Dark, flowDirection: FlowDirection.RightToLeft);
+
     private static void Verify(
         string name,
         PixelSize size,

@@ -26,7 +26,7 @@ dotnet run --project src/MavUI.ApiGen -- src/MavUI/api.json
 | `ChipGroup` | Chip set | `ItemsControl` | `SelectionMode` Single/Multi; tracks `SelectedItem`/`SelectedItems` for contained chips |
 | `SegmentedButton` | Segmented button | `ItemsControl` | `Mode` Single/Multi; `SelectedIndex`/`SelectedIndices`; segments are `SegmentedButtonItem` |
 | `RangeSlider` | Slider (range) | `TemplatedControl` | `LowerValue`/`UpperValue` on shared track; `Minimum`/`Maximum`, `StepFrequency`, `ShowValueLabel` |
-| `ButtonGroup` | Button group | `ItemsControl` | `Mode` Standard/Connected; `SelectionMode` Single/Multi; `SelectedIndex`/`SelectedIndices` for connected toggle groups |
+| `ButtonGroup` | Button group | `ItemsControl` | `Mode` Standard/Connected; `SelectionMode` Single/Multi; `SelectedIndex`/`SelectedIndices` for connected toggle groups; connected segmented corner radii (RTL-aware) |
 | `SplitButton` | Split button | `TemplatedControl` | Primary action (`Content`/`Command`) plus secondary `Menu` flyout (`MenuFlyout`); `Variant` filled/tonal/outlined/elevated |
 | `ToolTip` | Tooltip | Avalonia `ToolTip` (theme override) | Inverse-surface tooltip style |
 | `StateLayer` | State layer | `Border` | Infrastructure: follows the templated host; hover 0.08, focus 0.12, pressed 0.12 |

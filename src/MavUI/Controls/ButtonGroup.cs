@@ -35,6 +35,10 @@ public enum ButtonGroupSelectionMode
 [PseudoClasses(":standard", ":connected", ":single", ":multi")]
 public class ButtonGroup : ItemsControl
 {
+    private static readonly CornerRadius ConnectedMiddleRadius = new(8);
+    private static readonly CornerRadius ConnectedLeadingRadiusLtr = new(9999, 8, 8, 9999);
+    private static readonly CornerRadius ConnectedTrailingRadiusLtr = new(8, 9999, 9999, 8);
+
     /// <summary>Defines the <see cref="Mode"/> property.</summary>
     public static readonly StyledProperty<ButtonGroupMode> ModeProperty =
         AvaloniaProperty.Register<ButtonGroup, ButtonGroupMode>(nameof(Mode));
@@ -57,6 +61,7 @@ public class ButtonGroup : ItemsControl
         {
             group.UpdatePseudoClasses();
             group.SyncSelection();
+            group.UpdateConnectedShapes();
         });
         SelectionModeProperty.Changed.AddClassHandler<ButtonGroup>(static (group, _) =>
         {
@@ -109,6 +114,15 @@ public class ButtonGroup : ItemsControl
     }
 
     /// <inheritdoc />
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+
+        if (change.Property == FlowDirectionProperty)
+            UpdateConnectedShapes();
+    }
+
+    /// <inheritdoc />
     protected override bool NeedsContainerOverride(object? item, int index, out object? recycleKey)
     {
         recycleKey = null;
@@ -130,6 +144,8 @@ public class ButtonGroup : ItemsControl
             else if (SelectedIndices is { } selected)
                 toggle.IsChecked = selected.Contains(index);
         }
+
+        UpdateConnectedShapes();
     }
 
     /// <inheritdoc />
@@ -138,7 +154,11 @@ public class ButtonGroup : ItemsControl
         if (container is ToggleButton toggle)
             toggle.Click -= OnToggleButtonClick;
 
+        if (container is TemplatedControl tc)
+            tc.ClearValue(TemplatedControl.CornerRadiusProperty);
+
         base.ClearContainerForItemOverride(container);
+        UpdateConnectedShapes();
     }
 
     private void OnToggleButtonClick(object? sender, RoutedEventArgs e)
@@ -193,6 +213,8 @@ public class ButtonGroup : ItemsControl
             if (ContainerFromIndex(i) is ToggleButton toggle)
                 toggle.IsChecked = i == selectedIndex;
         }
+
+        UpdateConnectedShapes();
     }
 
     private void SyncSelectionFromIndices()
@@ -205,6 +227,43 @@ public class ButtonGroup : ItemsControl
         {
             if (ContainerFromIndex(i) is ToggleButton toggle)
                 toggle.IsChecked = selected?.Contains(i) == true;
+        }
+
+        UpdateConnectedShapes();
+    }
+
+    private void UpdateConnectedShapes()
+    {
+        var connected = Mode == ButtonGroupMode.Connected;
+        var rtl = FlowDirection == FlowDirection.RightToLeft;
+        var count = ItemCount;
+
+        for (var i = 0; i < count; i++)
+        {
+            if (ContainerFromIndex(i) is not TemplatedControl tc)
+                continue;
+
+            if (!connected || count <= 1)
+            {
+                tc.ClearValue(TemplatedControl.CornerRadiusProperty);
+                continue;
+            }
+
+            var isFirst = i == 0;
+            var isLast = i == count - 1;
+            var isSelected = tc is ToggleButton { IsChecked: true };
+
+            CornerRadius radius;
+            if (isSelected)
+                radius = new CornerRadius(9999);
+            else if (isFirst)
+                radius = rtl ? ConnectedTrailingRadiusLtr : ConnectedLeadingRadiusLtr;
+            else if (isLast)
+                radius = rtl ? ConnectedLeadingRadiusLtr : ConnectedTrailingRadiusLtr;
+            else
+                radius = ConnectedMiddleRadius;
+
+            tc.SetCurrentValue(TemplatedControl.CornerRadiusProperty, radius);
         }
     }
 

@@ -1,4 +1,3 @@
-using System.Linq;
 using System.Text.RegularExpressions;
 using Xunit;
 
@@ -28,6 +27,9 @@ public class ThemeLiteralGuardTests
     ];
 
     private static readonly Regex LiteralAttributeRegex = BuildRegex();
+    private static readonly Regex StaticSizeTokenRegex = new(
+        @"StaticResource\s+(Mav\.(?:Size|Space|Spacing|Shape|Thickness|BorderThickness|Radius)\.[A-Za-z0-9_.]+)",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
     [Fact]
     public void Control_themes_do_not_use_numeric_literals_for_layout_attributes()
@@ -37,13 +39,8 @@ public class ThemeLiteralGuardTests
 
         var violations = new List<string>();
 
-        foreach (var file in Directory.EnumerateFiles(themesDir, "*.axaml", SearchOption.AllDirectories)
-                     .OrderBy(p => p, StringComparer.Ordinal))
+        foreach (var file in EnumerateThemeFiles(themesDir))
         {
-            var normalized = file.Replace('\\', '/');
-            if (normalized.Contains("/Generated/", StringComparison.Ordinal))
-                continue;
-
             var lines = File.ReadAllLines(file);
             for (var i = 0; i < lines.Length; i++)
             {
@@ -72,6 +69,43 @@ public class ThemeLiteralGuardTests
             "Theme layout literals found (use DynamicResource/TemplateBinding tokens instead):"
             + Environment.NewLine
             + string.Join(Environment.NewLine, violations));
+    }
+
+    [Fact]
+    public void Control_themes_do_not_use_staticresource_for_density_sensitive_tokens()
+    {
+        var themesDir = FindThemesDirectory();
+        Assert.True(Directory.Exists(themesDir), $"Themes directory not found: {themesDir}");
+
+        var violations = new List<string>();
+
+        foreach (var file in EnumerateThemeFiles(themesDir))
+        {
+            var lines = File.ReadAllLines(file);
+            for (var i = 0; i < lines.Length; i++)
+            {
+                var line = lines[i];
+                foreach (Match match in StaticSizeTokenRegex.Matches(line))
+                {
+                    var key = match.Groups[1].Value;
+                    var relative = Path.GetRelativePath(FindRepoRoot(themesDir), file).Replace('\\', '/');
+                    violations.Add($"{relative}:{i + 1}: StaticResource {key}");
+                }
+            }
+        }
+
+        Assert.True(
+            violations.Count == 0,
+            "Density-sensitive tokens must use DynamicResource (StaticResource snapshots and breaks density switching):"
+            + Environment.NewLine
+            + string.Join(Environment.NewLine, violations));
+    }
+
+    private static IEnumerable<string> EnumerateThemeFiles(string themesDir)
+    {
+        return Directory.EnumerateFiles(themesDir, "*.axaml", SearchOption.AllDirectories)
+            .Where(path => !path.Replace('\\', '/').Contains("/Generated/", StringComparison.Ordinal))
+            .OrderBy(path => path, StringComparer.Ordinal);
     }
 
     private static Regex BuildRegex()
