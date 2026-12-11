@@ -235,7 +235,7 @@ public class ButtonGroup : ItemsControl
     private void UpdateConnectedShapes()
     {
         var connected = Mode == ButtonGroupMode.Connected;
-        var rtl = FlowDirection == FlowDirection.RightToLeft;
+        var rtl = FlowDirection == Avalonia.Media.FlowDirection.RightToLeft;
         var count = ItemCount;
 
         for (var i = 0; i < count; i++)
