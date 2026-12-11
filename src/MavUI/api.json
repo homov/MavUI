@@ -124,10 +124,12 @@
       "namespace": "MavUI.Controls",
       "kind": "class",
       "baseType": "Avalonia.Controls.ItemsControl",
-      "summary": "Material Design 3 button group. Buttons can be arranged as a standard or connected group.",
+      "summary": "Material Design 3 button group. Buttons can be arranged as a standard or connected group. In connected mode, ToggleButton children participate in single/multi selection.",
       "pseudoClasses": [
         ":standard",
-        ":connected"
+        ":connected",
+        ":single",
+        ":multi"
       ],
       "properties": [
         {
@@ -145,8 +147,13 @@
         {
           "name": "SelectedIndex",
           "type": "int",
-          "summary": "Gets or sets the selected index.",
+          "summary": "Gets or sets the selected index in single-selection mode.",
           "default": "-1"
+        },
+        {
+          "name": "SelectedIndices",
+          "type": "IList",
+          "summary": "Gets or sets selected indices in multi-selection mode."
         }
       ],
       "events": []
