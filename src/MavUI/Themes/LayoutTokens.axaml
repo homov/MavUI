@@ -1,0 +1,64 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Border thickness tokens -->
+  <Thickness x:Key="Mav.BorderThickness.None">0</Thickness>
+  <Thickness x:Key="Mav.BorderThickness.Outline">1</Thickness>
+  <Thickness x:Key="Mav.BorderThickness.Selection">2</Thickness>
+  <Thickness x:Key="Mav.BorderThickness.TextField.Filled">0,0,0,2</Thickness>
+
+  <!-- Spacing token (density-independent gap not covered by Generated/Spacing.axaml) -->
+  <x:Double x:Key="Mav.Space.XXSmall">2</x:Double>
+
+  <!-- Icon/content glyph sizes used by control templates -->
+  <x:Double x:Key="Mav.Size.Icon.Small">16</x:Double>
+  <x:Double x:Key="Mav.Size.Icon.Medium">18</x:Double>
+  <x:Double x:Key="Mav.Size.Icon.Large">20</x:Double>
+  <x:Double x:Key="Mav.Size.Icon.ExtraLarge">24</x:Double>
+
+  <!-- Common structural thickness/padding/margin tokens -->
+  <Thickness x:Key="Mav.Thickness.None">0</Thickness>
+  <x:Double x:Key="Mav.Size.None">0</x:Double>
+
+  <!-- Badge -->
+  <Thickness x:Key="Mav.Size.Badge.Padding">4,0</Thickness>
+  <Thickness x:Key="Mav.Size.Badge.Padding.Large">6,0</Thickness>
+
+  <!-- RadioButton -->
+  <x:Double x:Key="Mav.Size.RadioButton.DotSize">8</x:Double>
+
+  <!-- Selection controls (checkbox/radio) -->
+  <Thickness x:Key="Mav.Size.Selection.IndicatorMargin">0,0,4,0</Thickness>
+
+  <!-- Switch -->
+  <Thickness x:Key="Mav.Size.Switch.TrackMargin">0,0,8,0</Thickness>
+  <Thickness x:Key="Mav.Size.Switch.ThumbMargin.Unchecked">4,0,0,0</Thickness>
+  <Thickness x:Key="Mav.Size.Switch.ThumbMargin.Checked">0,0,4,0</Thickness>
+
+  <!-- TextField -->
+  <Thickness x:Key="Mav.Size.TextField.LeadingIconMargin">0,0,8,0</Thickness>
+  <Thickness x:Key="Mav.Size.TextField.TrailingIconMargin">8,0,0,0</Thickness>
+  <Thickness x:Key="Mav.Size.TextField.LabelMargin.Floating">0,0,0,2</Thickness>
+  <x:Double x:Key="Mav.Size.TextField.ClearButtonSize">20</x:Double>
+  <x:Double x:Key="Mav.Size.TextField.ClearIconSize">16</x:Double>
+
+  <!-- SplitButton -->
+  <Thickness x:Key="Mav.Size.SplitButton.DividerMargin">0,8</Thickness>
+  <x:Double x:Key="Mav.Size.SplitButton.DividerThickness">1</x:Double>
+  <x:Double x:Key="Mav.Opacity.SplitButton.Divider">0.3</x:Double>
+
+  <!-- RangeSlider -->
+  <x:Double x:Key="Mav.Size.RangeSlider.LabelAreaHeight">20</x:Double>
+
+  <!-- ProgressIndicator -->
+  <x:Double x:Key="Mav.Size.ProgressIndicator.IndeterminateLength">48</x:Double>
+  <x:Double x:Key="Mav.Size.ProgressIndicator.StopSize">4</x:Double>
+
+  <!-- Divider -->
+  <x:Double x:Key="Mav.Size.Divider.Thickness">1</x:Double>
+
+  <!-- ButtonGroup -->
+  <x:Double x:Key="Mav.Size.ButtonGroup.Spacing">8</x:Double>
+  <x:Double x:Key="Mav.Size.ButtonGroup.ConnectedSpacing">2</x:Double>
+
+</ResourceDictionary>

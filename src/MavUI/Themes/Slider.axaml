@@ -13,7 +13,7 @@
 
     <Setter Property="Template">
       <ControlTemplate>
-        <StackPanel Spacing="4">
+        <StackPanel Spacing="{DynamicResource Mav.Space.ExtraSmall}">
           <TextBlock Name="PART_ValueLabel"
                      HorizontalAlignment="Center"
                      FontSize="{DynamicResource Mav.Type.LabelMedium.FontSize}"
@@ -30,7 +30,7 @@
                     VerticalAlignment="Center" />
 
             <Border Name="PART_Active"
-                    Width="0"
+                    Width="{DynamicResource Mav.Size.None}"
                     Height="{DynamicResource Mav.Size.Slider.TrackHeight}"
                     Background="{TemplateBinding Foreground}"
                     CornerRadius="{DynamicResource Mav.Shape.Full}"

@@ -5,7 +5,7 @@
   <ControlTheme x:Key="{x:Type m:ButtonGroup}" TargetType="m:ButtonGroup">
     <Setter Property="ItemsPanel">
       <ItemsPanelTemplate>
-        <StackPanel Orientation="Horizontal" Spacing="8" />
+        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Mav.Size.ButtonGroup.Spacing}" />
       </ItemsPanelTemplate>
     </Setter>
     <Setter Property="Template">
@@ -18,7 +18,7 @@
     <Style Selector="^:connected">
       <Setter Property="ItemsPanel">
         <ItemsPanelTemplate>
-          <StackPanel Orientation="Horizontal" Spacing="2" />
+          <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Mav.Size.ButtonGroup.ConnectedSpacing}" />
         </ItemsPanelTemplate>
       </Setter>
     </Style>

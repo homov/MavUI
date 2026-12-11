@@ -13,14 +13,14 @@
         <StackPanel Spacing="{DynamicResource Mav.Space.ExtraSmall}"
                     Background="{TemplateBinding Background}">
           <Grid ColumnDefinitions="Auto,*">
-            <Panel Margin="0,0,8,0" VerticalAlignment="Center">
+            <Panel Margin="{DynamicResource Mav.Size.Switch.TrackMargin}" VerticalAlignment="Center">
               <Border Name="PART_Track"
                       Width="{DynamicResource Mav.Size.Switch.TrackWidth}"
                       Height="{DynamicResource Mav.Size.Switch.TrackHeight}"
                       CornerRadius="{DynamicResource Mav.Shape.Full}"
                       Background="{DynamicResource Mav.Color.SurfaceContainerHighest}"
                       BorderBrush="{DynamicResource Mav.Color.Outline}"
-                      BorderThickness="2">
+                      BorderThickness="{DynamicResource Mav.BorderThickness.Selection}">
                 <Border Name="PART_Thumb"
                         Width="{DynamicResource Mav.Size.Switch.ThumbSize}"
                         Height="{DynamicResource Mav.Size.Switch.ThumbSize}"
@@ -28,7 +28,7 @@
                         Background="{DynamicResource Mav.Color.Outline}"
                         HorizontalAlignment="Left"
                         VerticalAlignment="Center"
-                        Margin="4,0,0,0">
+                        Margin="{DynamicResource Mav.Size.Switch.ThumbMargin.Unchecked}">
                 <m:Icon Name="PART_Icon"
                         Glyph="{TemplateBinding Icon}"
                         Size="{DynamicResource Mav.Size.Switch.ThumbSize}"
@@ -42,7 +42,7 @@
                            IsVisible="False" />
             </Panel>
 
-            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="{DynamicResource Mav.Space.XXSmall}">
               <TextBlock Text="{TemplateBinding Label}"
                          FontSize="{DynamicResource Mav.Type.BodyLarge.FontSize}"
                          TextWrapping="Wrap" />
@@ -66,7 +66,7 @@
     <Style Selector="^:checked /template/ Border#PART_Thumb">
       <Setter Property="Background" Value="{DynamicResource Mav.Color.OnPrimary}" />
       <Setter Property="HorizontalAlignment" Value="Right" />
-      <Setter Property="Margin" Value="0,0,4,0" />
+      <Setter Property="Margin" Value="{DynamicResource Mav.Size.Switch.ThumbMargin.Checked}" />
     </Style>
 
     <Style Selector="^:checked /template/ #PART_Icon" x:SetterTargetType="m:Icon">

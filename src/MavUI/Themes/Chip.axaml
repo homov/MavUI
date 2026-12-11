@@ -10,7 +10,7 @@
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource Mav.Color.OnSurface}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Mav.Color.Outline}" />
-    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderThickness" Value="{DynamicResource Mav.BorderThickness.Outline}" />
     <Setter Property="HorizontalAlignment" Value="Left" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
@@ -36,11 +36,11 @@
                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
                   <m:Icon Name="PART_SelectedIcon"
                           Glyph="{m:IconGlyph Check}"
-                          Size="18"
+                          Size="{DynamicResource Mav.Size.Icon.Medium}"
                           IsVisible="False" />
                   <m:Icon Name="PART_LeadingIcon"
                           Glyph="{TemplateBinding LeadingIcon}"
-                          Size="18"
+                          Size="{DynamicResource Mav.Size.Icon.Medium}"
                           IsVisible="False" />
                   <TextBlock Name="PART_Label"
                              Text="{TemplateBinding Label}"
@@ -48,7 +48,7 @@
                              VerticalAlignment="Center" />
                   <m:Icon Name="PART_TrailingIcon"
                           Glyph="{TemplateBinding TrailingIcon}"
-                          Size="18"
+                          Size="{DynamicResource Mav.Size.Icon.Medium}"
                           IsVisible="False" />
                 </StackPanel>
               </Border>
@@ -68,13 +68,13 @@
       <Setter Property="Background" Value="{DynamicResource Mav.Color.SecondaryContainer}" />
       <Setter Property="Foreground" Value="{DynamicResource Mav.Color.OnSecondaryContainer}" />
       <Setter Property="BorderBrush" Value="Transparent" />
-      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="BorderThickness" Value="{DynamicResource Mav.BorderThickness.None}" />
     </Style>
 
     <Style Selector="^:elevated">
       <Setter Property="Background" Value="{DynamicResource Mav.Color.SurfaceContainerLow}" />
       <Setter Property="BorderBrush" Value="Transparent" />
-      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="BorderThickness" Value="{DynamicResource Mav.BorderThickness.None}" />
     </Style>
 
     <Style Selector="^:elevated /template/ Border#PART_Surface">
@@ -84,7 +84,7 @@
     <Style Selector="^:selected:elevated">
       <Setter Property="Background" Value="{DynamicResource Mav.Color.SecondaryContainer}" />
       <Setter Property="BorderBrush" Value="Transparent" />
-      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="BorderThickness" Value="{DynamicResource Mav.BorderThickness.None}" />
     </Style>
 
     <Style Selector="^:focus-visible /template/ #PART_FocusRing">

@@ -21,7 +21,7 @@
             <Border Name="PART_Primary"
                     Grid.Column="0"
                     Background="Transparent"
-                    Padding="16,0">
+                    Padding="{DynamicResource Mav.Size.SplitButton.Padding}">
               <ContentPresenter Name="PART_Content"
                                 Content="{TemplateBinding Content}"
                                 HorizontalAlignment="Center"
@@ -30,10 +30,10 @@
             </Border>
 
             <Border Grid.Column="1"
-                    Width="1"
-                    Margin="0,8"
+                    Width="{DynamicResource Mav.Size.SplitButton.DividerThickness}"
+                    Margin="{DynamicResource Mav.Size.SplitButton.DividerMargin}"
                     Background="{TemplateBinding Foreground}"
-                    Opacity="0.3" />
+                    Opacity="{DynamicResource Mav.Opacity.SplitButton.Divider}" />
 
             <Border Name="PART_Secondary"
                     Grid.Column="2"
@@ -42,7 +42,7 @@
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch">
               <m:Icon Glyph="{m:IconGlyph ArrowDropDown}"
-                      Size="18"
+                      Size="{DynamicResource Mav.Size.Icon.Medium}"
                       HorizontalAlignment="Center"
                       VerticalAlignment="Center"
                       Foreground="{TemplateBinding Foreground}" />
@@ -64,7 +64,7 @@
 
     <Style Selector="^:outlined /template/ Border#PART_Surface">
       <Setter Property="BorderBrush" Value="{DynamicResource Mav.Color.Outline}" />
-      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="BorderThickness" Value="{DynamicResource Mav.BorderThickness.Outline}" />
     </Style>
 
     <Style Selector="^:elevated">

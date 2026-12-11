@@ -9,7 +9,7 @@
 | M0 | закрыт | сборка, headless-тесты, Native AOT гейт с побайтовым кадром, `dotnet pack` |
 | M1 | закрыт | 13 headless-тестов, 13 голденов (5 вариантов × 2 плотности + 3 кадра), touch-тест, AOT гейт, `api.json` |
 | M2 | закрыт (PR #1) | 8 контролов форм + `ToolTip`, headless/visual tests, gallery, `api.json`, CI; source form-controls goldens добиты в ветке M3 |
-| M3 | в работе (PR #3) | 6 контролов, unit+visual tests, gallery, `api.json`, CI build/test/visual + AOT smoke green; DoD-хвосты: полная density/DPI/RTL evidence по всем M3/M2 контролам, screen-reader/a11y pass, analyzer rules |
+| M3 | в работе (PR #3) | 6 контролов, unit+visual tests, gallery, `api.json`, CI build/test/visual + AOT smoke green; M2/M3 theme layout literals tokenized + `ThemeLiteralGuardTests`; DoD-хвосты: полная density/DPI/RTL evidence по всем M3/M2 контролам, screen-reader/a11y pass, Roslyn analyzer package (`MAV0004/0005`) |
 
 ## 0. Замороженные решения
 
