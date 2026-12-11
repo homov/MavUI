@@ -393,12 +393,10 @@ public class M3ControlsTests
         var first = new ToggleButton { Content = "Day" };
         var middle = new ToggleButton { Content = "Week" };
         var last = new ToggleButton { Content = "Month" };
-        var originalFirst = first.CornerRadius;
-        var originalLast = last.CornerRadius;
 
         var group = new ButtonGroup
         {
-            Mode = ButtonGroupMode.Connected,
+            Mode = ButtonGroupMode.Standard,
             Items = { first, middle, last }
         };
 
@@ -406,6 +404,11 @@ public class M3ControlsTests
 
         try
         {
+            Dispatcher.UIThread.RunJobs();
+            var originalFirst = first.CornerRadius;
+            var originalLast = last.CornerRadius;
+
+            group.Mode = ButtonGroupMode.Connected;
             Dispatcher.UIThread.RunJobs();
             Assert.Equal(new CornerRadius(9999, 8, 8, 9999), first.CornerRadius);
 

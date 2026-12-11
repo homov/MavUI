@@ -263,7 +263,7 @@ public class ButtonGroup : ItemsControl
             else
                 radius = ConnectedMiddleRadius;
 
-            tc.SetCurrentValue(TemplatedControl.CornerRadiusProperty, radius);
+            tc.SetValue(TemplatedControl.CornerRadiusProperty, radius);
         }
     }
 
