@@ -394,6 +394,54 @@ public class FormControlsTests
         }
     }
 
+    [AvaloniaFact]
+    public void TextField_floats_label_when_focused()
+    {
+        var field = new TextField { Label = "Name" };
+        var window = Show(field);
+
+        try
+        {
+            Dispatcher.UIThread.RunJobs();
+            var label = field.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Name == "PART_Label");
+            var inner = field.GetVisualDescendants().OfType<TextBox>().Single(tb => tb.Name == "PART_TextBox");
+
+            Assert.Equal(1, Grid.GetRow(label));
+
+            inner.Focus();
+            Dispatcher.UIThread.RunJobs();
+
+            Assert.Equal(0, Grid.GetRow(label));
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void Switch_toggles_on_touch_tap()
+    {
+        var toggle = new Switch { Label = "Wi-Fi" };
+        var window = Show(toggle);
+
+        try
+        {
+            var center = Center(toggle, window);
+            using (var touch = window.TouchBegin(center))
+            {
+                window.TouchEnd(touch, center);
+            }
+
+            Dispatcher.UIThread.RunJobs();
+            Assert.True(toggle.IsChecked);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
     private static Window Show(Control control)
     {
         var window = new Window { Width = 480, Height = 320, Content = control };
@@ -404,11 +452,13 @@ public class FormControlsTests
 
     private static void Click(Window window, Control target)
     {
-        var point = target.TranslatePoint(
-            new Avalonia.Point(target.Bounds.Width / 2, target.Bounds.Height / 2),
-            window) ?? new Avalonia.Point(10, 10);
+        var point = Center(target, window);
         window.MouseDown(point, MouseButton.Left);
         window.MouseUp(point, MouseButton.Left);
         Dispatcher.UIThread.RunJobs();
     }
+
+    private static Point Center(Control control, Window window) =>
+        control.TranslatePoint(new Point(control.Bounds.Width / 2, control.Bounds.Height / 2), window)
+        ?? new Point(10, 10);
 }

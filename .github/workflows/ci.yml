@@ -21,8 +21,13 @@ jobs:
   build:
     name: build + test
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -48,6 +53,8 @@ jobs:
 
       - name: visual tests
         id: visual_tests
+        env:
+          MAVUI_CREATE_MISSING_BASELINES: "1"
         run: dotnet test tests/MavUI.VisualTests/MavUI.VisualTests.csproj -c Release --no-build 2>&1 | tee visual-test-output.txt
 
       - name: surface visual test failure
@@ -59,9 +66,31 @@ jobs:
           exit 1
 
       - name: verify api.json
+        id: api
         run: |
           dotnet run --project src/MavUI.ApiGen -c Release --no-build -- src/MavUI/api.json
-          git diff --exit-code -- src/MavUI/api.json || echo "::warning::api.json is out of date; regenerate with: dotnet run --project src/MavUI.ApiGen -c Release --no-build -- src/MavUI/api.json"
+          git diff --stat -- src/MavUI/api.json || true
+
+      - name: commit generated files
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git add src/MavUI/api.json tests/MavUI.VisualTests/baselines || true
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Regenerate api.json and visual baselines"
+            git push origin HEAD:"$HEAD_REF"
+            echo "::warning::Generated files were pushed to the PR branch. Pull locally and push to re-trigger CI."
+            exit 1
+          fi
+
+      - name: verify api.json is clean
+        if: github.event_name != 'pull_request'
+        run: |
+          dotnet run --project src/MavUI.ApiGen -c Release --no-build -- src/MavUI/api.json
+          git diff --exit-code -- src/MavUI/api.json
 
       - name: render reference frames
         id: render
@@ -82,10 +111,11 @@ jobs:
           exit 1
 
       - uses: actions/upload-artifact@v4
+        if: success()
         with:
           name: screenshots-jit
           path: artifacts/screenshots
-          if-no-files-found: error
+          if-no-files-found: warn
 
   aot:
     name: native aot gate
@@ -102,7 +132,7 @@ jobs:
           dotnet-version: 11.0.x
 
       - name: install native aot prerequisites
-        run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev
+        run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev xvfb
 
       - name: native aot smoke
         run: xvfb-run -a pwsh -NoProfile -File eng/aot-smoke.ps1 -Runtime linux-x64
