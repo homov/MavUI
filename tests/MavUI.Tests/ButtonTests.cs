@@ -58,6 +58,7 @@ public class ButtonTests
         }
         finally
         {
+            theme.Density = Density.Standard;
             window.Close();
         }
     }

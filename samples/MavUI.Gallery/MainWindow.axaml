@@ -24,6 +24,7 @@
         <m:Button Variant="Outlined" Content="Outlined" />
         <m:Button Variant="Text" Content="Text" />
         <m:Button Variant="Elevated" Content="Elevated" />
+        <m:Button Variant="Filled" Content="New item" LeadingIcon="{m:IconGlyph Add}" />
       </WrapPanel>
 
       <WrapPanel Orientation="Horizontal" ItemSpacing="12" LineSpacing="12">
@@ -49,12 +50,12 @@
                  Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}" />
 
       <WrapPanel Orientation="Horizontal" ItemSpacing="12" LineSpacing="12">
-        <m:IconButton Icon="{m:IconGlyph Favorite}" />
-        <m:IconButton Variant="Filled" Icon="{m:IconGlyph Settings}" />
-        <m:IconButton Variant="Tonal" Icon="{m:IconGlyph Bookmark}" />
-        <m:IconButton Variant="Outlined" Icon="{m:IconGlyph Edit}" />
-        <m:IconButton IsToggle="True" Icon="{m:IconGlyph Favorite}" />
-        <m:IconButton IsToggle="True" IsChecked="True" Icon="{m:IconGlyph Favorite}" Variant="Tonal" />
+        <m:IconButton Icon="{m:IconGlyph Favorite}" Tooltip="Favorite" />
+        <m:IconButton Variant="Filled" Icon="{m:IconGlyph Settings}" Tooltip="Settings" />
+        <m:IconButton Variant="Tonal" Icon="{m:IconGlyph Bookmark}" Tooltip="Bookmark" />
+        <m:IconButton Variant="Outlined" Icon="{m:IconGlyph Edit}" Tooltip="Edit" />
+        <m:IconButton IsToggle="True" Icon="{m:IconGlyph Favorite}" Tooltip="Toggle" />
+        <m:IconButton IsToggle="True" IsChecked="True" Icon="{m:IconGlyph Favorite}" Variant="Tonal" Tooltip="On" />
       </WrapPanel>
 
       <TextBlock Text="Cards"
@@ -89,6 +90,29 @@
                        Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}" />
           </StackPanel>
         </m:Card>
+      </WrapPanel>
+
+      <TextBlock Text="Surfaces"
+                 FontSize="14"
+                 FontWeight="Medium"
+                 Foreground="{DynamicResource Mav.Color.OnSurfaceVariant}" />
+
+      <WrapPanel Orientation="Horizontal" ItemSpacing="12" LineSpacing="12">
+        <m:Surface Tone="ContainerLow" Shape="12" ContentPadding="16" Width="160">
+          <TextBlock Text="Container low" />
+        </m:Surface>
+        <m:Surface Tone="ContainerHigh" Shape="12" ContentPadding="16" Width="160">
+          <TextBlock Text="Container high" />
+        </m:Surface>
+        <m:Surface Tone="Primary" Shape="12" ContentPadding="16" Width="160">
+          <TextBlock Text="Primary" />
+        </m:Surface>
+        <m:Surface Tone="Surface" Elevation="2" IsInteractive="True" Shape="12" ContentPadding="16" Width="160">
+          <StackPanel Spacing="4">
+            <TextBlock Text="Interactive" FontWeight="Medium" />
+            <TextBlock Text="Hover and press me" FontSize="12" Opacity="0.7" />
+          </StackPanel>
+        </m:Surface>
       </WrapPanel>
 
       <Separator Background="{DynamicResource Mav.Color.OutlineVariant}" />

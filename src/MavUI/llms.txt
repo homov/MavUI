@@ -20,7 +20,7 @@ vocabulary without name prefixes; resources are prefixed `Mav.`.
 ```
 
 ```xml
-<m:Button xmlns:m="using:MavUI.Controls" Variant="Filled" Content="Save" />
+<m:Button xmlns:m="using:MavUI.Controls" Variant="Filled" Content="Save" LeadingIcon="{m:IconGlyph Save}" />
 <m:Icon Glyph="{m:IconGlyph Add}" />
 ```
 
@@ -28,14 +28,17 @@ vocabulary without name prefixes; resources are prefixed `Mav.`.
 
 | Type | Members |
 |---|---|
-| `Button` | `Variant`: `Filled`, `Tonal`, `Outlined`, `Text`, `Elevated` |
-| `IconButton` | `Variant`: `Standard`, `Filled`, `Tonal`, `Outlined`; `Icon`, `IsToggle`, `IsChecked` |
+| `Button` | `Variant`: `Filled`, `Tonal`, `Outlined`, `Text`, `Elevated`; `LeadingIcon`, `TrailingIcon`, `ContentPadding` |
+| `IconButton` | `Variant`: `Standard`, `Filled`, `Tonal`, `Outlined`; `Icon`, `IsToggle`, `IsChecked`, `Tooltip` |
 | `Icon` | `Glyph`, `Size`, `IsFilled` |
 | `Icons` | 4304 Material Symbols members; `{m:IconGlyph Add}` in XAML, `Icons.Add.ToGlyph()` in C# |
 | `Card` | `Variant`: `Filled`, `Elevated`, `Outlined`; `IsInteractive`, `Command`, `ContentPadding` |
-| `Surface` | `Tone`: `Surface`, `Dim`, `Bright`, `Container*`, `Primary`, `Secondary`, `Tertiary`, `Error`; `Elevation` 0–5, `Shape`, `ContentPadding` |
+| `Surface` | `Tone`: `Surface`, `Dim`, `Bright`, `Container*`, `Primary`, `Secondary`, `Tertiary`, `Error`; `Elevation` 0–5, `Shape`, `ContentPadding`, `IsInteractive` |
 | `MavTheme` | `Density` |
 | `Density` | `Compact`, `Standard`, `Comfortable` |
+
+Typed reference: [api.json](api.json) lists every type, property, event, pseudo-class and default
+value with the XML summary. It is generated from the assembly, never hand-written.
 
 C# note: alias the type when both namespaces are imported —
 `using Button = MavUI.Controls.Button;`.

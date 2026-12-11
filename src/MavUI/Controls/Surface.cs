@@ -51,7 +51,7 @@ public enum SurfaceTone
 /// </summary>
 [PseudoClasses(":tone-surface", ":tone-dim", ":tone-bright", ":tone-container-lowest", ":tone-container-low",
     ":tone-container", ":tone-container-high", ":tone-container-highest", ":tone-primary", ":tone-secondary",
-    ":tone-tertiary", ":tone-error")]
+    ":tone-tertiary", ":tone-error", ":interactive")]
 public class Surface : ContentControl
 {
     /// <summary>Defines the <see cref="Tone"/> property.</summary>
@@ -70,10 +70,15 @@ public class Surface : ContentControl
     public static readonly StyledProperty<Thickness> ContentPaddingProperty =
         AvaloniaProperty.Register<Surface, Thickness>(nameof(ContentPadding));
 
+    /// <summary>Defines the <see cref="IsInteractive"/> property.</summary>
+    public static readonly StyledProperty<bool> IsInteractiveProperty =
+        AvaloniaProperty.Register<Surface, bool>(nameof(IsInteractive));
+
     static Surface()
     {
         ToneProperty.Changed.AddClassHandler<Surface>(static (surface, _) => surface.UpdatePseudoClasses());
         ElevationProperty.Changed.AddClassHandler<Surface>(static (surface, _) => surface.UpdateElevation());
+        IsInteractiveProperty.Changed.AddClassHandler<Surface>(static (surface, _) => surface.OnInteractiveChanged());
     }
 
     /// <summary>Gets or sets the colour role.</summary>
@@ -102,6 +107,13 @@ public class Surface : ContentControl
     {
         get => GetValue(ContentPaddingProperty);
         set => SetValue(ContentPaddingProperty, value);
+    }
+
+    /// <summary>Gets or sets whether the surface reacts to pointer and focus input with a state layer.</summary>
+    public bool IsInteractive
+    {
+        get => GetValue(IsInteractiveProperty);
+        set => SetValue(IsInteractiveProperty, value);
     }
 
     /// <inheritdoc />
@@ -137,5 +149,12 @@ public class Surface : ContentControl
         var level = Math.Clamp(Elevation, 0, 5);
         for (var i = 0; i <= 5; i++)
             PseudoClasses.Set($":elevation{i}", i == level);
+    }
+
+    private void OnInteractiveChanged()
+    {
+        Focusable = IsInteractive;
+        IsTabStop = IsInteractive;
+        PseudoClasses.Set(":interactive", IsInteractive);
     }
 }

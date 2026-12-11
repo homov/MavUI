@@ -5,7 +5,7 @@
   <ControlTheme x:Key="{x:Type m:Button}" TargetType="m:Button">
     <Setter Property="Height" Value="{DynamicResource Mav.Size.Button.Height}" />
     <Setter Property="MinHeight" Value="{DynamicResource Mav.Size.Control.MinTarget}" />
-    <Setter Property="Padding" Value="{DynamicResource Mav.Size.Button.Padding}" />
+    <Setter Property="ContentPadding" Value="{DynamicResource Mav.Size.Button.Padding}" />
     <Setter Property="CornerRadius" Value="{DynamicResource Mav.Shape.Full}" />
     <Setter Property="FontSize" Value="{DynamicResource Mav.Type.LabelLarge.FontSize}" />
     <Setter Property="FontWeight" Value="Medium" />
@@ -19,30 +19,46 @@
 
     <Setter Property="Template">
       <ControlTemplate>
-        <Border Name="PART_Surface"
-                Background="{TemplateBinding Background}"
-                BorderBrush="{TemplateBinding BorderBrush}"
-                BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{TemplateBinding CornerRadius}"
-                ClipToBounds="True">
-          <Panel>
-            <Border Name="PART_StateLayer"
-                    Background="{TemplateBinding Foreground}"
-                    CornerRadius="{TemplateBinding CornerRadius}"
-                    Opacity="0" />
-            <Border Padding="{TemplateBinding Padding}">
-              <ContentPresenter Name="PART_Content"
-                                Content="{TemplateBinding Content}"
-                                ContentTemplate="{TemplateBinding ContentTemplate}"
-                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
-            </Border>
-            <m:Ripple Name="PART_Ripple"
-                      Fill="{TemplateBinding Foreground}"
-                      HorizontalAlignment="Stretch"
-                      VerticalAlignment="Stretch" />
-          </Panel>
-        </Border>
+        <Panel>
+          <Border Name="PART_Surface"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  ClipToBounds="True">
+            <Panel>
+              <m:StateLayer Name="PART_StateLayer"
+                            Background="{TemplateBinding Foreground}"
+                            CornerRadius="{TemplateBinding CornerRadius}" />
+              <Border Padding="{TemplateBinding ContentPadding}">
+                <StackPanel Orientation="Horizontal"
+                            Spacing="{DynamicResource Mav.Size.Button.IconGap}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                  <m:Icon Name="PART_LeadingIcon"
+                          Glyph="{TemplateBinding LeadingIcon}"
+                          Size="18"
+                          IsVisible="False" />
+                  <ContentPresenter Name="PART_Content"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                  <m:Icon Name="PART_TrailingIcon"
+                          Glyph="{TemplateBinding TrailingIcon}"
+                          Size="18"
+                          IsVisible="False" />
+                </StackPanel>
+              </Border>
+              <m:Ripple Name="PART_Ripple" Fill="{TemplateBinding Foreground}" />
+            </Panel>
+          </Border>
+
+          <m:FocusRing Name="PART_FocusRing"
+                       Stroke="{DynamicResource Mav.Color.Primary}"
+                       Radius="{TemplateBinding CornerRadius}"
+                       IsVisible="False" />
+        </Panel>
       </ControlTemplate>
     </Setter>
 
@@ -72,16 +88,8 @@
       <Setter Property="BoxShadow" Value="{DynamicResource Mav.Elevation.Level1}" />
     </Style>
 
-    <Style Selector="^:pointerover /template/ Border#PART_StateLayer">
-      <Setter Property="Opacity" Value="{DynamicResource Mav.State.Hover}" />
-    </Style>
-
-    <Style Selector="^:pressed /template/ Border#PART_StateLayer">
-      <Setter Property="Opacity" Value="{DynamicResource Mav.State.Pressed}" />
-    </Style>
-
-    <Style Selector="^:focus /template/ Border#PART_StateLayer">
-      <Setter Property="Opacity" Value="{DynamicResource Mav.State.Pressed}" />
+    <Style Selector="^:focus-visible /template/ #PART_FocusRing">
+      <Setter Property="IsVisible" Value="True" x:SetterTargetType="m:FocusRing" />
     </Style>
 
     <Style Selector="^:disabled">

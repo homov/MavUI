@@ -3,17 +3,20 @@
 Material Design 3 control library for [Avalonia](https://avaloniaui.net) 12, targeting `net11.0`.
 The plan lives in [PLAN.md](PLAN.md).
 
-Status: **M1 — core, in progress**. Tokens, theme, density profiles, fonts and the first controls
-(`Button`, `IconButton`, `Icon`, `Card`, `Surface` with `Ripple`) exist; the rest of the catalogue is
-under construction.
+Status: **M1 — core, closed**. Tokens, theme, density profiles, fonts and the core controls
+(`Button`, `IconButton`, `Icon`, `Card`, `Surface`) with `Ripple`, `StateLayer`, `FocusRing` and
+`Typography` are done; M2 (basic form controls) is next.
 
 ## Layout
 
 ```
 src/MavUI/            shipping package: controls, ControlThemes, tokens, fonts
 src/MavUI.Tokens/     generator: tokens/tokens.json -> *.axaml + token table
+src/MavUI.ApiGen/     generator: assembly + XML docs -> api.json
 samples/MavUI.Gallery/ desktop demo and reference-frame renderer
-tests/MavUI.Tests/    headless tests (xUnit v3, Avalonia.Headless)
+tests/MavUI.Tests/    headless behaviour tests (xUnit v3, Avalonia.Headless)
+tests/MavUI.VisualTests/ golden-frame tests (Skia rendering, PNG baselines)
+docs/api-mapping.md   M3 -> MavUI mapping
 eng/aot-smoke.ps1     publish Native AOT, render, compare with the JIT frame
 tokens/tokens.json    single source of truth for colors, shape, typography, density
 ```
@@ -23,14 +26,26 @@ tokens/tokens.json    single source of truth for colors, shape, typography, dens
 ```pwsh
 dotnet build MavUI.slnx
 dotnet test tests/MavUI.Tests/MavUI.Tests.csproj
+dotnet test tests/MavUI.VisualTests/MavUI.VisualTests.csproj
 ```
 
-## Regenerate tokens
+The visual suite renders controls with Skia in the headless backend and compares them with the PNG
+files in `tests/MavUI.VisualTests/baselines`. To accept a deliberate visual change, regenerate the
+baselines and review the diff:
 
-Design tokens are generated, and the output is committed so that reviews show the diff.
+```pwsh
+$env:MAVUI_UPDATE_BASELINES = '1'
+dotnet test tests/MavUI.VisualTests/MavUI.VisualTests.csproj
+Remove-Item Env:\MAVUI_UPDATE_BASELINES
+```
+
+## Regenerate tokens and API
+
+Design tokens and `api.json` are generated, and the output is committed so that reviews show the diff.
 
 ```pwsh
 dotnet run --project src/MavUI.Tokens
+dotnet run --project src/MavUI.ApiGen -- src/MavUI/api.json
 ```
 
 ## Run the gallery
@@ -69,15 +84,17 @@ binary and compares it byte for byte with the framework-dependent frame. CI runs
 
 ```xml
 <m:Button xmlns:m="using:MavUI.Controls" Variant="Tonal" Content="Tonal" />
-<m:IconButton Variant="Filled" Icon="{m:IconGlyph Settings}" />
+<m:Button Variant="Filled" Content="Save" LeadingIcon="{m:IconGlyph Save}" />
+<m:IconButton Variant="Filled" Icon="{m:IconGlyph Settings}" Tooltip="Settings" />
 ```
 
 Fonts (Roboto, Material Symbols) are packaged and resolved by URI, no system installation is needed.
-`{m:IconGlyph <Icons member>}` turns a strongly-typed icon into its glyph string.
+`{m:IconGlyph <Icons member>}` turns a strongly-typed icon into its glyph string. `api.json` ships in
+the package and lists every type, property, pseudo-class and default value.
 
 In C# both `Avalonia.Controls.Button` and `MavUI.Controls.Button` are in scope by default, so alias
 the MavUI one: `using Button = MavUI.Controls.Button;`.
 
 ## License
 
-Library code: MIT. Bundled fonts: Apache-2.0 (see `THIRD-PARTY-NOTICES.md` when fonts land).
+Library code: MIT. Bundled fonts: Apache-2.0 (see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)).

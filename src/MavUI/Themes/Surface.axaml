@@ -11,18 +11,33 @@
 
     <Setter Property="Template">
       <ControlTemplate>
-        <Border Background="{TemplateBinding Background}"
-                BorderBrush="{TemplateBinding BorderBrush}"
-                BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{TemplateBinding Shape}"
-                ClipToBounds="True">
-          <ContentPresenter Name="PART_Content"
-                            Content="{TemplateBinding Content}"
-                            ContentTemplate="{TemplateBinding ContentTemplate}"
-                            Padding="{TemplateBinding ContentPadding}"
-                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
-        </Border>
+        <Panel>
+          <Border Name="PART_Surface"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding Shape}"
+                  ClipToBounds="True">
+            <Panel>
+              <m:StateLayer Name="PART_StateLayer"
+                            Background="{TemplateBinding Foreground}"
+                            CornerRadius="{TemplateBinding Shape}"
+                            IsVisible="{TemplateBinding IsInteractive}" />
+              <ContentPresenter Name="PART_Content"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                Padding="{TemplateBinding ContentPadding}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+              <m:Ripple Name="PART_Ripple" Fill="{TemplateBinding Foreground}" />
+            </Panel>
+          </Border>
+
+          <m:FocusRing Name="PART_FocusRing"
+                       Stroke="{DynamicResource Mav.Color.Primary}"
+                       Radius="{TemplateBinding Shape}"
+                       IsVisible="False" />
+        </Panel>
       </ControlTemplate>
     </Setter>
 
@@ -92,6 +107,14 @@
 
     <Style Selector="^:elevation5 /template/ Border#PART_Surface">
       <Setter Property="BoxShadow" Value="{DynamicResource Mav.Elevation.Level5}" />
+    </Style>
+
+    <Style Selector="^:interactive">
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style Selector="^:interactive:focus-visible /template/ #PART_FocusRing">
+      <Setter Property="IsVisible" Value="True" x:SetterTargetType="m:FocusRing" />
     </Style>
   </ControlTheme>
 

@@ -37,6 +37,14 @@ jobs:
       - name: test
         run: dotnet test tests/MavUI.Tests/MavUI.Tests.csproj -c Release --no-build
 
+      - name: visual tests
+        run: dotnet test tests/MavUI.VisualTests/MavUI.VisualTests.csproj -c Release --no-build
+
+      - name: verify api.json
+        run: |
+          dotnet run --project src/MavUI.ApiGen -c Release --no-build -- src/MavUI/api.json
+          git diff --exit-code -- src/MavUI/api.json
+
       - name: render reference frames
         run: |
           dotnet run --project samples/MavUI.Gallery -c Release --no-build -- --screenshot artifacts/screenshots/gallery-light.png

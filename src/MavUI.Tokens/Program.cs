@@ -18,16 +18,19 @@ var json = JsonNode.Parse(File.ReadAllText(inputPath))!.AsObject();
 Directory.CreateDirectory(axamlDir);
 Directory.CreateDirectory(Path.GetDirectoryName(codePath)!);
 
-File.WriteAllText(Path.Combine(axamlDir, "Colors.axaml"), BuildColors(json), Utf8NoBom.Instance);
-File.WriteAllText(Path.Combine(axamlDir, "Typography.axaml"), BuildTypography(json), Utf8NoBom.Instance);
-File.WriteAllText(Path.Combine(axamlDir, "Spacing.axaml"), BuildSpace(json), Utf8NoBom.Instance);
-File.WriteAllText(Path.Combine(axamlDir, "Elevation.axaml"), BuildElevation(json), Utf8NoBom.Instance);
-File.WriteAllText(Path.Combine(axamlDir, "State.axaml"), BuildState(json), Utf8NoBom.Instance);
-File.WriteAllText(Path.Combine(axamlDir, "Motion.axaml"), BuildMotion(json), Utf8NoBom.Instance);
-File.WriteAllText(codePath, BuildCode(json), Utf8NoBom.Instance);
+Write(Path.Combine(axamlDir, "Colors.axaml"), BuildColors(json));
+Write(Path.Combine(axamlDir, "Typography.axaml"), BuildTypography(json));
+Write(Path.Combine(axamlDir, "Spacing.axaml"), BuildSpace(json));
+Write(Path.Combine(axamlDir, "Elevation.axaml"), BuildElevation(json));
+Write(Path.Combine(axamlDir, "State.axaml"), BuildState(json));
+Write(Path.Combine(axamlDir, "Motion.axaml"), BuildMotion(json));
+Write(codePath, BuildCode(json));
 
 if (File.Exists(iconsPath))
-    File.WriteAllText(iconsCodePath, BuildIcons(iconsPath), Utf8NoBom.Instance);
+    Write(iconsCodePath, BuildIcons(iconsPath));
+
+static void Write(string path, string text) =>
+    File.WriteAllText(path, text.Replace("\r\n", "\n", StringComparison.Ordinal), Utf8NoBom.Instance);
 
 Console.WriteLine($"ok: {axamlDir}");
 Console.WriteLine($"ok: {codePath}");

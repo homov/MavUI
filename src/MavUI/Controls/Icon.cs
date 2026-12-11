@@ -1,5 +1,7 @@
 using Avalonia;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 
 namespace MavUI.Controls;
@@ -7,6 +9,7 @@ namespace MavUI.Controls;
 /// <summary>
 /// Material Symbols glyph. Sized square, coloured by <see cref="TemplatedControl.Foreground"/>.
 /// </summary>
+[PseudoClasses(":filled")]
 public class Icon : TemplatedControl
 {
     /// <summary>Defines the <see cref="Glyph"/> property.</summary>
@@ -50,6 +53,9 @@ public class Icon : TemplatedControl
 
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(Icon);
+
+    /// <inheritdoc />
+    protected override AutomationPeer OnCreateAutomationPeer() => new IconAutomationPeer(this);
 
     /// <inheritdoc />
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)

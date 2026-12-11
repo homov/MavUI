@@ -28,6 +28,7 @@
 
   <ItemGroup>
     <None Include="llms.txt" Pack="true" PackagePath="" />
+    <None Include="api.json" Pack="true" PackagePath="" />
     <None Include="..\..\README.md" Pack="true" PackagePath="" Link="README.md" />
     <None Include="..\..\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="" Link="THIRD-PARTY-NOTICES.md" />
     <None Include="Assets\Fonts\LICENSE-Apache-2.0.txt" Pack="true" PackagePath="licenses" />

@@ -18,26 +18,32 @@
 
     <Setter Property="Template">
       <ControlTemplate>
-        <Border Name="PART_Surface"
-                Background="{TemplateBinding Background}"
-                BorderBrush="{TemplateBinding BorderBrush}"
-                BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{TemplateBinding CornerRadius}"
-                ClipToBounds="True">
-          <Panel>
-            <Border Name="PART_StateLayer"
-                    Background="{TemplateBinding Foreground}"
-                    CornerRadius="{TemplateBinding CornerRadius}"
-                    Opacity="0" />
-            <m:Icon Name="PART_Icon"
-                    Glyph="{TemplateBinding Icon}"
-                    Size="24"
-                    Foreground="{TemplateBinding Foreground}"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center" />
-            <m:Ripple Name="PART_Ripple" Fill="{TemplateBinding Foreground}" />
-          </Panel>
-        </Border>
+        <Panel>
+          <Border Name="PART_Surface"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  ClipToBounds="True">
+            <Panel>
+              <m:StateLayer Name="PART_StateLayer"
+                            Background="{TemplateBinding Foreground}"
+                            CornerRadius="{TemplateBinding CornerRadius}" />
+              <m:Icon Name="PART_Icon"
+                      Glyph="{TemplateBinding Icon}"
+                      Size="24"
+                      Foreground="{TemplateBinding Foreground}"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center" />
+              <m:Ripple Name="PART_Ripple" Fill="{TemplateBinding Foreground}" />
+            </Panel>
+          </Border>
+
+          <m:FocusRing Name="PART_FocusRing"
+                       Stroke="{DynamicResource Mav.Color.Primary}"
+                       Radius="{TemplateBinding CornerRadius}"
+                       IsVisible="False" />
+        </Panel>
       </ControlTemplate>
     </Setter>
 
@@ -62,16 +68,8 @@
       <Setter Property="Foreground" Value="{DynamicResource Mav.Color.OnSecondaryContainer}" />
     </Style>
 
-    <Style Selector="^:pointerover /template/ Border#PART_StateLayer">
-      <Setter Property="Opacity" Value="{DynamicResource Mav.State.Hover}" />
-    </Style>
-
-    <Style Selector="^:pressed /template/ Border#PART_StateLayer">
-      <Setter Property="Opacity" Value="{DynamicResource Mav.State.Pressed}" />
-    </Style>
-
-    <Style Selector="^:focus /template/ Border#PART_StateLayer">
-      <Setter Property="Opacity" Value="{DynamicResource Mav.State.Focus}" />
+    <Style Selector="^:focus-visible /template/ #PART_FocusRing">
+      <Setter Property="IsVisible" Value="True" x:SetterTargetType="m:FocusRing" />
     </Style>
 
     <Style Selector="^:disabled">

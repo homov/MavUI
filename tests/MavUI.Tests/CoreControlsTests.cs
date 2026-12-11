@@ -69,6 +69,82 @@ public class CoreControlsTests
     }
 
     [AvaloniaFact]
+    public void Touch_tap_activates_button()
+    {
+        var clicks = 0;
+        var button = new Button { Content = "tap" };
+        button.Click += (_, _) => clicks++;
+        var window = Show(button);
+
+        try
+        {
+            var center = Center(button, window);
+            using (var touch = window.TouchBegin(center))
+            {
+                Dispatcher.UIThread.RunJobs();
+                Assert.Equal(1, button.GetVisualDescendants().OfType<Ripple>().Single().ActiveDropCount);
+
+                window.TouchEnd(touch, center);
+            }
+
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(1, clicks);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void Button_leading_icon_is_part_of_the_template()
+    {
+        var button = new Button { Content = "Save", LeadingIcon = Icons.Save.ToGlyph() };
+        var window = Show(button);
+
+        try
+        {
+            Dispatcher.UIThread.RunJobs();
+
+            var leading = button.GetVisualDescendants().OfType<Icon>().Single(icon => icon.Name == "PART_LeadingIcon");
+            Assert.True(leading.IsVisible);
+            Assert.Equal(Icons.Save.ToGlyph(), leading.Glyph);
+
+            button.LeadingIcon = null;
+            Dispatcher.UIThread.RunJobs();
+            Assert.False(leading.IsVisible);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void Icon_button_tooltip_sets_attached_tip()
+    {
+        var button = new IconButton { Icon = Icons.Delete.ToGlyph(), Tooltip = "Delete" };
+        Assert.Equal("Delete", ToolTip.GetTip(button));
+
+        button.Tooltip = "Remove";
+        Assert.Equal("Remove", ToolTip.GetTip(button));
+    }
+
+    [AvaloniaFact]
+    public void Surface_becomes_focusable_when_interactive()
+    {
+        var surface = new Surface { Content = "row" };
+        Assert.False(surface.Focusable);
+
+        surface.IsInteractive = true;
+        Assert.True(surface.Focusable);
+        Assert.True(surface.IsTabStop);
+
+        surface.IsInteractive = false;
+        Assert.False(surface.Focusable);
+    }
+
+    [AvaloniaFact]
     public void Pressing_a_button_starts_a_ripple()
     {
         var button = new Button { Content = "tap" };
@@ -83,7 +159,56 @@ public class CoreControlsTests
             window.MouseDown(center, MouseButton.Left);
             Dispatcher.UIThread.RunJobs();
 
-            Assert.Equal(1, ripple.ActiveDropCount);
+            Assert.True(
+                ripple.ActiveDropCount == 1,
+                $"drops={ripple.ActiveDropCount}, host={ripple.DebugHost}, bounds={ripple.Bounds}");
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void State_layer_tints_on_hover()
+    {
+        var button = new Button { Content = "hover" };
+        var window = Show(button);
+
+        try
+        {
+            var layer = button.GetVisualDescendants().OfType<StateLayer>().Single();
+            Assert.Equal(0, layer.CurrentOpacity);
+
+            var center = Center(button, window);
+            window.MouseMove(center);
+            Dispatcher.UIThread.RunJobs();
+
+            Assert.Equal(0.08, layer.CurrentOpacity, 3);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void Typography_applies_scale_role()
+    {
+        var title = new TextBlock { Text = "Title" };
+        Typography.SetStyle(title, TypeStyle.HeadlineSmall);
+        var window = Show(title);
+
+        try
+        {
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(24, title.FontSize, 3);
+            Assert.Equal(32, title.LineHeight, 3);
+            Assert.Equal(Avalonia.Media.FontWeight.Normal, title.FontWeight);
+
+            Typography.SetStyle(title, TypeStyle.LabelLarge);
+            Assert.Equal(14, title.FontSize, 3);
+            Assert.Equal(Avalonia.Media.FontWeight.Medium, title.FontWeight);
         }
         finally
         {

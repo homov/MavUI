@@ -34,6 +34,8 @@ public class Ripple : Control
 
     internal int ActiveDropCount => _drops.Count;
 
+    internal string DebugHost => _host?.GetType().Name ?? "null";
+
     /// <summary>Creates the ripple.</summary>
     public Ripple()
     {
@@ -60,9 +62,9 @@ public class Ripple : Control
         if (_host is null)
             return;
 
-        _host.AddHandler(InputElement.PointerPressedEvent, OnPointerPressed, RoutingStrategies.Bubble);
-        _host.AddHandler(InputElement.PointerReleasedEvent, OnPointerReleased, RoutingStrategies.Bubble);
-        _host.AddHandler(InputElement.PointerCaptureLostEvent, OnPointerCaptureLost, RoutingStrategies.Bubble);
+        _host.AddHandler(InputElement.PointerPressedEvent, OnPointerPressed, RoutingStrategies.Bubble, handledEventsToo: true);
+        _host.AddHandler(InputElement.PointerReleasedEvent, OnPointerReleased, RoutingStrategies.Bubble, handledEventsToo: true);
+        _host.AddHandler(InputElement.PointerCaptureLostEvent, OnPointerCaptureLost, RoutingStrategies.Bubble, handledEventsToo: true);
     }
 
     /// <inheritdoc />
@@ -112,13 +114,20 @@ public class Ripple : Control
 
     private InputElement? FindHost()
     {
+        // Inside a control template the first ancestor already has TemplatedParent set, and that
+        // templated parent is the control the ripple decorates. Falling back to the nearest
+        // input element keeps the ripple usable outside templates as well.
+        InputElement? nearest = null;
+
         for (var parent = Parent; parent is not null; parent = parent.Parent)
         {
-            if (parent is InputElement element)
-                return element;
+            if (parent is StyledElement { TemplatedParent: InputElement templated })
+                return templated;
+
+            nearest ??= parent as InputElement;
         }
 
-        return null;
+        return nearest;
     }
 
     private void OnPointerPressed(object? sender, PointerPressedEventArgs e)

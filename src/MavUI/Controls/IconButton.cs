@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 
@@ -25,6 +26,7 @@ public enum IconButtonVariant
 /// Material Design 3 icon button. Derives from the Avalonia button, so <c>Command</c>,
 /// <c>Click</c> and automation are inherited.
 /// </summary>
+[PseudoClasses(":standard", ":filled", ":tonal", ":outlined", ":toggle", ":checked")]
 public class IconButton : Avalonia.Controls.Button
 {
     /// <summary>Defines the <see cref="Variant"/> property.</summary>
@@ -43,11 +45,16 @@ public class IconButton : Avalonia.Controls.Button
     public static readonly StyledProperty<bool> IsCheckedProperty =
         AvaloniaProperty.Register<IconButton, bool>(nameof(IsChecked));
 
+    /// <summary>Defines the <see cref="Tooltip"/> property.</summary>
+    public static readonly StyledProperty<object?> TooltipProperty =
+        AvaloniaProperty.Register<IconButton, object?>(nameof(Tooltip));
+
     static IconButton()
     {
         VariantProperty.Changed.AddClassHandler<IconButton>(static (button, _) => button.UpdatePseudoClasses());
         IsToggleProperty.Changed.AddClassHandler<IconButton>(static (button, _) => button.UpdatePseudoClasses());
         IsCheckedProperty.Changed.AddClassHandler<IconButton>(static (button, _) => button.UpdatePseudoClasses());
+        TooltipProperty.Changed.AddClassHandler<IconButton>(static (button, _) => button.UpdateTooltip());
     }
 
     /// <summary>Gets or sets the visual variant.</summary>
@@ -76,6 +83,16 @@ public class IconButton : Avalonia.Controls.Button
     {
         get => GetValue(IsCheckedProperty);
         set => SetValue(IsCheckedProperty, value);
+    }
+
+    /// <summary>
+    /// Gets or sets the tooltip shown on hover and long press. Assigning it is equivalent to
+    /// <c>ToolTip.SetTip</c>, which is what accessibility guidelines ask for icon-only controls.
+    /// </summary>
+    public object? Tooltip
+    {
+        get => GetValue(TooltipProperty);
+        set => SetValue(TooltipProperty, value);
     }
 
     /// <inheritdoc />
@@ -110,4 +127,6 @@ public class IconButton : Avalonia.Controls.Button
         PseudoClasses.Set(":toggle", IsToggle);
         PseudoClasses.Set(":checked", IsToggle && IsChecked);
     }
+
+    private void UpdateTooltip() => ToolTip.SetTip(this, Tooltip);
 }

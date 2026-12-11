@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls.Metadata;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -99,6 +100,12 @@ public class Card : ContentControl, ICommandSource
 
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(Card);
+
+    /// <inheritdoc />
+    protected override AutomationPeer OnCreateAutomationPeer() => new CardAutomationPeer(this);
+
+    /// <summary>Activates the card from the automation invoke pattern.</summary>
+    internal void ActivateFromAutomation() => Activate();
 
     /// <inheritdoc />
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
